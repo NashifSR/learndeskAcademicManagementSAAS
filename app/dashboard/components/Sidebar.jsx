@@ -1,432 +1,277 @@
+
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 import {
-  LayoutDashboard,
-  BookOpen,
-  Users,
-  Wallet,
-  Settings,
-  Sliders,
-  CreditCard,
   LogOut,
   ChevronRight,
   GraduationCap,
-  FileText,
-  ClipboardList,
-  Layers,
-  ShoppingBag,
-  Building2,
-  BookMarked,
-  Award,
-  BarChart3,
-  School,
   Menu,
   X,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 
 import useAuth from "@/Auth/hooks/useAuth";
+import useAssets from "@/API/useAssets";
 
-/* ============================================================
-   ROLES
-============================================================ */
+import superAdminSidebar, { ROLES } from "./sidebarconfig/superAdmin";
 
-const ROLES = {
-  SUPER_ADMIN: "super_admin",
-  INSTITUTE_ADMIN: "institute_admin",
-  INSTRUCTOR: "instructor",
-  STUDENT: "student",
-  GUEST: "guest",
-};
-
-const ADMIN_ROLES = [ROLES.SUPER_ADMIN, ROLES.INSTITUTE_ADMIN];
-
-/* ============================================================
-   NAVIGATION
-   active: false hides the item/section without deleting it.
-============================================================ */
-
-const sidebarSections = [
-  // ----------------------------------------------------------
-  // COMMON
-  // ----------------------------------------------------------
-
-  {
-    label: "Overview",
-    active: true,
-    items: [
-      {
-        label: "Dashboard",
-        href: "/dashboard",
-        icon: LayoutDashboard,
-        active: true,
-        access: Object.values(ROLES),
-      },
-      {
-        label: "All Courses",
-        href: "/dashboard/admin/courses",
-        icon: BookOpen,
-        active: false,
-        access: Object.values(ROLES),
-      },
-    ],
-  },
-
-  // ----------------------------------------------------------
-  // STUDENT
-  // ----------------------------------------------------------
-
-  {
-    label: "My Learning",
-    active: false,
-    items: [
-      {
-        label: "Study Materials",
-        href: "/dashboard/admin/courses",
-        icon: BookMarked,
-        active: false,
-        access: [ROLES.STUDENT],
-      },
-      {
-        label: "Practice & Assessments",
-        href: "/dashboard/assessments/mcq",
-        icon: ClipboardList,
-        active: false,
-        access: [ROLES.STUDENT],
-      },
-      {
-        label: "My Submissions",
-        href: "/dashboard/assessments/submissions",
-        icon: FileText,
-        active: false,
-        access: [ROLES.STUDENT],
-      },
-      {
-        label: "My Results",
-        href: "/dashboard/assessments/submissions",
-        icon: BarChart3,
-        active: false,
-        access: [ROLES.STUDENT],
-      },
-      {
-        label: "My Certificates",
-        href: "/dashboard/assessments/submissions",
-        icon: Award,
-        active: false,
-        access: [ROLES.STUDENT],
-      },
-    ],
-  },
-
-  // ----------------------------------------------------------
-  // TEACHER
-  // ----------------------------------------------------------
-
-  {
-    label: "Teaching",
-    active: true,
-    items: [
-      {
-        label: "My Students",
-        href: "/dashboard/clients/manageclients",
-        icon: Users,
-        active: false,
-        access: [ROLES.SUPER_ADMIN, ROLES.INSTITUTE_ADMIN, ROLES.INSTRUCTOR],
-      },
-      {
-        label: "Class Manager",
-        href: "/dashboard/1.teaching/classmanager",
-        icon: Layers,
-        active: true,
-        access: [ROLES.SUPER_ADMIN, ROLES.INSTITUTE_ADMIN, ROLES.INSTRUCTOR],
-      },
-      {
-        label: "Learning Resources",
-        href: "/dashboard/assetviewer",
-        icon: FileText,
-        active: true,
-        access: [ROLES.SUPER_ADMIN, ROLES.INSTITUTE_ADMIN, ROLES.INSTRUCTOR],
-      },
-      {
-        label: "MCQ Question Bank",
-        href: "/dashboard/assessments/mcq",
-        icon: ClipboardList,
-        active: false,
-        access: [ROLES.SUPER_ADMIN, ROLES.INSTITUTE_ADMIN, ROLES.INSTRUCTOR],
-      },
-      {
-        label: "Short Questions",
-        href: "/dashboard/assessments/short",
-        icon: ClipboardList,
-        active: false,
-        access: [ROLES.SUPER_ADMIN, ROLES.INSTITUTE_ADMIN, ROLES.INSTRUCTOR],
-      },
-      {
-        label: "Submissions & Evaluation",
-        href: "/dashboard/assessments/submissions",
-        icon: FileText,
-        active: false,
-        access: [ROLES.SUPER_ADMIN, ROLES.INSTITUTE_ADMIN, ROLES.INSTRUCTOR],
-      },
-    ],
-  },
-
-  // ----------------------------------------------------------
-  // INSTITUTE MANAGEMENT
-  // ----------------------------------------------------------
-
-  {
-    label: "Student Management",
-    active: true,
-    items: [
-      {
-        label: "Pre-Enroll Students",
-        href: "/dashboard/2.institutemanagement/preenroll",
-        icon: Users,
-        active: true,
-        access: ADMIN_ROLES,
-      },
-      {
-        label: "Admissions & Batches",
-        href: "/dashboard/2.institutemanagement/admissions",
-        icon: Users,
-        active: true,
-        access: ADMIN_ROLES,
-      },
-      {
-        label: "Student Profiles",
-        href: "/dashboard/2.institutemanagement/studentprofiles",
-        icon: Users,
-        active: true,
-        access: ADMIN_ROLES,
-      },
-      {
-        label: "Alumni / Left Students",
-        href: "/dashboard/clients/left",
-        icon: GraduationCap,
-        active: false,
-        access: ADMIN_ROLES,
-      },
-      {
-        label: "Packages & Store",
-        href: "/dashboard/checkoutpage",
-        icon: ShoppingBag,
-        active: false,
-        access: ADMIN_ROLES,
-      },
-    ],
-  },
-
-  // ----------------------------------------------------------
-  // EXAMINATIONS & CERTIFICATES
-  // ----------------------------------------------------------
-
-  {
-    label: "Examinations",
-    active: false,
-    items: [
-      {
-        label: "Examination Management",
-        href: "/dashboard/assessments/mcq",
-        icon: ClipboardList,
-        active: false,
-        access: ADMIN_ROLES,
-      },
-      {
-        label: "Results & Reports",
-        href: "/dashboard/assessments/submissions",
-        icon: BarChart3,
-        active: false,
-        access: ADMIN_ROLES,
-      },
-      {
-        label: "Certificates",
-        href: "/dashboard/assessments/submissions",
-        icon: Award,
-        active: false,
-        access: ADMIN_ROLES,
-      },
-    ],
-  },
-
-  // ----------------------------------------------------------
-  // FINANCE
-  // ----------------------------------------------------------
-
-  {
-    label: "Finance & Billing",
-    active: true,
-    items: [
-      {
-        label: "My Purchases",
-        href: "/dashboard/purchases",
-        icon: ShoppingBag,
-        active: false,
-        access: Object.values(ROLES),
-      },
-      {
-        label: "Institute Dashboard",
-        href: "/dashboard/3.billingandrevenue/institutebilling",
-        icon: Wallet,
-        active: true,
-        access: ADMIN_ROLES,
-      },
-      {
-        label: "Revenue Collection",
-        href: "/dashboard/3.billingandrevenue/revenuecollection",
-        icon: Wallet,
-        active: true,
-        access: ADMIN_ROLES,
-      },
-      {
-        label: "Financial Reports",
-        href: "/dashboard/3.billingandrevenue/revenueprofit-loss",
-        icon: BarChart3,
-        active: true,
-        access: ADMIN_ROLES,
-      },
-      {
-        label: "Payment Gateways",
-        href: "/dashboard/payments",
-        icon: CreditCard,
-        active: false,
-        access: [ROLES.SUPER_ADMIN],
-      },
-    ],
-  },
-
-  // ----------------------------------------------------------
-  // ADMINISTRATION
-  // ----------------------------------------------------------
-
-  {
-    label: "Administration",
-    active: true,
-    items: [
-      {
-        label: "Institute Profile",
-        href: "/dashboard/4.administration/instituteProfile",
-        icon: Building2,
-        active: true,
-        access: ADMIN_ROLES,
-      },
-      {
-        label: "Staff Management",
-        href: "/dashboard/4.administration/staffmanagement",
-        icon: Settings,
-        active: true,
-        access: ADMIN_ROLES,
-      },
-      {
-        label: "Audit Logs",
-        href: "/dashboard/settings/audit-logs",
-        icon: Sliders,
-        active: false,
-        access: ADMIN_ROLES,
-      },
-    ],
-  },
-
-  // ----------------------------------------------------------
-  // PLATFORM OWNER ONLY
-  // ----------------------------------------------------------
-
-  {
-    label: "Platform Management",
-    active: true,
-    items: [
-      {
-        label: "Institute Directory",
-        href: "/dashboard/institutes",
-        icon: School,
-        active: true,
-        access: [ROLES.SUPER_ADMIN],
-      },
-      {
-        label: "Platform Settings",
-        href: "/dashboard/settings",
-        icon: Settings,
-        active: true,
-        access: [ROLES.SUPER_ADMIN],
-      },
-    ],
-  },
+const PROFILE_STORAGE_KEYS = [
+  "active_business_profile_id",
+  "leandesk:active_business_profile_id",
 ];
 
-/* ============================================================
-   ROLE LABELS
-============================================================ */
+const DEVELOPER_EMAIL = "sr.nashif@gmail.com";
 
-const ROLE_LABELS = {
-  [ROLES.SUPER_ADMIN]: "Platform Owner",
-  [ROLES.INSTITUTE_ADMIN]: "Institute Admin",
-  [ROLES.INSTRUCTOR]: "Teacher",
-  [ROLES.STUDENT]: "Student",
-  [ROLES.GUEST]: "Guest",
+const normalizeRoleKey = (role) => {
+  if (!role) return ROLES.GUEST;
+  const key = String(role).toLowerCase().trim();
+  return key || ROLES.GUEST;
 };
 
-/* ============================================================
-   ACTIVE LINK HELPER
-============================================================ */
-
 const isLinkActive = (pathname, href) => {
+  if (typeof href !== "string") return false;
+
   const clean = href.replace(/\/+$/, "") || "/";
 
-  // Dashboard home should only match exactly.
-  if (clean === "/dashboard") return pathname === clean;
+  if (clean === "/dashboard") {
+    return pathname === clean;
+  }
 
   return pathname === clean || pathname.startsWith(`${clean}/`);
 };
 
-/* ============================================================
-   SIDEBAR
-============================================================ */
+const readStoredProfileId = () => {
+  if (typeof window === "undefined") return null;
+
+  for (const key of PROFILE_STORAGE_KEYS) {
+    try {
+      const value = window.localStorage.getItem(key);
+      if (value && value.trim()) return value.trim();
+    } catch {
+      /* ignore storage errors */
+    }
+  }
+
+  return null;
+};
+
+const getBusinessHeader = (businessProfile) => {
+  if (!businessProfile) {
+    return {
+      name: "LearnDesk",
+      identifier: null,
+    };
+  }
+
+  const data =
+    businessProfile.data && typeof businessProfile.data === "object"
+      ? businessProfile.data
+      : businessProfile;
+
+  const name =
+    data.companyName ||
+    data.institutionName ||
+    data.name ||
+    data.businessName ||
+    "LearnDesk";
+
+  const identifier =
+    businessProfile.identifier ||
+    data.identifier ||
+    businessProfile.id ||
+    businessProfile._id ||
+    null;
+
+  return { name, identifier };
+};
 
 const Sidebar = () => {
   const { user, logout } = useAuth();
   const pathname = usePathname();
 
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [imageError, setImageError] = useState(false);
+  const [storedProfileId, setStoredProfileId] = useState(null);
+  const [showInactivePages, setShowInactivePages] = useState(false);
 
-  // Temporary default. Replace before production.
-  // NOTE: users without a role currently see EVERYTHING.
-  const userRole = user?.activeRole || user?.role || ROLES.SUPER_ADMIN;
+  const isDeveloperAccount =
+    user?.email?.trim().toLowerCase() === DEVELOPER_EMAIL;
 
-  const isSuperAdmin = userRole === ROLES.SUPER_ADMIN;
+  useEffect(() => {
+    setStoredProfileId(readStoredProfileId());
+  }, [pathname]);
 
-  // Close the mobile drawer after navigating.
+  // ----------------------------------------------------------
+  // USER PROFILE
+  // ----------------------------------------------------------
+
+  const { assets: userProfiles = [], loading: profilesLoading } = useAssets({
+    type: "user_profile",
+    requireAuth: Boolean(user?.uid),
+    autoFetch: Boolean(user?.uid),
+    filters: user?.uid ? { "data.uid": user.uid } : undefined,
+  });
+
+  // ----------------------------------------------------------
+  // BUSINESS PROFILES
+  // ----------------------------------------------------------
+
+  const { assets: businessProfiles = [] } = useAssets({
+    type: "business_profile",
+    requireAuth: Boolean(user?.uid),
+    autoFetch: Boolean(user?.uid),
+  });
+
+  const userProfile = useMemo(() => {
+    if (!Array.isArray(userProfiles) || userProfiles.length === 0) return null;
+    if (!user?.uid) return userProfiles[0];
+
+    return (
+      userProfiles.find(
+        (item) =>
+          item?.data?.uid === user.uid ||
+          item?.ownerUid === user.uid ||
+          item?.uid === user.uid,
+      ) || userProfiles[0]
+    );
+  }, [userProfiles, user?.uid]);
+
+  const profileData = userProfile?.data || {};
+
+  const activeBusinessProfile = useMemo(() => {
+    if (!Array.isArray(businessProfiles) || businessProfiles.length === 0) {
+      return null;
+    }
+
+    const preferredId =
+      storedProfileId ||
+      profileData.businessProfileId ||
+      profileData.businessId ||
+      null;
+
+    if (preferredId) {
+      const matched = businessProfiles.find((item) => {
+        const candidates = [
+          item?.identifier,
+          item?.data?.identifier,
+          item?.id,
+          item?._id,
+          item?.assetId,
+        ]
+          .filter(Boolean)
+          .map(String);
+
+        return candidates.includes(String(preferredId));
+      });
+
+      if (matched) return matched;
+    }
+
+    if (user?.uid) {
+      const owned = businessProfiles.find(
+        (item) =>
+          item?.ownerId === user.uid ||
+          item?.ownerUid === user.uid ||
+          item?.data?.ownerId === user.uid,
+      );
+
+      if (owned) return owned;
+    }
+
+    return businessProfiles[0];
+  }, [businessProfiles, storedProfileId, profileData, user?.uid]);
+
+  const businessHeader = useMemo(
+    () => getBusinessHeader(activeBusinessProfile),
+    [activeBusinessProfile],
+  );
+
+  const normalizedRole = normalizeRoleKey(
+    profileData.activeRole || (user ? ROLES.SUPER_ADMIN : ROLES.GUEST),
+  );
+
+  // ----------------------------------------------------------
+  // SIDEBAR NAVIGATION
+  // ----------------------------------------------------------
+
+  const visibleSections = useMemo(() => {
+    if (!Array.isArray(superAdminSidebar)) return [];
+
+    return superAdminSidebar
+      .filter(
+        (section) =>
+          showInactivePages || section.active !== false,
+      )
+      .map((section) => ({
+        ...section,
+        items: (section.items || []).filter(
+          (item) => showInactivePages || item.active !== false,
+        ),
+      }))
+      .filter((section) => section.items.length > 0);
+  }, [showInactivePages]);
+
+  // ----------------------------------------------------------
+  // USER DISPLAY
+  // ----------------------------------------------------------
+
+  const displayName =
+    profileData.name ||
+    user?.displayName ||
+    user?.email?.split("@")[0] ||
+    "Guest";
+
+  const photoURL =
+    typeof profileData.photoURL === "string"
+      ? profileData.photoURL.trim()
+      : profileData.photoURL?.secure_url ||
+        profileData.photoURL?.url ||
+        user?.photoURL ||
+        "";
+
+  const initial = displayName.charAt(0).toUpperCase();
+
+  // ----------------------------------------------------------
+  // EFFECTS
+  // ----------------------------------------------------------
+
+  useEffect(() => {
+    setImageError(false);
+  }, [photoURL]);
+
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Close the mobile drawer with the Escape key.
+  useEffect(() => {
+    if (!isDeveloperAccount) {
+      setShowInactivePages(false);
+    }
+  }, [isDeveloperAccount]);
+
   useEffect(() => {
     if (!mobileOpen) return;
 
     const onKeyDown = (event) => {
-      if (event.key === "Escape") setMobileOpen(false);
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+      }
     };
 
     window.addEventListener("keydown", onKeyDown);
+
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileOpen]);
 
-  // Apply section status, item status and role permissions.
-  const visibleSections = sidebarSections
-    .filter((section) => section.active !== false)
-    .map((section) => ({
-      ...section,
-      items: section.items.filter(
-        (item) =>
-          item.active !== false &&
-          (isSuperAdmin || item.access.includes(userRole)),
-      ),
-    }))
-    .filter((section) => section.items.length > 0);
+  // ----------------------------------------------------------
+  // ACTIONS
+  // ----------------------------------------------------------
 
   const handleLogout = async () => {
     try {
@@ -436,113 +281,130 @@ const Sidebar = () => {
     }
   };
 
-  const displayName =
-    user?.displayName || user?.email?.split("@")[0] || "Guest";
-
-  const initial = displayName.charAt(0).toUpperCase();
-
   // ----------------------------------------------------------
-  // SHARED CONTENT (used by desktop and mobile)
+  // SHARED SIDEBAR CONTENT
   // ----------------------------------------------------------
 
   const content = (
     <>
-      {/* BRANDING */}
+      {/* BRANDING + BUSINESS HEADER */}
+      <div className="shrink-0 border-b border-zinc-200/70 px-4 py-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <Link href="/" className="flex min-w-0 items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-white shadow-sm">
+              <GraduationCap size={19} />
+            </div>
 
-      <div className="flex h-16 shrink-0 items-center justify-between border-b border-zinc-200/70 px-4">
-        <Link href="/" className="flex min-w-0 items-center gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-white shadow-sm">
-            <GraduationCap size={19} />
-          </div>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold leading-tight text-zinc-900">
+                {businessHeader.name}
+              </p>
 
-          <div className="min-w-0">
-            <p className="truncate text-sm font-bold leading-tight text-zinc-900">
-              TVET LMS
-            </p>
-            <p className="truncate text-[10px] font-medium uppercase tracking-wider text-zinc-400">
-              Learning Management
-            </p>
-          </div>
-        </Link>
+              <p className="mt-0.5 truncate font-mono text-[11px] text-zinc-500">
+                {businessHeader.identifier || "No identifier"}
+              </p>
+            </div>
+          </Link>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen(false)}
-          aria-label="Close menu"
-          className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 lg:hidden"
-        >
-          <X size={18} />
-        </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close menu"
+            className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 lg:hidden"
+          >
+            <X size={18} />
+          </button>
+        </div>
       </div>
 
       {/* NAVIGATION */}
-
       <nav
         aria-label="Main navigation"
-        className="min-h-0 flex-1 overflow-y-auto px-3 py-4 [scrollbar-color:transparent_transparent] hover:[scrollbar-color:#d4d4d8_transparent]"
+        className="min-h-0 flex-1 overflow-y-auto px-3 py-3"
       >
-        {visibleSections.map((section) => (
-          <div key={section.label} className="mb-5 last:mb-0">
-            <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-widest text-zinc-400">
-              {section.label}
-            </p>
+        {visibleSections.map((section, sectionIdx) => {
+          const SectionIcon = section.icon;
 
-            <ul className="space-y-0.5">
-              {section.items.map((item) => {
-                const Icon = item.icon;
-                const active = isLinkActive(pathname, item.href);
+          return (
+            <div
+              key={`${section.id || section.label}-${sectionIdx}`}
+              className="mb-4 last:mb-0"
+            >
+              <div className="mb-1.5 flex items-center gap-1.5 px-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-400">
+                {SectionIcon && (
+                  <SectionIcon size={12} className="shrink-0" />
+                )}
 
-                return (
-                  <li key={`${section.label}-${item.label}`}>
-                    <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={`group relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
-                        active
-                          ? "bg-zinc-100 text-zinc-950"
-                          : "text-zinc-600 hover:bg-zinc-50 hover:text-zinc-950"
-                      }`}
+                <span className="truncate">{section.label}</span>
+              </div>
+
+              <ul className="space-y-0.5">
+                {section.items.map((item, itemIdx) => {
+                  const Icon = item.icon;
+                  const active = isLinkActive(pathname, item.href);
+                  const inactive = item.active === false;
+
+                  return (
+                    <li
+                      key={`${section.id || section.label}-${item.href || item.label}-${itemIdx}`}
                     >
-                      {/* Active indicator */}
-                      <span
-                        className={`absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-zinc-900 transition-opacity ${
-                          active ? "opacity-100" : "opacity-0"
-                        }`}
-                      />
-
-                      <Icon
-                        size={17}
-                        strokeWidth={active ? 2.2 : 1.8}
-                        className={
+                      <Link
+                        href={item.href}
+                        aria-current={active ? "page" : undefined}
+                        className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${
                           active
-                            ? "text-zinc-900"
-                            : "text-zinc-400 group-hover:text-zinc-700"
-                        }
-                      />
+                            ? "bg-zinc-900 text-white"
+                            : inactive
+                              ? "text-zinc-400 hover:bg-amber-50 hover:text-amber-700"
+                              : "text-zinc-700 hover:bg-zinc-100"
+                        }`}
+                      >
+                        {Icon && (
+                          <Icon
+                            size={15}
+                            strokeWidth={active ? 2.2 : 1.8}
+                            className={
+                              active
+                                ? "shrink-0 text-white"
+                                : inactive
+                                  ? "shrink-0 text-amber-500"
+                                  : "shrink-0 text-zinc-400"
+                            }
+                          />
+                        )}
 
-                      <span className="truncate">{item.label}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
+                        <span className="min-w-0 flex-1 truncate">
+                          {item.label}
+                        </span>
+
+                        {inactive && (
+                          <span className="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-amber-700">
+                            Inactive
+                          </span>
+                        )}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
       </nav>
 
       {/* USER PROFILE */}
-
       <div className="shrink-0 border-t border-zinc-200/70 p-3">
         <Link
           href="/dashboard/profile"
           className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-zinc-50"
         >
-          {user?.photoURL ? (
+          {photoURL && !imageError ? (
             <Image
-              src={user.photoURL}
+              src={photoURL}
               alt={displayName}
               width={36}
               height={36}
+              onError={() => setImageError(true)}
               className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-zinc-200"
               unoptimized
             />
@@ -556,8 +418,9 @@ const Sidebar = () => {
             <p className="truncate text-sm font-semibold text-zinc-900">
               {displayName}
             </p>
+
             <p className="truncate text-xs text-zinc-500">
-              {ROLE_LABELS[userRole] || "User"}
+              {normalizedRole}
             </p>
           </div>
 
@@ -566,6 +429,36 @@ const Sidebar = () => {
             className="shrink-0 text-zinc-300 transition group-hover:translate-x-0.5 group-hover:text-zinc-500"
           />
         </Link>
+
+        {/* DEVELOPER-ONLY INACTIVE PAGE TOGGLE */}
+        {isDeveloperAccount && (
+          <button
+            type="button"
+            onClick={() => setShowInactivePages((prev) => !prev)}
+            aria-pressed={showInactivePages}
+            className={`mt-2 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[12px] font-medium transition-colors ${
+              showInactivePages
+                ? "bg-amber-50 text-amber-700 hover:bg-amber-100"
+                : "text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800"
+            }`}
+          >
+            {showInactivePages ? (
+              <EyeOff size={15} />
+            ) : (
+              <Eye size={15} />
+            )}
+
+            <span>
+              {showInactivePages
+                ? "Hide inactive pages"
+                : "Show inactive pages"}
+            </span>
+
+            <span className="ml-auto text-[10px]">
+              {showInactivePages ? "ON" : "OFF"}
+            </span>
+          </button>
+        )}
 
         {user && (
           <button
@@ -582,37 +475,54 @@ const Sidebar = () => {
   );
 
   // ----------------------------------------------------------
+  // LOADING
+  // ----------------------------------------------------------
+
+  if (user && profilesLoading) {
+    return (
+      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 items-center justify-center border-r border-zinc-200/70 bg-white lg:flex">
+        <div className="text-xs text-zinc-400">
+          Loading navigation...
+        </div>
+      </aside>
+    );
+  }
+
+  // ----------------------------------------------------------
   // RENDER
   // ----------------------------------------------------------
 
   return (
     <>
-      {/* DESKTOP: pinned to the viewport, does not scroll with the page */}
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col self-start border-r border-zinc-200/70 bg-white lg:flex">
+      {/* DESKTOP SIDEBAR */}
+      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col self-start border-r border-zinc-200/70 bg-white lg:flex">
         {content}
       </aside>
 
-      {/* MOBILE: menu button */}
+      {/* MOBILE MENU BUTTON */}
       <button
         type="button"
         onClick={() => setMobileOpen(true)}
         aria-label="Open menu"
+        aria-expanded={mobileOpen}
         className="fixed left-3 top-3 z-40 rounded-lg border border-zinc-200 bg-white p-2 text-zinc-700 shadow-sm lg:hidden"
       >
         <Menu size={18} />
       </button>
 
-      {/* MOBILE: backdrop */}
+      {/* MOBILE BACKDROP */}
       <div
         onClick={() => setMobileOpen(false)}
         className={`fixed inset-0 z-40 bg-zinc-950/40 backdrop-blur-sm transition-opacity lg:hidden ${
-          mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"
+          mobileOpen
+            ? "opacity-100"
+            : "pointer-events-none opacity-0"
         }`}
       />
 
-      {/* MOBILE: drawer */}
+      {/* MOBILE DRAWER */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col bg-white shadow-xl transition-transform duration-200 lg:hidden ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-80 max-w-[88vw] flex-col bg-white shadow-xl transition-transform duration-200 lg:hidden ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
