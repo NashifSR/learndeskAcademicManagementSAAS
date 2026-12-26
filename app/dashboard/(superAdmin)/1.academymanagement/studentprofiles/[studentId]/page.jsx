@@ -1,7 +1,6 @@
-
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 
 import {
@@ -32,6 +31,7 @@ import {
 } from "lucide-react";
 
 import useAssets from "@/API/useAssets";
+import StudentEditModal from "./StudentEditModal";
 
 // ============================================================
 // HELPERS
@@ -72,26 +72,6 @@ const formatDate = (date) => {
   });
 };
 
-const toInputDate = (date) => {
-  if (!date) return "";
-
-  if (/^\d{4}-\d{2}-\d{2}$/.test(String(date))) {
-    return String(date);
-  }
-
-  const parsed = new Date(date);
-  if (Number.isNaN(parsed.getTime())) return "";
-
-  const year = parsed.getFullYear();
-  const month = String(parsed.getMonth() + 1).padStart(2, "0");
-  const day = String(parsed.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
-};
-
-// Supports both:
-// data["presentAddress.district"]
-// data.presentAddress.district
 const getField = (data, path) => {
   if (!data || !path) return "";
 
@@ -99,9 +79,9 @@ const getField = (data, path) => {
     return data[path] ?? "";
   }
 
-  return path.split(".").reduce((value, key) => {
-    return value?.[key];
-  }, data) ?? "";
+  return (
+    path.split(".").reduce((value, key) => value?.[key], data) ?? ""
+  );
 };
 
 const formatAddressFields = (data, prefix) => {
@@ -113,10 +93,10 @@ const formatAddressFields = (data, prefix) => {
     `${prefix}.district`,
   ];
 
-  return fields
-    .map((field) => getField(data, field))
-    .filter(Boolean)
-    .join(", ") || "—";
+  return (
+    fields.map((field) => getField(data, field)).filter(Boolean).join(", ") ||
+    "—"
+  );
 };
 
 const formatAddress = (address) => {
@@ -124,9 +104,7 @@ const formatAddress = (address) => {
   if (typeof address === "string") return address;
 
   if (typeof address === "object") {
-    return Object.values(address)
-      .filter(Boolean)
-      .join(", ") || "—";
+    return Object.values(address).filter(Boolean).join(", ") || "—";
   }
 
   return "—";
@@ -196,84 +174,10 @@ const getPaymentMethodLabel = (method) =>
   "—";
 
 const getStudentName = (data) =>
-  data?.studentNameEn ||
-  data?.studentNameBn ||
-  data?.name ||
-  "Unnamed Student";
+  data?.studentNameEn || data?.studentNameBn || data?.name || "Unnamed Student";
 
 const getStudentCode = (data) =>
-  data?.serialNumber ||
-  data?.studentId ||
-  data?.formNumber ||
-  "—";
-
-// ============================================================
-// ADMISSION FORM FIELDS
-// ============================================================
-
-const EDITABLE_FIELDS = [
-  "formNumber",
-  "admissionDate",
-  "admissionClass",
-  "serialNumber",
-  "studentNameBn",
-  "studentNameEn",
-  "birthRegNumber",
-  "dateOfBirth",
-  "bloodGroup",
-
-  "presentAddress.houseRoad",
-  "presentAddress.village",
-  "presentAddress.postOffice",
-  "presentAddress.upazila",
-  "presentAddress.district",
-
-  "permanentAddress.houseRoad",
-  "permanentAddress.village",
-  "permanentAddress.postOffice",
-  "permanentAddress.upazila",
-  "permanentAddress.district",
-
-  "fatherName",
-  "fatherOccupation",
-  "fatherPhone",
-  "motherName",
-  "motherOccupation",
-  "motherPhone",
-  "guardianName",
-  "guardianRelation",
-  "guardianPhone",
-  "declarationAccepted",
-  "verifyingTeacher",
-];
-
-const createEditForm = (data = {}) => {
-  const form = {};
-
-  EDITABLE_FIELDS.forEach((field) => {
-    const value = getField(data, field);
-
-    if (field === "admissionDate" || field === "dateOfBirth") {
-      form[field] = toInputDate(value);
-    } else if (field === "declarationAccepted") {
-      form[field] = value === true || value === "true";
-    } else {
-      form[field] = value ?? "";
-    }
-  });
-
-  // Legacy fields are retained for older student records.
-  form.legacyName = data.name || "";
-  form.legacyStudentId = data.studentId || "";
-  form.legacyGender = data.gender || "";
-  form.legacyAddress = formatAddress(data.address) === "—"
-    ? ""
-    : formatAddress(data.address);
-  form.legacyStatus = data.status || "";
-  form.notes = data.notes || "";
-
-  return form;
-};
+  data?.serialNumber || data?.studentId || data?.formNumber || "—";
 
 // ============================================================
 // MAIN COMPONENT
@@ -347,9 +251,10 @@ const StudentProfileDetails = () => {
   // ============================================================
 
   const [editOpen, setEditOpen] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState("");
-  const [editForm, setEditForm] = useState({});
+
+  const openEditModal = () => {
+    setEditOpen(true);
+  };
 
   // ============================================================
   // PAYMENT FORM STATE
@@ -375,8 +280,7 @@ const StudentProfileDetails = () => {
   // LOADING / ERRORS
   // ============================================================
 
-  const loading =
-    studentsLoading || enrollmentLoading || batchesLoading;
+  const loading = studentsLoading || enrollmentLoading || batchesLoading;
 
   const error = studentsError || enrollmentError;
 
@@ -385,210 +289,18 @@ const StudentProfileDetails = () => {
   // ============================================================
 
   const student = useMemo(() => {
-    return (
-      studentProfiles.find((item) => getId(item) === studentId) || null
-    );
+    return studentProfiles.find((item) => getId(item) === studentId) || null;
   }, [studentProfiles, studentId]);
 
   const studentData = student?.data || {};
 
   const studentName = getStudentName(studentData);
   const studentCode = getStudentCode(studentData);
+  const studentPhotoUrl = getImageUrl(studentData.studentPhoto);
 
   const batchMap = useMemo(() => {
-    return new Map(
-      batches.map((batch) => [getId(batch), batch])
-    );
+    return new Map(batches.map((batch) => [getId(batch), batch]));
   }, [batches]);
-
-  // ============================================================
-  // EDIT FORM INITIALIZATION
-  // ============================================================
-
-  useEffect(() => {
-    if (!student) return;
-    setEditForm(createEditForm(student.data || {}));
-  }, [student]);
-
-  const handleFormChange = (field, value) => {
-    setEditForm((previous) => ({
-      ...previous,
-      [field]: value,
-    }));
-  };
-
-  const openEditModal = () => {
-    setEditForm(createEditForm(studentData));
-    setSaveError("");
-    setEditOpen(true);
-  };
-
-  const closeEditModal = () => {
-    if (saving) return;
-    setEditOpen(false);
-    setSaveError("");
-  };
-
-  // ============================================================
-  // SAVE PROFILE
-  // ============================================================
-
-  const handleSaveProfile = async (event) => {
-    event.preventDefault();
-
-    if (!student) return;
-
-    if (
-      !String(editForm.studentNameEn || "").trim() &&
-      !String(editForm.studentNameBn || "").trim()
-    ) {
-      setSaveError("Enter the student's Bengali or English name.");
-      return;
-    }
-
-    if (!editForm.admissionDate) {
-      setSaveError("Admission date is required.");
-      return;
-    }
-
-    if (!String(editForm.admissionClass || "").trim()) {
-      setSaveError("Admission class is required.");
-      return;
-    }
-
-    if (!String(editForm.birthRegNumber || "").trim()) {
-      setSaveError("Birth registration number is required.");
-      return;
-    }
-
-    if (!String(editForm.fatherName || "").trim()) {
-      setSaveError("Father's name is required.");
-      return;
-    }
-
-    if (!String(editForm.motherName || "").trim()) {
-      setSaveError("Mother's name is required.");
-      return;
-    }
-
-    if (!String(editForm.fatherPhone || "").trim()) {
-      setSaveError("Father's mobile number is required.");
-      return;
-    }
-
-    if (!String(editForm["presentAddress.district"] || "").trim()) {
-      setSaveError("Present address district is required.");
-      return;
-    }
-
-    if (!String(editForm["permanentAddress.district"] || "").trim()) {
-      setSaveError("Permanent address district is required.");
-      return;
-    }
-
-    if (!editForm.declarationAccepted) {
-      setSaveError("Guardian declaration must be accepted.");
-      return;
-    }
-
-    try {
-      setSaving(true);
-      setSaveError("");
-
-      // Preserve existing data, including uploaded document references.
-      const updatedData = {
-        ...studentData,
-
-        formNumber: String(editForm.formNumber || "").trim(),
-        admissionDate: editForm.admissionDate,
-        admissionClass: String(editForm.admissionClass || "").trim(),
-        serialNumber: String(editForm.serialNumber || "").trim(),
-
-        studentNameBn: String(editForm.studentNameBn || "").trim(),
-        studentNameEn: String(editForm.studentNameEn || "").trim(),
-        birthRegNumber: String(editForm.birthRegNumber || "").trim(),
-        dateOfBirth: editForm.dateOfBirth,
-        bloodGroup: editForm.bloodGroup || "",
-
-        fatherName: String(editForm.fatherName || "").trim(),
-        fatherOccupation: String(editForm.fatherOccupation || "").trim(),
-        fatherPhone: String(editForm.fatherPhone || "").trim(),
-
-        motherName: String(editForm.motherName || "").trim(),
-        motherOccupation: String(editForm.motherOccupation || "").trim(),
-        motherPhone: String(editForm.motherPhone || "").trim(),
-
-        guardianName: String(editForm.guardianName || "").trim(),
-        guardianRelation: String(editForm.guardianRelation || "").trim(),
-        guardianPhone: String(editForm.guardianPhone || "").trim(),
-
-        declarationAccepted: Boolean(editForm.declarationAccepted),
-        verifyingTeacher: String(editForm.verifyingTeacher || "").trim(),
-
-        // Keep dotted keys exactly as AssetForm stores them.
-        "presentAddress.houseRoad": String(
-          editForm["presentAddress.houseRoad"] || ""
-        ).trim(),
-        "presentAddress.village": String(
-          editForm["presentAddress.village"] || ""
-        ).trim(),
-        "presentAddress.postOffice": String(
-          editForm["presentAddress.postOffice"] || ""
-        ).trim(),
-        "presentAddress.upazila": String(
-          editForm["presentAddress.upazila"] || ""
-        ).trim(),
-        "presentAddress.district": String(
-          editForm["presentAddress.district"] || ""
-        ).trim(),
-
-        "permanentAddress.houseRoad": String(
-          editForm["permanentAddress.houseRoad"] || ""
-        ).trim(),
-        "permanentAddress.village": String(
-          editForm["permanentAddress.village"] || ""
-        ).trim(),
-        "permanentAddress.postOffice": String(
-          editForm["permanentAddress.postOffice"] || ""
-        ).trim(),
-        "permanentAddress.upazila": String(
-          editForm["permanentAddress.upazila"] || ""
-        ).trim(),
-        "permanentAddress.district": String(
-          editForm["permanentAddress.district"] || ""
-        ).trim(),
-
-        // Preserve legacy fields if they already existed.
-        ...(studentData.name !== undefined
-          ? { name: String(editForm.studentNameEn || "").trim() }
-          : {}),
-        ...(studentData.studentId !== undefined
-          ? { studentId: String(editForm.serialNumber || "").trim() }
-          : {}),
-        ...(studentData.notes !== undefined
-          ? { notes: String(editForm.notes || "").trim() }
-          : {}),
-      };
-
-      await updateAsset(studentId, {
-        type: "student",
-        data: updatedData,
-      });
-
-      await refreshStudents();
-      setEditOpen(false);
-    } catch (err) {
-      console.error("Failed to update student profile:", err);
-
-      setSaveError(
-        err?.response?.data?.error ||
-        err?.message ||
-        "Could not save the student profile. Please try again."
-      );
-    } finally {
-      setSaving(false);
-    }
-  };
 
   // ============================================================
   // STUDENT ENROLLMENTS
@@ -598,7 +310,7 @@ const StudentProfileDetails = () => {
     return enrollments
       .filter(
         (enrollment) =>
-          String(enrollment?.data?.studentId || "") === studentId
+          String(enrollment?.data?.studentId || "") === studentId,
       )
       .map((enrollment) => {
         const data = enrollment?.data || {};
@@ -610,24 +322,13 @@ const StudentProfileDetails = () => {
           batchId,
 
           batchName:
-            batch?.data?.batchName ||
-            data.batchName ||
-            "Unknown Batch",
+            batch?.data?.batchName || data.batchName || "Unknown Batch",
 
-          batchCode:
-            batch?.data?.batchCode ||
-            data.batchCode ||
-            "—",
+          batchCode: batch?.data?.batchCode || data.batchCode || "—",
 
-          className:
-            batch?.data?.className ||
-            data.className ||
-            "—",
+          className: batch?.data?.className || data.className || "—",
 
-          classCode:
-            batch?.data?.classCode ||
-            data.classCode ||
-            "—",
+          classCode: batch?.data?.classCode || data.classCode || "—",
 
           admissionDate: data.admissionDate || "",
           status: normalizeStatus(data.status),
@@ -637,16 +338,12 @@ const StudentProfileDetails = () => {
         };
       })
       .sort(
-        (a, b) =>
-          getTimestamp(b.admissionDate) -
-          getTimestamp(a.admissionDate)
+        (a, b) => getTimestamp(b.admissionDate) - getTimestamp(a.admissionDate),
       );
   }, [enrollments, batchMap, studentId]);
 
   const currentEnrollment =
-    studentEnrollments.find((item) =>
-      isCurrentEnrollment(item.status)
-    ) ||
+    studentEnrollments.find((item) => isCurrentEnrollment(item.status)) ||
     studentEnrollments[0] ||
     null;
 
@@ -656,26 +353,20 @@ const StudentProfileDetails = () => {
 
   const studentPayments = useMemo(() => {
     return paymentAssets
-      .filter(
-        (payment) =>
-          String(payment?.data?.studentId || "") === studentId
-      )
+      .filter((payment) => String(payment?.data?.studentId || "") === studentId)
       .map((payment) => ({
         id: getId(payment),
         ...payment.data,
       }))
       .sort(
-        (a, b) =>
-          getTimestamp(b.paymentDate) -
-          getTimestamp(a.paymentDate)
+        (a, b) => getTimestamp(b.paymentDate) - getTimestamp(a.paymentDate),
       );
   }, [paymentAssets, studentId]);
 
   const totalPaid = useMemo(() => {
     return studentPayments.reduce(
-      (total, payment) =>
-        total + (Number(payment.amount) || 0),
-      0
+      (total, payment) => total + (Number(payment.amount) || 0),
+      0,
     );
   }, [studentPayments]);
 
@@ -718,9 +409,7 @@ const StudentProfileDetails = () => {
     }
 
     if (file.size > 10 * 1024 * 1024) {
-      setPaymentSubmitError(
-        "The proof image must be smaller than 10 MB."
-      );
+      setPaymentSubmitError("The proof image must be smaller than 10 MB.");
       event.target.value = "";
       return;
     }
@@ -739,9 +428,7 @@ const StudentProfileDetails = () => {
     const amount = Number(paymentForm.amount);
 
     if (!Number.isFinite(amount) || amount <= 0) {
-      setPaymentSubmitError(
-        "Enter a valid payment amount greater than zero."
-      );
+      setPaymentSubmitError("Enter a valid payment amount greater than zero.");
       return;
     }
 
@@ -778,7 +465,7 @@ const StudentProfileDetails = () => {
         JSON.stringify({
           type: "fee_payments",
           data: paymentData,
-        })
+        }),
       );
 
       if (paymentProof) {
@@ -796,8 +483,8 @@ const StudentProfileDetails = () => {
 
       setPaymentSubmitError(
         err?.response?.data?.error ||
-        err?.message ||
-        "Could not record the payment. Please try again."
+          err?.message ||
+          "Could not record the payment. Please try again.",
       );
     } finally {
       setPaymentSubmitting(false);
@@ -824,9 +511,7 @@ const StudentProfileDetails = () => {
   const openBatch = (batchId) => {
     if (!batchId) return;
 
-    router.push(
-      `/dashboard/2.institutemanagement/admissions/${batchId}`
-    );
+    router.push(`/dashboard/2.institutemanagement/admissions/${batchId}`);
   };
 
   const openProof = (url) => {
@@ -914,9 +599,7 @@ const StudentProfileDetails = () => {
       <div className="space-y-4 p-6">
         <button
           onClick={() =>
-            router.push(
-              "/dashboard/2.institutemanagement/studentprofiles"
-            )
+            router.push("/dashboard/2.institutemanagement/studentprofiles")
           }
           className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900"
         >
@@ -926,9 +609,7 @@ const StudentProfileDetails = () => {
 
         <div className="rounded-xl border bg-white p-12 text-center">
           <User size={40} className="mx-auto mb-3 text-gray-300" />
-          <h2 className="font-semibold text-gray-800">
-            Student Not Found
-          </h2>
+          <h2 className="font-semibold text-gray-800">Student Not Found</h2>
           <p className="mt-1 text-sm text-gray-500">
             This student profile could not be found.
           </p>
@@ -941,20 +622,14 @@ const StudentProfileDetails = () => {
   // DISPLAY VALUES
   // ============================================================
 
-  const presentAddress = formatAddressFields(
-    studentData,
-    "presentAddress"
-  );
-
+  const presentAddress = formatAddressFields(studentData, "presentAddress");
   const permanentAddress = formatAddressFields(
     studentData,
-    "permanentAddress"
+    "permanentAddress",
   );
 
   const firstAdmission = [...studentEnrollments].sort(
-    (a, b) =>
-      getTimestamp(a.admissionDate) -
-      getTimestamp(b.admissionDate)
+    (a, b) => getTimestamp(a.admissionDate) - getTimestamp(b.admissionDate),
   )[0];
 
   // ============================================================
@@ -963,16 +638,13 @@ const StudentProfileDetails = () => {
 
   return (
     <div className="space-y-6 p-4 md:p-6">
-
       {/* HEADER */}
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <button
             onClick={() =>
-              router.push(
-                "/dashboard/2.institutemanagement/studentprofiles"
-              )
+              router.push("/dashboard/2.institutemanagement/studentprofiles")
             }
             className="mb-3 flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900"
           >
@@ -980,9 +652,7 @@ const StudentProfileDetails = () => {
             Back to Student Profiles
           </button>
 
-          <h1 className="text-2xl font-bold text-gray-900">
-            Student Profile
-          </h1>
+          <h1 className="text-2xl font-bold text-gray-900">Student Profile</h1>
 
           <p className="mt-1 text-sm text-gray-500">
             Student information, enrollment history, and payments.
@@ -1012,21 +682,26 @@ const StudentProfileDetails = () => {
 
       <div className="rounded-xl border bg-white p-5 md:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
-            <User size={30} />
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-gray-200 bg-blue-50 text-blue-600">
+            {studentPhotoUrl ? (
+              <img
+                src={studentPhotoUrl}
+                alt={`${studentName}'s photograph`}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <User size={30} />
+            )}
           </div>
 
           <div className="min-w-0 flex-1">
-            <h2 className="text-xl font-bold text-gray-900">
-              {studentName}
-            </h2>
+            <h2 className="text-xl font-bold text-gray-900">{studentName}</h2>
 
-            {studentData.studentNameBn &&
-              studentData.studentNameEn && (
-                <p className="mt-1 text-sm text-gray-500">
-                  {studentData.studentNameBn}
-                </p>
-              )}
+            {studentData.studentNameBn && studentData.studentNameEn && (
+              <p className="mt-1 text-sm text-gray-500">
+                {studentData.studentNameBn}
+              </p>
+            )}
 
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500">
               <span>Serial / Roll: {studentCode}</span>
@@ -1042,7 +717,7 @@ const StudentProfileDetails = () => {
           <div>
             <span
               className={`inline-flex rounded-full px-3 py-1.5 text-xs font-medium capitalize ${getStatusStyle(
-                currentEnrollment?.status || studentData.status
+                currentEnrollment?.status || studentData.status,
               )}`}
             >
               {currentEnrollment
@@ -1090,13 +765,10 @@ const StudentProfileDetails = () => {
       {/* ADMISSION INFORMATION */}
 
       <div className="grid gap-6 lg:grid-cols-2">
-
         <div className="rounded-xl border bg-white p-5">
           <div className="mb-5 flex items-center gap-2">
             <User size={19} className="text-blue-600" />
-            <h2 className="font-semibold text-gray-900">
-              Student Information
-            </h2>
+            <h2 className="font-semibold text-gray-900">Student Information</h2>
           </div>
 
           <div className="space-y-4">
@@ -1104,10 +776,7 @@ const StudentProfileDetails = () => {
               label="Name (English)"
               value={studentData.studentNameEn || studentData.name}
             />
-            <InfoRow
-              label="Name (Bengali)"
-              value={studentData.studentNameBn}
-            />
+            <InfoRow label="Name (Bengali)" value={studentData.studentNameBn} />
             <InfoRow
               label="Birth Registration No."
               value={studentData.birthRegNumber}
@@ -1116,14 +785,8 @@ const StudentProfileDetails = () => {
               label="Date of Birth"
               value={formatDate(studentData.dateOfBirth)}
             />
-            <InfoRow
-              label="Blood Group"
-              value={studentData.bloodGroup}
-            />
-            <InfoRow
-              label="Form Number"
-              value={studentData.formNumber}
-            />
+            <InfoRow label="Blood Group" value={studentData.bloodGroup} />
+            <InfoRow label="Form Number" value={studentData.formNumber} />
             <InfoRow
               label="Serial / Roll Number"
               value={studentData.serialNumber || studentData.studentId}
@@ -1138,11 +801,7 @@ const StudentProfileDetails = () => {
             />
 
             {studentData.gender && (
-              <InfoRow
-                label="Gender"
-                value={studentData.gender}
-                capitalize
-              />
+              <InfoRow label="Gender" value={studentData.gender} capitalize />
             )}
 
             {studentData.status && (
@@ -1164,10 +823,7 @@ const StudentProfileDetails = () => {
           </div>
 
           <div className="space-y-4">
-            <InfoRow
-              label="Father's Name"
-              value={studentData.fatherName}
-            />
+            <InfoRow label="Father's Name" value={studentData.fatherName} />
             <InfoRow
               label="Father's Occupation"
               value={studentData.fatherOccupation}
@@ -1180,10 +836,7 @@ const StudentProfileDetails = () => {
 
             <div className="border-t" />
 
-            <InfoRow
-              label="Mother's Name"
-              value={studentData.motherName}
-            />
+            <InfoRow label="Mother's Name" value={studentData.motherName} />
             <InfoRow
               label="Mother's Occupation"
               value={studentData.motherOccupation}
@@ -1196,10 +849,7 @@ const StudentProfileDetails = () => {
 
             <div className="border-t" />
 
-            <InfoRow
-              label="Guardian's Name"
-              value={studentData.guardianName}
-            />
+            <InfoRow label="Guardian's Name" value={studentData.guardianName} />
             <InfoRow
               label="Relationship"
               value={studentData.guardianRelation}
@@ -1219,27 +869,17 @@ const StudentProfileDetails = () => {
         <div className="rounded-xl border bg-white p-5">
           <div className="mb-4 flex items-center gap-2">
             <MapPin size={19} className="text-blue-600" />
-            <h2 className="font-semibold text-gray-900">
-              Present Address
-            </h2>
+            <h2 className="font-semibold text-gray-900">Present Address</h2>
           </div>
-
-          <p className="text-sm leading-7 text-gray-700">
-            {presentAddress}
-          </p>
+          <p className="text-sm leading-7 text-gray-700">{presentAddress}</p>
         </div>
 
         <div className="rounded-xl border bg-white p-5">
           <div className="mb-4 flex items-center gap-2">
             <MapPin size={19} className="text-blue-600" />
-            <h2 className="font-semibold text-gray-900">
-              Permanent Address
-            </h2>
+            <h2 className="font-semibold text-gray-900">Permanent Address</h2>
           </div>
-
-          <p className="text-sm leading-7 text-gray-700">
-            {permanentAddress}
-          </p>
+          <p className="text-sm leading-7 text-gray-700">{permanentAddress}</p>
         </div>
       </div>
 
@@ -1248,9 +888,7 @@ const StudentProfileDetails = () => {
       <div className="rounded-xl border bg-white p-5">
         <div className="mb-4 flex items-center gap-2">
           <FileCheck size={19} className="text-blue-600" />
-          <h2 className="font-semibold text-gray-900">
-            Admission Documents
-          </h2>
+          <h2 className="font-semibold text-gray-900">Admission Documents</h2>
         </div>
 
         {availableDocuments.length === 0 ? (
@@ -1273,9 +911,7 @@ const StudentProfileDetails = () => {
                     <p className="text-sm font-medium text-gray-800">
                       {document.label}
                     </p>
-                    <p className="text-xs text-gray-500">
-                      Uploaded document
-                    </p>
+                    <p className="text-xs text-gray-500">Uploaded document</p>
                   </div>
                 </div>
 
@@ -1299,18 +935,14 @@ const StudentProfileDetails = () => {
       <div className="rounded-xl border bg-white p-5">
         <div className="mb-4 flex items-center gap-2">
           <CheckCircle2 size={19} className="text-blue-600" />
-          <h2 className="font-semibold text-gray-900">
-            Admission Declaration
-          </h2>
+          <h2 className="font-semibold text-gray-900">Admission Declaration</h2>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <InfoRow
             label="Guardian Declaration"
             value={
-              studentData.declarationAccepted
-                ? "Accepted"
-                : "Not accepted"
+              studentData.declarationAccepted ? "Accepted" : "Not accepted"
             }
           />
           <InfoRow
@@ -1344,18 +976,9 @@ const StudentProfileDetails = () => {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <InfoBlock
-              label="Class"
-              value={currentEnrollment.className}
-            />
-            <InfoBlock
-              label="Batch"
-              value={currentEnrollment.batchName}
-            />
-            <InfoBlock
-              label="Batch Code"
-              value={currentEnrollment.batchCode}
-            />
+            <InfoBlock label="Class" value={currentEnrollment.className} />
+            <InfoBlock label="Batch" value={currentEnrollment.batchName} />
+            <InfoBlock label="Batch Code" value={currentEnrollment.batchCode} />
             <InfoBlock
               label="Admission Date"
               value={formatDate(currentEnrollment.admissionDate)}
@@ -1367,14 +990,11 @@ const StudentProfileDetails = () => {
       {/* FEE PAYMENTS */}
 
       <section className="overflow-hidden rounded-xl border bg-white">
-
         <div className="flex flex-col gap-3 border-b px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
               <Wallet size={20} className="text-blue-600" />
-              <h2 className="font-semibold text-gray-900">
-                Fee Payments
-              </h2>
+              <h2 className="font-semibold text-gray-900">Fee Payments</h2>
             </div>
 
             <p className="mt-1 text-xs text-gray-500">
@@ -1406,18 +1026,14 @@ const StudentProfileDetails = () => {
 
         <div className="grid gap-4 border-b bg-gray-50 p-5 sm:grid-cols-2">
           <div>
-            <p className="text-xs text-gray-500">
-              Total Amount Recorded
-            </p>
+            <p className="text-xs text-gray-500">Total Amount Recorded</p>
             <p className="mt-1 text-2xl font-bold text-gray-900">
               {formatCurrency(totalPaid)}
             </p>
           </div>
 
           <div>
-            <p className="text-xs text-gray-500">
-              Number of Transactions
-            </p>
+            <p className="text-xs text-gray-500">Number of Transactions</p>
             <p className="mt-1 text-2xl font-bold text-gray-900">
               {studentPayments.length}
             </p>
@@ -1475,10 +1091,7 @@ const StudentProfileDetails = () => {
                   required
                   value={paymentForm.paymentDate}
                   onChange={(event) =>
-                    handlePaymentFormChange(
-                      "paymentDate",
-                      event.target.value
-                    )
+                    handlePaymentFormChange("paymentDate", event.target.value)
                   }
                   className={inputClass}
                 />
@@ -1489,10 +1102,7 @@ const StudentProfileDetails = () => {
                   required
                   value={paymentForm.paymentMethod}
                   onChange={(event) =>
-                    handlePaymentFormChange(
-                      "paymentMethod",
-                      event.target.value
-                    )
+                    handlePaymentFormChange("paymentMethod", event.target.value)
                   }
                   className={inputClass}
                 >
@@ -1627,10 +1237,7 @@ const StudentProfileDetails = () => {
             </div>
           ) : studentPayments.length === 0 ? (
             <div className="p-10 text-center">
-              <Receipt
-                size={34}
-                className="mx-auto mb-3 text-gray-300"
-              />
+              <Receipt size={34} className="mx-auto mb-3 text-gray-300" />
               <p className="text-sm font-medium text-gray-700">
                 No payments recorded
               </p>
@@ -1705,9 +1312,7 @@ const StudentProfileDetails = () => {
         <div className="border-b px-5 py-4">
           <div className="flex items-center gap-2">
             <Clock size={19} className="text-blue-600" />
-            <h2 className="font-semibold text-gray-900">
-              Enrollment History
-            </h2>
+            <h2 className="font-semibold text-gray-900">Enrollment History</h2>
           </div>
 
           <p className="mt-1 text-xs text-gray-500">
@@ -1735,18 +1340,13 @@ const StudentProfileDetails = () => {
 
               <tbody className="divide-y divide-gray-100">
                 {studentEnrollments.map((enrollment) => (
-                  <tr
-                    key={enrollment.id}
-                    className="hover:bg-gray-50"
-                  >
+                  <tr key={enrollment.id} className="hover:bg-gray-50">
                     <td className="px-5 py-4 font-medium text-gray-800">
                       {enrollment.className}
                     </td>
 
                     <td className="px-5 py-4">
-                      <p className="text-gray-800">
-                        {enrollment.batchName}
-                      </p>
+                      <p className="text-gray-800">{enrollment.batchName}</p>
                       <p className="mt-1 text-xs text-gray-500">
                         {enrollment.batchCode}
                       </p>
@@ -1763,7 +1363,7 @@ const StudentProfileDetails = () => {
                     <td className="px-5 py-4">
                       <span
                         className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium capitalize ${getStatusStyle(
-                          enrollment.status
+                          enrollment.status,
                         )}`}
                       >
                         {enrollment.status}
@@ -1797,9 +1397,7 @@ const StudentProfileDetails = () => {
         <div className="rounded-xl border bg-white p-5">
           <div className="mb-3 flex items-center gap-2">
             <FileText size={19} className="text-blue-600" />
-            <h2 className="font-semibold text-gray-900">
-              Notes
-            </h2>
+            <h2 className="font-semibold text-gray-900">Notes</h2>
           </div>
 
           <p className="whitespace-pre-wrap text-sm text-gray-600">
@@ -1808,372 +1406,16 @@ const StudentProfileDetails = () => {
         </div>
       )}
 
-      {/* ========================================================
-          EDIT PROFILE MODAL
-      ======================================================== */}
+      {/* EDIT PROFILE MODAL */}
 
       {editOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              closeEditModal();
-            }
-          }}
-        >
-          <div className="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-xl">
-
-            <div className="flex items-center justify-between border-b px-5 py-4">
-              <div>
-                <h2 className="text-lg font-bold text-gray-900">
-                  Edit Student Admission Information
-                </h2>
-                <p className="mt-1 text-xs text-gray-500">
-                  Update the student's admission form details.
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={closeEditModal}
-                disabled={saving}
-                className="rounded-lg p-2 text-gray-500 hover:bg-gray-100"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <form
-              onSubmit={handleSaveProfile}
-              className="flex min-h-0 flex-1 flex-col"
-            >
-              <div className="space-y-6 overflow-y-auto p-5">
-
-                {saveError && (
-                  <div className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
-                    <AlertCircle size={18} className="mt-0.5 shrink-0" />
-                    {saveError}
-                  </div>
-                )}
-
-                {/* ADMISSION DETAILS */}
-
-                <EditSection title="Admission Details">
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    <TextInput
-                      label="Form Number"
-                      value={editForm.formNumber}
-                      onChange={(value) =>
-                        handleFormChange("formNumber", value)
-                      }
-                    />
-
-                    <TextInput
-                      label="Serial / Roll Number"
-                      value={editForm.serialNumber}
-                      onChange={(value) =>
-                        handleFormChange("serialNumber", value)
-                      }
-                    />
-
-                    <TextInput
-                      label="Admission Class"
-                      required
-                      value={editForm.admissionClass}
-                      onChange={(value) =>
-                        handleFormChange("admissionClass", value)
-                      }
-                    />
-
-                    <TextInput
-                      label="Admission Date"
-                      required
-                      type="date"
-                      value={editForm.admissionDate}
-                      onChange={(value) =>
-                        handleFormChange("admissionDate", value)
-                      }
-                    />
-                  </div>
-                </EditSection>
-
-                {/* STUDENT DETAILS */}
-
-                <EditSection title="Student Information">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <TextInput
-                      label="Student's Name (English)"
-                      required
-                      value={editForm.studentNameEn}
-                      onChange={(value) =>
-                        handleFormChange("studentNameEn", value)
-                      }
-                    />
-
-                    <TextInput
-                      label="Student's Name (Bengali)"
-                      value={editForm.studentNameBn}
-                      onChange={(value) =>
-                        handleFormChange("studentNameBn", value)
-                      }
-                    />
-
-                    <TextInput
-                      label="Birth Certificate / Registration Number"
-                      required
-                      value={editForm.birthRegNumber}
-                      onChange={(value) =>
-                        handleFormChange("birthRegNumber", value)
-                      }
-                    />
-
-                    <TextInput
-                      label="Date of Birth"
-                      required
-                      type="date"
-                      value={editForm.dateOfBirth}
-                      onChange={(value) =>
-                        handleFormChange("dateOfBirth", value)
-                      }
-                    />
-
-                    <FormField label="Blood Group">
-                      <select
-                        value={editForm.bloodGroup}
-                        onChange={(event) =>
-                          handleFormChange(
-                            "bloodGroup",
-                            event.target.value
-                          )
-                        }
-                        className={inputClass}
-                      >
-                        <option value="">Select blood group</option>
-                        {[
-                          "A+",
-                          "A-",
-                          "B+",
-                          "B-",
-                          "O+",
-                          "O-",
-                          "AB+",
-                          "AB-",
-                        ].map((group) => (
-                          <option key={group} value={group}>
-                            {group}
-                          </option>
-                        ))}
-                      </select>
-                    </FormField>
-                  </div>
-                </EditSection>
-
-                {/* PRESENT ADDRESS */}
-
-                <EditSection title="Present Address">
-                  <AddressFields
-                    prefix="presentAddress"
-                    form={editForm}
-                    onChange={handleFormChange}
-                  />
-                </EditSection>
-
-                {/* PERMANENT ADDRESS */}
-
-                <EditSection title="Permanent Address">
-                  <AddressFields
-                    prefix="permanentAddress"
-                    form={editForm}
-                    onChange={handleFormChange}
-                  />
-                </EditSection>
-
-                {/* FATHER */}
-
-                <EditSection title="Father's Information">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <TextInput
-                      label="Father's Name"
-                      required
-                      value={editForm.fatherName}
-                      onChange={(value) =>
-                        handleFormChange("fatherName", value)
-                      }
-                    />
-
-                    <TextInput
-                      label="Father's Occupation"
-                      value={editForm.fatherOccupation}
-                      onChange={(value) =>
-                        handleFormChange("fatherOccupation", value)
-                      }
-                    />
-
-                    <TextInput
-                      label="Father's Mobile Number"
-                      required
-                      type="tel"
-                      value={editForm.fatherPhone}
-                      onChange={(value) =>
-                        handleFormChange("fatherPhone", value)
-                      }
-                    />
-                  </div>
-                </EditSection>
-
-                {/* MOTHER */}
-
-                <EditSection title="Mother's Information">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <TextInput
-                      label="Mother's Name"
-                      required
-                      value={editForm.motherName}
-                      onChange={(value) =>
-                        handleFormChange("motherName", value)
-                      }
-                    />
-
-                    <TextInput
-                      label="Mother's Occupation"
-                      value={editForm.motherOccupation}
-                      onChange={(value) =>
-                        handleFormChange("motherOccupation", value)
-                      }
-                    />
-
-                    <TextInput
-                      label="Mother's Mobile Number"
-                      type="tel"
-                      value={editForm.motherPhone}
-                      onChange={(value) =>
-                        handleFormChange("motherPhone", value)
-                      }
-                    />
-                  </div>
-                </EditSection>
-
-                {/* GUARDIAN */}
-
-                <EditSection title="Guardian Information">
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <TextInput
-                      label="Guardian's Name"
-                      value={editForm.guardianName}
-                      onChange={(value) =>
-                        handleFormChange("guardianName", value)
-                      }
-                    />
-
-                    <TextInput
-                      label="Relationship with Guardian"
-                      value={editForm.guardianRelation}
-                      onChange={(value) =>
-                        handleFormChange("guardianRelation", value)
-                      }
-                    />
-
-                    <TextInput
-                      label="Guardian's Mobile Number"
-                      type="tel"
-                      value={editForm.guardianPhone}
-                      onChange={(value) =>
-                        handleFormChange("guardianPhone", value)
-                      }
-                    />
-                  </div>
-                </EditSection>
-
-                {/* DECLARATION */}
-
-                <EditSection title="Declaration & Verification">
-                  <div className="space-y-4">
-                    <label className="flex items-start gap-3 rounded-lg border p-4">
-                      <input
-                        type="checkbox"
-                        checked={Boolean(editForm.declarationAccepted)}
-                        onChange={(event) =>
-                          handleFormChange(
-                            "declarationAccepted",
-                            event.target.checked
-                          )
-                        }
-                        className="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600"
-                      />
-
-                      <span>
-                        <span className="block text-sm font-medium text-gray-800">
-                          Guardian Declaration Accepted
-                        </span>
-                        <span className="mt-1 block text-xs text-gray-500">
-                          Confirm that the guardian has accepted the admission
-                          declaration.
-                        </span>
-                      </span>
-                    </label>
-
-                    <TextInput
-                      label="Verifying Teacher's Name"
-                      value={editForm.verifyingTeacher}
-                      onChange={(value) =>
-                        handleFormChange("verifyingTeacher", value)
-                      }
-                    />
-                  </div>
-                </EditSection>
-
-                {/* LEGACY NOTES */}
-
-                <EditSection title="Additional Notes">
-                  <textarea
-                    rows={3}
-                    value={editForm.notes || ""}
-                    onChange={(event) =>
-                      handleFormChange("notes", event.target.value)
-                    }
-                    className={inputClass}
-                    placeholder="Additional information about the student..."
-                  />
-                </EditSection>
-
-                <div className="rounded-lg border border-blue-100 bg-blue-50 p-4 text-xs text-blue-800">
-                  Uploaded admission documents are preserved when you save
-                  these changes. Document replacement is not handled by this
-                  edit form.
-                </div>
-              </div>
-
-              <div className="flex flex-col-reverse gap-2 border-t bg-gray-50 px-5 py-4 sm:flex-row sm:justify-end">
-                <button
-                  type="button"
-                  onClick={closeEditModal}
-                  disabled={saving}
-                  className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-white disabled:opacity-50"
-                >
-                  Cancel
-                </button>
-
-                <button
-                  type="submit"
-                  disabled={saving}
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {saving ? (
-                    <>
-                      <RefreshCw size={16} className="animate-spin" />
-                      Saving...
-                    </>
-                  ) : (
-                    <>
-                      <Save size={16} />
-                      Save Changes
-                    </>
-                  )}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+        <StudentEditModal
+          studentId={studentId}
+          studentData={studentData}
+          updateAsset={updateAsset}
+          refreshStudents={refreshStudents}
+          onClose={() => setEditOpen(false)}
+        />
       )}
 
       {/* PAYMENT PROOF PREVIEW */}
@@ -2229,61 +1471,6 @@ const FormField = ({ label, required = false, children }) => (
   </div>
 );
 
-const TextInput = ({
-  label,
-  value,
-  onChange,
-  type = "text",
-  required = false,
-}) => (
-  <FormField label={label} required={required}>
-    <input
-      type={type}
-      required={required}
-      value={value ?? ""}
-      onChange={(event) => onChange(event.target.value)}
-      className={inputClass}
-    />
-  </FormField>
-);
-
-const EditSection = ({ title, children }) => (
-  <div>
-    <h3 className="mb-3 border-b pb-2 text-sm font-semibold text-gray-800">
-      {title}
-    </h3>
-    {children}
-  </div>
-);
-
-const AddressFields = ({ prefix, form, onChange }) => {
-  const fields = [
-    { key: "houseRoad", label: "House / Road No." },
-    { key: "village", label: "Village" },
-    { key: "postOffice", label: "Post Office" },
-    { key: "upazila", label: "Upazila" },
-    { key: "district", label: "District", required: true },
-  ];
-
-  return (
-    <div className="grid gap-4 sm:grid-cols-2">
-      {fields.map((field) => {
-        const name = `${prefix}.${field.key}`;
-
-        return (
-          <TextInput
-            key={name}
-            label={field.label}
-            required={field.required}
-            value={form[name]}
-            onChange={(value) => onChange(name, value)}
-          />
-        );
-      })}
-    </div>
-  );
-};
-
 const InfoRow = ({ label, value, icon, capitalize = false }) => (
   <div className="flex flex-col gap-1 border-b border-gray-100 pb-3 sm:flex-row sm:items-start sm:justify-between">
     <span className="text-sm text-gray-500">{label}</span>
@@ -2302,9 +1489,7 @@ const InfoRow = ({ label, value, icon, capitalize = false }) => (
 const InfoBlock = ({ label, value }) => (
   <div className="rounded-lg bg-gray-50 p-4">
     <p className="text-xs text-gray-500">{label}</p>
-    <p className="mt-1 font-semibold text-gray-900">
-      {value || "—"}
-    </p>
+    <p className="mt-1 font-semibold text-gray-900">{value || "—"}</p>
   </div>
 );
 

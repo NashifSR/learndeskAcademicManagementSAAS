@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -19,6 +20,12 @@ const STUDENT_FORM_FIELDS = [
     type: "text",
     required: true,
     placeholder: "Enter student's full name",
+  },
+  {
+    name: "studentPhoto",
+    label: "Student Photograph",
+    type: "image",
+    accept: "image/*",
   },
   {
     name: "birthRegistrationNumber",
@@ -259,7 +266,7 @@ const PreEnroll = () => {
                 fields={STUDENT_FORM_FIELDS}
                 onSuccessCallback={closeModal}
               />
-            </div>  
+            </div>
           </div>
         </div>
       )}
