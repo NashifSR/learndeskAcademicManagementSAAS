@@ -137,9 +137,9 @@ const SingleAssetManager = ({
 
     if (loading && assets.length === 0) {
         return (
-            <main className="min-h-[200px] flex items-center justify-center bg-white rounded-xl border border-zinc-200 p-6">
-                <div className="flex items-center gap-2 text-sm text-zinc-500">
-                    <Loader2 className="h-4 w-4 animate-spin text-zinc-400" />
+            <main className="min-h-[200px] flex items-center justify-center bg-brand-card rounded-xl border border-brand-border p-6">
+                <div className="flex items-center gap-2 text-sm text-brand-muted">
+                    <Loader2 className="h-4 w-4 animate-spin text-brand-muted" />
                     <span>Loading record...</span>
                 </div>
             </main>
@@ -150,14 +150,14 @@ const SingleAssetManager = ({
     const recordId = asset?.id || asset?._id;
 
     return (
-        <main className="bg-white rounded-xl border border-zinc-200 p-6 shadow-sm">
+        <main className="bg-brand-card rounded-xl border border-brand-border p-6 shadow-sm">
             {/* Header */}
-            <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between border-b border-zinc-100 pb-4">
+            <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between border-b border-brand-border pb-4">
                 <div>
-                    <h2 className="text-lg font-semibold tracking-tight text-zinc-900">
+                    <h2 className="text-lg font-semibold tracking-tight text-brand-dark">
                         {title}
                     </h2>
-                    <p className="text-xs text-zinc-500">
+                    <p className="text-xs text-brand-muted">
                         {asset ? "Active record configured" : "No record configured yet"}
                     </p>
                 </div>
@@ -166,7 +166,7 @@ const SingleAssetManager = ({
                     <div className="flex items-center gap-2">
                         <button
                             onClick={() => handleOpenAsset(asset)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-700 bg-zinc-100 hover:bg-zinc-200 rounded-lg transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-foreground bg-brand-bg hover:bg-brand-border rounded-lg transition-colors cursor-pointer"
                         >
                             <Edit3 className="w-3.5 h-3.5" />
                             Edit Record
@@ -198,10 +198,10 @@ const SingleAssetManager = ({
                         const val = assetData[col.key];
                         return (
                             <div key={col.key} className="space-y-1">
-                                <span className="block text-xs font-medium text-zinc-400 uppercase tracking-wider">
+                                <span className="block text-xs font-medium text-brand-muted uppercase tracking-wider">
                                     {col.label}
                                 </span>
-                                <span className="font-medium text-zinc-800 block break-words">
+                                <span className="font-medium text-foreground block break-words">
                                     {val !== undefined && val !== null && val !== "" ? String(val) : "N/A"}
                                 </span>
                             </div>
@@ -209,8 +209,8 @@ const SingleAssetManager = ({
                     })}
                 </div>
             ) : (
-                <div className="py-12 text-center text-zinc-400 text-sm space-y-2">
-                    <Building2 className="w-8 h-8 mx-auto text-zinc-300" />
+                <div className="py-12 text-center text-brand-muted text-sm space-y-2">
+                    <Building2 className="w-8 h-8 mx-auto text-brand-muted/50" />
                     <p>No asset record found for this profile.</p>
                 </div>
             )}

@@ -29,10 +29,10 @@ const TOGGLE_TYPES = new Set(["checkbox", "switch"]);
 const NUMERIC_TYPES = new Set(["number", "range"]);
 
 const INPUT_CLASSES =
-  "w-full rounded-lg border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-900 placeholder-zinc-400 shadow-sm outline-none transition focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 disabled:cursor-not-allowed disabled:bg-zinc-100 disabled:text-zinc-500";
-const LABEL_CLASSES = "block text-xs font-semibold text-zinc-700";
+  "input disabled:cursor-not-allowed disabled:bg-brand-bg disabled:text-brand-muted";
+const LABEL_CLASSES = "form-label text-xs";
 const DROPZONE_CLASSES =
-  "relative flex min-h-[100px] cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-zinc-300 bg-zinc-50 p-4 text-center hover:bg-zinc-100 focus-within:ring-2 focus-within:ring-zinc-400";
+  "relative flex min-h-[100px] cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-brand-border bg-brand-bg p-4 text-center hover:bg-brand-bg focus-within:ring-2 focus-within:ring-brand-primary/30";
 
 // ============================================================
 // HELPERS
@@ -180,7 +180,7 @@ const ImagePreview = ({ file, value, label }) => {
   const src = objectUrl || existingUrl;
   if (!src || failedSrc === src) {
     return (
-      <div className="flex h-36 w-36 flex-col items-center justify-center rounded-xl border border-dashed border-zinc-300 bg-zinc-50 text-zinc-400">
+      <div className="flex h-36 w-36 flex-col items-center justify-center rounded-xl border border-dashed border-brand-border bg-brand-bg text-brand-muted">
         <ImageIcon size={28} aria-hidden="true" />
         <span className="mt-2 text-[11px]">
           {failedSrc === src ? "Unable to display image" : "No image selected"}
@@ -191,7 +191,7 @@ const ImagePreview = ({ file, value, label }) => {
 
   return (
     <div className="space-y-2">
-      <div className="h-36 w-36 overflow-hidden rounded-xl border border-zinc-200 bg-zinc-100">
+      <div className="h-36 w-36 overflow-hidden rounded-xl border border-brand-border bg-brand-bg">
         <img
           src={src}
           alt={label || "Image preview"}
@@ -199,7 +199,7 @@ const ImagePreview = ({ file, value, label }) => {
           onError={() => setFailedSrc(src)}
         />
       </div>
-      <p className="max-w-36 truncate text-center text-[10px] text-zinc-500">
+      <p className="max-w-36 truncate text-center text-[10px] text-brand-muted">
         {file ? "New image preview" : "Current image"}
       </p>
     </div>
@@ -218,14 +218,14 @@ const Toggle = ({ id, variant, checked, disabled, required, text, onChange }) =>
           onChange={(e) => onChange(e.target.checked)}
           className="peer sr-only"
         />
-        <span className="relative h-6 w-11 rounded-full bg-zinc-300 transition after:absolute after:left-1 after:top-1 after:h-4 after:w-4 after:rounded-full after:bg-white after:transition after:content-[''] peer-checked:bg-zinc-900 peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-zinc-400" />
-        <span className="text-sm text-zinc-700">{text}</span>
+        <span className="relative h-6 w-11 rounded-full bg-brand-border transition after:absolute after:left-1 after:top-1 after:h-4 after:w-4 after:rounded-full after:bg-brand-card after:transition after:content-[''] peer-checked:bg-brand-dark peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-primary/30" />
+        <span className="text-sm text-foreground">{text}</span>
       </label>
     );
   }
 
   return (
-    <label className="flex cursor-pointer items-center gap-2.5 py-1 text-sm text-zinc-700">
+    <label className="flex cursor-pointer items-center gap-2.5 py-1 text-sm text-foreground">
       <input
         id={id}
         type="checkbox"
@@ -233,7 +233,7 @@ const Toggle = ({ id, variant, checked, disabled, required, text, onChange }) =>
         disabled={disabled}
         required={required}
         onChange={(e) => onChange(e.target.checked)}
-        className="h-4 w-4 rounded border-zinc-300"
+        className="h-4 w-4 rounded border-brand-border"
       />
       <span>{text}</span>
     </label>
@@ -334,10 +334,10 @@ const RepeaterField = ({ id, labelId, field, value, disabled, onChange }) => {
       {items.map((item, idx) => (
         <div
           key={idx}
-          className="rounded-xl border border-zinc-200 bg-zinc-50 p-4"
+          className="rounded-xl border border-brand-border bg-brand-bg p-4"
         >
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-xs font-semibold text-zinc-700">
+            <span className="text-xs font-semibold text-foreground">
               {itemLabel} {idx + 1}
             </span>
             <button
@@ -358,7 +358,7 @@ const RepeaterField = ({ id, labelId, field, value, disabled, onChange }) => {
 
               return (
                 <div key={sub.name} className="space-y-1">
-                  <label htmlFor={subId} className="text-xs font-medium text-zinc-600">
+                  <label htmlFor={subId} className="text-xs font-medium text-brand-muted">
                     {sub.label}
                   </label>
                   {sub.type === "select" ? (
@@ -414,7 +414,7 @@ const RepeaterField = ({ id, labelId, field, value, disabled, onChange }) => {
         type="button"
         disabled={disabled}
         onClick={addItem}
-        className="flex items-center gap-2 rounded-lg border border-dashed border-zinc-300 px-3 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 disabled:opacity-50"
+        className="flex items-center gap-2 rounded-lg border border-dashed border-brand-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-brand-bg focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-primary/30 disabled:opacity-50"
       >
         <Plus size={15} aria-hidden="true" />
         {field.addLabel || "Add Item"}
@@ -482,15 +482,15 @@ const FieldRow = memo(function FieldRow({
           {isImage && <ImagePreview file={selectedFile} value={value} label={label} />}
           <div className={isImage ? "flex-1 space-y-3" : "space-y-3"}>
             <label className={DROPZONE_CLASSES}>
-              <Upload className="mb-2 h-5 w-5 text-zinc-500" aria-hidden="true" />
-              <span className="text-xs font-medium text-zinc-700">
+              <Upload className="mb-2 h-5 w-5 text-brand-muted" aria-hidden="true" />
+              <span className="text-xs font-medium text-foreground">
                 {isImage
                   ? selectedFile
                     ? "Choose another image"
                     : "Upload image"
                   : "Click to upload"}
               </span>
-              <span className="mt-1 text-[11px] text-zinc-500">
+              <span className="mt-1 text-[11px] text-brand-muted">
                 {isImage
                   ? "Supported image formats"
                   : multiple
@@ -587,7 +587,7 @@ const FieldRow = memo(function FieldRow({
           {normalizeOptions(options).map((o) => (
             <label
               key={String(o.value)}
-              className="flex cursor-pointer items-center gap-2 text-sm text-zinc-700"
+              className="flex cursor-pointer items-center gap-2 text-sm text-foreground"
             >
               <input
                 type="radio"
@@ -639,7 +639,7 @@ const FieldRow = memo(function FieldRow({
             {tags.map((tag, i) => (
               <span
                 key={`${tag}-${i}`}
-                className="flex items-center gap-1 rounded-full bg-zinc-100 px-3 py-1 text-xs text-zinc-700"
+                className="flex items-center gap-1 rounded-full bg-brand-bg px-3 py-1 text-xs text-foreground"
               >
                 {tag}
                 <button
@@ -757,7 +757,7 @@ const FieldRow = memo(function FieldRow({
         ))}
       {renderControl()}
       {field.description && (
-        <p className="text-xs text-zinc-500">{field.description}</p>
+        <p className="text-xs text-brand-muted">{field.description}</p>
       )}
     </div>
   );
@@ -940,13 +940,13 @@ const AssetForm = ({
         ))}
       </div>
 
-      <div className="flex items-center justify-end gap-3 border-t border-zinc-100 pt-5">
+      <div className="flex items-center justify-end gap-3 border-t border-brand-border pt-5">
         {onCancel && (
           <button
             type="button"
             onClick={onCancel}
             disabled={loading}
-            className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 disabled:opacity-50"
+            className="btn btn-secondary"
           >
             {cancelLabel}
           </button>
@@ -955,7 +955,7 @@ const AssetForm = ({
         <button
           type="submit"
           disabled={loading}
-          className="flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-2 text-xs font-semibold text-white hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn btn-primary"
         >
           {loading && (
             <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />

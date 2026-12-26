@@ -150,10 +150,10 @@ const Expenses = () => {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-brand-dark">
             Expenses
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-brand-muted">
             Financial overview of all recorded outgoing payments.
           </p>
         </div>
@@ -161,7 +161,7 @@ const Expenses = () => {
         <button
           onClick={refresh}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-brand-border px-4 py-2 text-sm font-medium text-foreground hover:bg-brand-bg disabled:opacity-50"
         >
           <RefreshCw size={16} className={loading ? "animate-spin" : ""} />
           Refresh
@@ -207,10 +207,10 @@ const Expenses = () => {
       </div>
 
       {/* Category breakdown */}
-      <section className="rounded-xl border border-gray-200 bg-white p-5">
+      <section className="rounded-xl border border-brand-border bg-brand-card p-5">
         <div className="mb-4 flex items-center gap-2">
-          <TrendingDown size={19} className="text-gray-500" />
-          <h2 className="font-semibold text-gray-900">
+          <TrendingDown size={19} className="text-brand-muted" />
+          <h2 className="font-semibold text-brand-dark">
             Expense Breakdown
           </h2>
         </div>
@@ -228,22 +228,22 @@ const Expenses = () => {
               return (
                 <div key={category}>
                   <div className="mb-1 flex items-center justify-between gap-3 text-sm">
-                    <span className="font-medium text-gray-700">
+                    <span className="font-medium text-foreground">
                       {category}
                     </span>
-                    <span className="font-semibold text-gray-900">
+                    <span className="font-semibold text-brand-dark">
                       {formatCurrency(amount)}
                     </span>
                   </div>
 
-                  <div className="h-2 overflow-hidden rounded-full bg-gray-100">
+                  <div className="h-2 overflow-hidden rounded-full bg-brand-bg">
                     <div
-                      className="h-full rounded-full bg-blue-600"
+                      className="h-full rounded-full bg-brand-primary"
                       style={{ width: `${percentage}%` }}
                     />
                   </div>
 
-                  <p className="mt-1 text-xs text-gray-400">
+                  <p className="mt-1 text-xs text-brand-muted">
                     {percentage.toFixed(1)}% of total expenses
                   </p>
                 </div>
@@ -254,14 +254,14 @@ const Expenses = () => {
       </section>
 
       {/* Expense history */}
-      <section className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-        <div className="border-b border-gray-200 p-5">
+      <section className="card overflow-hidden p-0">
+        <div className="border-b border-brand-border p-5">
           <div className="mb-4 flex items-center gap-2">
-            <Receipt size={19} className="text-gray-500" />
-            <h2 className="font-semibold text-gray-900">
+            <Receipt size={19} className="text-brand-muted" />
+            <h2 className="section-title mb-0">
               Expense History
             </h2>
-            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-600">
+            <span className="badge badge-neutral">
               {filteredRecords.length}
             </span>
           </div>
@@ -270,20 +270,20 @@ const Expenses = () => {
             <div className="relative md:col-span-1">
               <Search
                 size={17}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
               />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search expenses..."
-                className="w-full rounded-lg border border-gray-200 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-blue-500"
+                className="input pl-9 pr-3"
               />
             </div>
 
             <select
               value={categoryFilter}
               onChange={(e) => setCategoryFilter(e.target.value)}
-              className="rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+              className="select"
             >
               <option value="all">All Categories</option>
               {categories.map((category) => (
@@ -296,7 +296,7 @@ const Expenses = () => {
             <select
               value={monthFilter}
               onChange={(e) => setMonthFilter(e.target.value)}
-              className="rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+              className="select"
             >
               <option value="all">All Months</option>
               {months.map((month) => (
@@ -319,7 +319,7 @@ const Expenses = () => {
           <>
             <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-sm">
-                <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+                <thead className="bg-brand-bg text-xs uppercase text-brand-muted">
                   <tr>
                     <th className="px-5 py-3 font-medium">Date</th>
                     <th className="px-5 py-3 font-medium">Recipient</th>
@@ -332,27 +332,27 @@ const Expenses = () => {
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-brand-border">
                   {filteredRecords.map((item) => (
-                    <tr key={item.id} className="hover:bg-gray-50">
-                      <td className="whitespace-nowrap px-5 py-4 text-gray-600">
+                    <tr key={item.id} className="hover:bg-brand-bg">
+                      <td className="whitespace-nowrap px-5 py-4 text-brand-muted">
                         {formatDate(item.date)}
                       </td>
-                      <td className="px-5 py-4 font-medium text-gray-900">
+                      <td className="px-5 py-4 font-medium text-brand-dark">
                         {item.recipient}
                       </td>
                       <td className="px-5 py-4">
-                        <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs text-gray-700">
+                        <span className="rounded-full bg-brand-bg px-2.5 py-1 text-xs text-foreground">
                           {item.category}
                         </span>
                       </td>
-                      <td className="max-w-xs truncate px-5 py-4 text-gray-500">
+                      <td className="max-w-xs truncate px-5 py-4 text-brand-muted">
                         {item.description || "—"}
                       </td>
-                      <td className="px-5 py-4 text-gray-600">
+                      <td className="px-5 py-4 text-brand-muted">
                         {item.method}
                       </td>
-                      <td className="whitespace-nowrap px-5 py-4 text-right font-semibold text-gray-900">
+                      <td className="whitespace-nowrap px-5 py-4 text-right font-semibold text-brand-dark">
                         {formatCurrency(item.amount)}
                       </td>
                     </tr>
@@ -361,30 +361,30 @@ const Expenses = () => {
               </table>
             </div>
 
-            <div className="divide-y divide-gray-100 md:hidden">
+            <div className="divide-y divide-brand-border md:hidden">
               {filteredRecords.map((item) => (
                 <div key={item.id} className="space-y-2 p-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="font-medium text-gray-900">
+                      <p className="font-medium text-brand-dark">
                         {item.recipient}
                       </p>
-                      <p className="text-xs text-gray-500">
+                      <p className="text-xs text-brand-muted">
                         {formatDate(item.date)} · {item.category}
                       </p>
                     </div>
-                    <p className="whitespace-nowrap font-semibold text-gray-900">
+                    <p className="whitespace-nowrap font-semibold text-brand-dark">
                       {formatCurrency(item.amount)}
                     </p>
                   </div>
 
                   {item.description && (
-                    <p className="text-sm text-gray-600">
+                    <p className="text-sm text-brand-muted">
                       {item.description}
                     </p>
                   )}
 
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-brand-muted">
                     {item.method}
                   </p>
                 </div>
@@ -393,9 +393,9 @@ const Expenses = () => {
           </>
         )}
 
-        <div className="flex items-center justify-between border-t border-gray-200 bg-gray-50 px-5 py-3 text-sm">
-          <span className="text-gray-500">Filtered total</span>
-          <span className="font-bold text-gray-900">
+        <div className="flex items-center justify-between border-t border-brand-border bg-brand-bg px-5 py-3 text-sm">
+          <span className="text-brand-muted">Filtered total</span>
+          <span className="font-bold text-brand-dark">
             {formatCurrency(
               filteredRecords.reduce((sum, item) => sum + item.amount, 0)
             )}
@@ -403,7 +403,7 @@ const Expenses = () => {
         </div>
       </section>
 
-      <p className="text-xs text-gray-400">
+      <p className="text-xs text-brand-muted">
         This report includes recorded payments from Pay Bills. It does not
         represent unpaid expenses or outstanding salary obligations.
       </p>
@@ -412,20 +412,20 @@ const Expenses = () => {
 };
 
 const SummaryCard = ({ title, value, subtitle, icon: Icon }) => (
-  <div className="rounded-xl border border-gray-200 bg-white p-5">
+  <div className="rounded-xl border border-brand-border bg-brand-card p-5">
     <div className="flex items-center justify-between">
-      <p className="text-sm font-medium text-gray-500">{title}</p>
-      <div className="rounded-lg bg-gray-100 p-2">
-        <Icon size={19} className="text-gray-600" />
+      <p className="text-sm font-medium text-brand-muted">{title}</p>
+      <div className="rounded-lg bg-brand-bg p-2">
+        <Icon size={19} className="text-brand-muted" />
       </div>
     </div>
-    <p className="mt-3 text-2xl font-bold text-gray-900">{value}</p>
-    <p className="mt-1 text-xs text-gray-400">{subtitle}</p>
+    <p className="mt-3 text-2xl font-bold text-brand-dark">{value}</p>
+    <p className="mt-1 text-xs text-brand-muted">{subtitle}</p>
   </div>
 );
 
 const Loading = () => (
-  <div className="flex items-center justify-center gap-2 p-10 text-sm text-gray-500">
+  <div className="flex items-center justify-center gap-2 p-10 text-sm text-brand-muted">
     <Loader2 size={18} className="animate-spin" />
     Loading expenses...
   </div>
@@ -433,8 +433,8 @@ const Loading = () => (
 
 const EmptyState = ({ message }) => (
   <div className="flex flex-col items-center justify-center gap-2 p-10 text-center">
-    <Filter size={24} className="text-gray-300" />
-    <p className="text-sm text-gray-500">{message}</p>
+    <Filter size={24} className="text-brand-muted/50" />
+    <p className="text-sm text-brand-muted">{message}</p>
   </div>
 );
 

@@ -74,7 +74,7 @@ const STATUS_CONFIG = {
   },
   excused: {
     label: "Excused",
-    color: "bg-blue-50 text-blue-700 border-blue-200",
+    color: "bg-brand-primary/10 text-brand-primary border-brand-primary/25",
     icon: ClipboardList,
   },
 };
@@ -421,7 +421,7 @@ const Attendance = () => {
   if (loading || studentsLoading) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <RefreshCw className="h-6 w-6 animate-spin text-zinc-400" />
+        <RefreshCw className="h-6 w-6 animate-spin text-brand-muted" />
       </div>
     );
   }
@@ -430,7 +430,7 @@ const Attendance = () => {
     const currentError = error || studentsError;
 
     return (
-      <div className="rounded-xl border border-red-200 bg-white p-6">
+      <div className="rounded-xl border border-red-200 bg-brand-card p-6">
         <div className="flex items-center gap-2 text-sm text-red-600">
           <AlertCircle size={18} />
           {currentError?.message || "Could not load attendance data."}
@@ -439,7 +439,7 @@ const Attendance = () => {
         <button
           type="button"
           onClick={handleRefresh}
-          className="mt-4 rounded-lg bg-zinc-900 px-4 py-2 text-sm text-white"
+          className="mt-4 rounded-lg bg-brand-dark px-4 py-2 text-sm text-white"
         >
           Try again
         </button>
@@ -457,11 +457,11 @@ const Attendance = () => {
 
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-semibold text-zinc-900">
+          <h1 className="text-2xl font-semibold text-brand-dark">
             Attendance
           </h1>
 
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-brand-muted">
             Monitor attendance across all classes and batches.
           </p>
         </div>
@@ -469,7 +469,7 @@ const Attendance = () => {
         <button
           type="button"
           onClick={handleRefresh}
-          className="flex items-center justify-center gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+          className="flex items-center justify-center gap-2 rounded-lg border border-brand-border bg-brand-card px-4 py-2.5 text-sm font-medium text-foreground hover:bg-brand-bg"
         >
           <RefreshCw size={15} />
           Refresh
@@ -478,7 +478,7 @@ const Attendance = () => {
 
       {/* REPORT TYPE */}
 
-      <div className="flex flex-wrap gap-2 rounded-xl border border-zinc-200 bg-white p-2">
+      <div className="flex flex-wrap gap-2 rounded-xl border border-brand-border bg-brand-card p-2">
         {REPORT_TYPES.map((report) => {
           const Icon = report.icon;
           const active = reportType === report.value;
@@ -490,8 +490,8 @@ const Attendance = () => {
               onClick={() => handleReportChange(report.value)}
               className={`flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition ${
                 active
-                  ? "bg-zinc-900 text-white"
-                  : "text-zinc-600 hover:bg-zinc-100"
+                  ? "bg-brand-dark text-white"
+                  : "text-brand-muted hover:bg-brand-bg"
               }`}
             >
               <Icon size={16} />
@@ -503,10 +503,10 @@ const Attendance = () => {
 
       {/* REPORT PERIOD */}
 
-      <div className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-4 sm:flex-row sm:items-center">
+      <div className="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
         {reportType === "daily" && (
           <>
-            <div className="flex items-center gap-2 text-sm font-medium text-zinc-700">
+            <div className="flex items-center gap-2 text-sm font-medium text-foreground">
               <CalendarDays size={17} />
               Attendance date
             </div>
@@ -515,13 +515,13 @@ const Attendance = () => {
               type="date"
               value={selectedDate}
               onChange={(event) => setSelectedDate(event.target.value)}
-              className="rounded-lg border border-zinc-200 px-3 py-2 text-sm outline-none focus:border-zinc-500"
+              className="input w-auto"
             />
 
             <button
               type="button"
               onClick={() => setSelectedDate(getLocalDate())}
-              className="text-sm font-medium text-zinc-600 hover:text-zinc-900"
+              className="btn btn-secondary min-h-0 px-3 py-1.5 text-xs"
             >
               Today
             </button>
@@ -530,7 +530,7 @@ const Attendance = () => {
 
         {reportType === "monthly" && (
           <>
-            <div className="flex items-center gap-2 text-sm font-medium text-zinc-700">
+            <div className="flex items-center gap-2 text-sm font-medium text-foreground">
               <CalendarRange size={17} />
               Attendance month
             </div>
@@ -539,24 +539,24 @@ const Attendance = () => {
               type="month"
               value={selectedMonth}
               onChange={(event) => setSelectedMonth(event.target.value)}
-              className="rounded-lg border border-zinc-200 px-3 py-2 text-sm outline-none focus:border-zinc-500"
+              className="input w-auto"
             />
 
-            <span className="text-xs text-zinc-500">
+            <span className="text-xs text-brand-muted">
               Based on recorded attendance sessions.
             </span>
           </>
         )}
 
         {reportType === "class" && (
-          <div className="flex items-center gap-2 text-sm font-medium text-zinc-700">
+          <div className="flex items-center gap-2 text-sm font-medium text-foreground">
             <GraduationCap size={18} />
             Class-wise attendance report
           </div>
         )}
 
         {reportType === "batch" && (
-          <div className="flex items-center gap-2 text-sm font-medium text-zinc-700">
+          <div className="flex items-center gap-2 text-sm font-medium text-foreground">
             <Layers size={18} />
             Batch-wise attendance report
           </div>
@@ -565,11 +565,11 @@ const Attendance = () => {
 
       {/* FILTERS */}
 
-      <div className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-4">
+      <div className="card flex flex-col gap-3 p-4">
         <div className="relative">
           <Search
             size={17}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
           />
 
           <input
@@ -577,7 +577,7 @@ const Attendance = () => {
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search student, ID, class or batch..."
-            className="w-full rounded-lg border border-zinc-200 py-2.5 pl-10 pr-3 text-sm outline-none focus:border-zinc-500"
+            className="input pl-10 pr-3"
           />
         </div>
 
@@ -588,7 +588,7 @@ const Attendance = () => {
               setSelectedClass(event.target.value);
               setSelectedBatch("all");
             }}
-            className="rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-zinc-500"
+            className="select"
           >
             <option value="all">All classes</option>
 
@@ -602,7 +602,7 @@ const Attendance = () => {
           <select
             value={selectedBatch}
             onChange={(event) => setSelectedBatch(event.target.value)}
-            className="rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-zinc-500"
+            className="select"
           >
             <option value="all">All batches</option>
 
@@ -616,7 +616,7 @@ const Attendance = () => {
           <select
             value={selectedStatus}
             onChange={(event) => setSelectedStatus(event.target.value)}
-            className="rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-zinc-500"
+            className="select"
           >
             <option value="all">All statuses</option>
             <option value="present">Present</option>
@@ -668,24 +668,24 @@ const Attendance = () => {
 
       {/* ATTENDANCE RATE */}
 
-      <div className="rounded-xl border border-zinc-200 bg-white p-5">
+      <div className="rounded-xl border border-brand-border bg-brand-card p-5">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-medium text-zinc-700">
+            <p className="text-sm font-medium text-foreground">
               Attendance rate
             </p>
 
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-brand-muted">
               Present and late records divided by all marked records.
             </p>
           </div>
 
-          <span className="text-2xl font-semibold tabular-nums text-zinc-900">
+          <span className="text-2xl font-semibold tabular-nums text-brand-dark">
             {statistics.attendanceRate}%
           </span>
         </div>
 
-        <div className="mt-4 h-2 overflow-hidden rounded-full bg-zinc-100">
+        <div className="mt-4 h-2 overflow-hidden rounded-full bg-brand-bg">
           <div
             className="h-full rounded-full bg-green-500 transition-all"
             style={{ width: `${statistics.attendanceRate}%` }}
@@ -703,7 +703,7 @@ const Attendance = () => {
           emptyMessage="No class attendance records found."
         >
           <table className="w-full min-w-[850px] text-left text-sm">
-            <thead className="bg-zinc-50 text-xs text-zinc-500">
+            <thead className="bg-brand-bg text-xs text-brand-muted">
               <tr>
                 <th className="px-5 py-3 font-medium">Class</th>
                 <th className="px-5 py-3 font-medium">Students</th>
@@ -716,18 +716,18 @@ const Attendance = () => {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-zinc-100">
+            <tbody className="divide-y divide-brand-border">
               {classReports.map((report) => (
-                <tr key={report.key} className="hover:bg-zinc-50">
-                  <td className="px-5 py-3.5 font-medium text-zinc-800">
+                <tr key={report.key} className="hover:bg-brand-bg">
+                  <td className="px-5 py-3.5 font-medium text-foreground">
                     {report.name}
                   </td>
 
-                  <td className="px-5 py-3.5 text-zinc-600">
+                  <td className="px-5 py-3.5 text-brand-muted">
                     {report.studentsCount}
                   </td>
 
-                  <td className="px-5 py-3.5 text-zinc-600">
+                  <td className="px-5 py-3.5 text-brand-muted">
                     {report.sessions}
                   </td>
 
@@ -743,11 +743,11 @@ const Attendance = () => {
                     {report.late}
                   </td>
 
-                  <td className="px-5 py-3.5 text-blue-700">
+                  <td className="px-5 py-3.5 text-brand-primary">
                     {report.excused}
                   </td>
 
-                  <td className="px-5 py-3.5 font-semibold text-zinc-800">
+                  <td className="px-5 py-3.5 font-semibold text-foreground">
                     {report.attendanceRate}%
                   </td>
                 </tr>
@@ -767,7 +767,7 @@ const Attendance = () => {
           emptyMessage="No batch attendance records found."
         >
           <table className="w-full min-w-[950px] text-left text-sm">
-            <thead className="bg-zinc-50 text-xs text-zinc-500">
+            <thead className="bg-brand-bg text-xs text-brand-muted">
               <tr>
                 <th className="px-5 py-3 font-medium">Batch</th>
                 <th className="px-5 py-3 font-medium">Class</th>
@@ -781,22 +781,22 @@ const Attendance = () => {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-zinc-100">
+            <tbody className="divide-y divide-brand-border">
               {batchReports.map((report) => (
-                <tr key={report.key} className="hover:bg-zinc-50">
-                  <td className="px-5 py-3.5 font-medium text-zinc-800">
+                <tr key={report.key} className="hover:bg-brand-bg">
+                  <td className="px-5 py-3.5 font-medium text-foreground">
                     {report.batchName}
                   </td>
 
-                  <td className="px-5 py-3.5 text-zinc-600">
+                  <td className="px-5 py-3.5 text-brand-muted">
                     {report.className}
                   </td>
 
-                  <td className="px-5 py-3.5 text-zinc-600">
+                  <td className="px-5 py-3.5 text-brand-muted">
                     {report.studentsCount}
                   </td>
 
-                  <td className="px-5 py-3.5 text-zinc-600">
+                  <td className="px-5 py-3.5 text-brand-muted">
                     {report.sessions}
                   </td>
 
@@ -812,11 +812,11 @@ const Attendance = () => {
                     {report.late}
                   </td>
 
-                  <td className="px-5 py-3.5 text-blue-700">
+                  <td className="px-5 py-3.5 text-brand-primary">
                     {report.excused}
                   </td>
 
-                  <td className="px-5 py-3.5 font-semibold text-zinc-800">
+                  <td className="px-5 py-3.5 font-semibold text-foreground">
                     {report.attendanceRate}%
                   </td>
                 </tr>
@@ -844,7 +844,7 @@ const Attendance = () => {
           emptyMessage="No attendance records found for the selected period and filters."
         >
           <table className="w-full min-w-[850px] text-left text-sm">
-            <thead className="bg-zinc-50 text-xs text-zinc-500">
+            <thead className="bg-brand-bg text-xs text-brand-muted">
               <tr>
                 {reportType === "monthly" && (
                   <th className="px-5 py-3 font-medium">Date</th>
@@ -858,7 +858,7 @@ const Attendance = () => {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-zinc-100">
+            <tbody className="divide-y divide-brand-border">
               {filteredRecords
                 .slice()
                 .sort((a, b) => {
@@ -871,29 +871,29 @@ const Attendance = () => {
                 .map((record, index) => (
                   <tr
                     key={`${record.batchId}-${record.studentId}-${record.date}-${index}`}
-                    className="hover:bg-zinc-50"
+                    className="hover:bg-brand-bg"
                   >
                     {reportType === "monthly" && (
-                      <td className="px-5 py-3.5 text-zinc-600">
+                      <td className="px-5 py-3.5 text-brand-muted">
                         {record.date}
                       </td>
                     )}
 
                     <td className="px-5 py-3.5">
-                      <span className="font-medium text-zinc-800">
+                      <span className="font-medium text-foreground">
                         {record.studentName}
                       </span>
                     </td>
 
-                    <td className="px-5 py-3.5 text-zinc-500">
+                    <td className="px-5 py-3.5 text-brand-muted">
                       {record.studentCode}
                     </td>
 
-                    <td className="px-5 py-3.5 text-zinc-600">
+                    <td className="px-5 py-3.5 text-brand-muted">
                       {record.className}
                     </td>
 
-                    <td className="px-5 py-3.5 text-zinc-600">
+                    <td className="px-5 py-3.5 text-brand-muted">
                       {record.batchName}
                     </td>
 
@@ -915,24 +915,24 @@ const Attendance = () => {
 // ============================================================
 
 const STAT_COLORS = {
-  zinc: "bg-zinc-100 text-zinc-700",
+  zinc: "bg-brand-bg text-foreground",
   green: "bg-green-50 text-green-700",
   red: "bg-red-50 text-red-700",
   amber: "bg-amber-50 text-amber-700",
-  blue: "bg-blue-50 text-blue-700",
+  blue: "bg-brand-primary/10 text-brand-primary",
 };
 
 const StatCard = ({ label, value, icon: Icon, color }) => (
-  <div className="rounded-xl border border-zinc-200 bg-white p-4">
+  <div className="rounded-xl border border-brand-border bg-brand-card p-4">
     <div className="flex items-center justify-between">
-      <span className="text-sm text-zinc-500">{label}</span>
+      <span className="text-sm text-brand-muted">{label}</span>
 
       <div className={`rounded-lg p-2 ${STAT_COLORS[color]}`}>
         <Icon size={17} />
       </div>
     </div>
 
-    <p className="mt-3 text-2xl font-semibold tabular-nums text-zinc-900">
+    <p className="mt-3 text-2xl font-semibold tabular-nums text-brand-dark">
       {value}
     </p>
   </div>
@@ -952,28 +952,28 @@ const ReportTable = ({
   const isEmpty = count === 0;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
-      <div className="flex flex-col justify-between gap-2 border-b border-zinc-200 p-4 sm:flex-row sm:items-center">
+    <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-card">
+      <div className="flex flex-col justify-between gap-2 border-b border-brand-border p-4 sm:flex-row sm:items-center">
         <div>
-          <h2 className="font-semibold text-zinc-900">{title}</h2>
+          <h2 className="font-semibold text-brand-dark">{title}</h2>
 
-          <p className="mt-1 text-xs text-zinc-500">{subtitle}</p>
+          <p className="mt-1 text-xs text-brand-muted">{subtitle}</p>
         </div>
 
-        <span className="text-xs text-zinc-500">
+        <span className="text-xs text-brand-muted">
           {count} {count === 1 ? "record" : "records"}
         </span>
       </div>
 
       {isEmpty ? (
         <div className="flex flex-col items-center justify-center px-4 py-16 text-center">
-          <ClipboardList size={32} className="text-zinc-300" />
+          <ClipboardList size={32} className="text-brand-muted/50" />
 
-          <h3 className="mt-3 text-sm font-semibold text-zinc-700">
+          <h3 className="mt-3 text-sm font-semibold text-foreground">
             No attendance records found
           </h3>
 
-          <p className="mt-1 max-w-sm text-xs text-zinc-500">
+          <p className="mt-1 max-w-sm text-xs text-brand-muted">
             {emptyMessage}
           </p>
         </div>
@@ -993,7 +993,7 @@ const StatusBadge = ({ status }) => {
 
   if (!config) {
     return (
-      <span className="rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-xs text-zinc-600">
+      <span className="rounded-full border border-brand-border bg-brand-bg px-2.5 py-1 text-xs text-brand-muted">
         {status || "Unknown"}
       </span>
     );

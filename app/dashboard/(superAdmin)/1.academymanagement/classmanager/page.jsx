@@ -157,19 +157,19 @@ const ClassManager = () => {
   };
 
   return (
-    <div className="mx-auto min-h-screen max-w-7xl space-y-6 bg-zinc-50 p-6">
+    <div className="page-container mx-auto min-h-screen max-w-7xl space-y-6 bg-brand-bg">
       {/* Header */}
-      <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="card page-header mb-0">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-sm">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-dark text-white shadow-sm">
             <School size={20} />
           </div>
 
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
+            <h1 className="page-title">
               Class & Grade Manager
             </h1>
-            <p className="mt-0.5 text-xs text-zinc-500">
+            <p className="page-description">
               Manage the grades, courses, and fee structures offered by your
               institution.
             </p>
@@ -179,7 +179,7 @@ const ClassManager = () => {
         <button
           type="button"
           onClick={handleCreateClass}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-zinc-950 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-zinc-800"
+          className="btn btn-primary shrink-0"
         >
           <Plus size={15} />
           Create New Class
@@ -187,13 +187,13 @@ const ClassManager = () => {
       </div>
 
       {/* Class Table */}
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-4">
+      <div className="card overflow-hidden p-0">
+        <div className="card-header mb-0 border-b border-brand-border px-6 py-4">
           <div>
-            <h2 className="text-sm font-bold text-zinc-900">
+            <h2 className="section-title mb-0 text-sm font-bold">
               Registered Classes & Grades
             </h2>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="page-description mt-1 text-xs">
               {classes.length} registered{" "}
               {classes.length === 1 ? "class" : "classes"}
             </p>
@@ -201,49 +201,49 @@ const ClassManager = () => {
         </div>
 
         {classLoading ? (
-          <div className="flex items-center justify-center gap-2 p-12 text-xs text-zinc-500">
+          <div className="empty-state flex items-center justify-center gap-2 text-xs">
             <Loader2 size={18} className="animate-spin" />
             Loading classes...
           </div>
         ) : classError ? (
-          <div className="flex items-center gap-2 p-8 text-sm text-red-700">
+          <div className="error-message flex items-center gap-2 p-8">
             <AlertCircle size={18} />
             {classError?.message || "Could not load classes."}
           </div>
         ) : classes.length === 0 ? (
-          <div className="p-12 text-center">
-            <School size={32} className="mx-auto mb-3 text-zinc-300" />
-            <h3 className="text-sm font-semibold text-zinc-800">
+          <div className="empty-state">
+            <School size={32} className="mx-auto mb-3 text-brand-muted/50" />
+            <h3 className="text-sm font-semibold text-foreground">
               No classes registered
             </h3>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-brand-muted">
               Create your first class to get started.
             </p>
             <button
               type="button"
               onClick={handleCreateClass}
-              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
+              className="btn btn-primary mt-4"
             >
               <Plus size={14} />
               Create Class
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[850px] text-left">
-              <thead className="bg-zinc-50">
-                <tr className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-                  <th className="px-5 py-4">Code</th>
-                  <th className="px-5 py-4">Grade / Class</th>
-                  <th className="px-5 py-4">Medium / Stream</th>
-                  <th className="px-5 py-4">Capacity</th>
-                  <th className="px-5 py-4">Fee Structure</th>
-                  <th className="px-5 py-4">Status</th>
-                  <th className="px-5 py-4 text-right">Action</th>
+          <div className="table-container rounded-none border-0">
+            <table className="table min-w-[850px]">
+              <thead>
+                <tr className="text-[10px] uppercase tracking-wider">
+                  <th>Code</th>
+                  <th>Grade / Class</th>
+                  <th>Medium / Stream</th>
+                  <th>Capacity</th>
+                  <th>Fee Structure</th>
+                  <th>Status</th>
+                  <th className="text-right">Action</th>
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-zinc-100">
+              <tbody className="divide-y divide-brand-border">
                 {classes.map((asset) => {
                   const data = getClassData(asset);
                   const fees = Array.isArray(data.fees) ? data.fees : [];
@@ -258,46 +258,46 @@ const ClassManager = () => {
                   return (
                     <tr
                       key={id}
-                      className="transition hover:bg-zinc-50"
+                      className="transition hover:bg-brand-bg"
                     >
                       <td className="px-5 py-4">
-                        <span className="rounded bg-zinc-100 px-2 py-1 text-[10px] font-semibold text-zinc-700">
+                        <span className="rounded bg-brand-bg px-2 py-1 text-[10px] font-semibold text-foreground">
                           {data.code || "—"}
                         </span>
                       </td>
 
                       <td className="px-5 py-4">
-                        <p className="text-xs font-semibold text-zinc-900">
+                        <p className="text-xs font-semibold text-brand-dark">
                           {data.title || "Untitled Class"}
                         </p>
                         {data.grade && (
-                          <p className="mt-1 text-[10px] text-zinc-400">
+                          <p className="mt-1 text-[10px] text-brand-muted">
                             {data.grade}
                           </p>
                         )}
                       </td>
 
                       <td className="px-5 py-4">
-                        <p className="text-xs text-zinc-700">
+                        <p className="text-xs text-foreground">
                           {data.medium || "—"}
                         </p>
-                        <p className="mt-1 text-[10px] capitalize text-zinc-400">
+                        <p className="mt-1 text-[10px] capitalize text-brand-muted">
                           {data.stream || "—"}
                         </p>
                       </td>
 
-                      <td className="px-5 py-4 text-xs tabular-nums text-zinc-700">
+                      <td className="px-5 py-4 text-xs tabular-nums text-foreground">
                         {data.defaultCapacity ?? "—"}
                       </td>
 
                       <td className="px-5 py-4">
                         {fees.length > 0 ? (
                           <div>
-                            <div className="flex items-center gap-1.5 text-xs font-semibold text-zinc-900">
-                              <Wallet size={13} className="text-zinc-400" />
+                            <div className="flex items-center gap-1.5 text-xs font-semibold text-brand-dark">
+                              <Wallet size={13} className="text-brand-muted" />
                               {formatAmount(totalFees)}
                             </div>
-                            <p className="mt-1 text-[10px] text-zinc-500">
+                            <p className="mt-1 text-[10px] text-brand-muted">
                               {fees.length} fee{" "}
                               {fees.length === 1 ? "type" : "types"}
                             </p>
@@ -305,20 +305,20 @@ const ClassManager = () => {
                               {fees.slice(0, 3).map((fee, index) => (
                                 <span
                                   key={`${fee.name}-${index}`}
-                                  className="rounded bg-zinc-100 px-1.5 py-0.5 text-[9px] text-zinc-600"
+                                  className="rounded bg-brand-bg px-1.5 py-0.5 text-[9px] text-brand-muted"
                                 >
                                   {FEE_LABELS[fee.name] || fee.name}
                                 </span>
                               ))}
                               {fees.length > 3 && (
-                                <span className="text-[9px] text-zinc-400">
+                                <span className="text-[9px] text-brand-muted">
                                   +{fees.length - 3} more
                                 </span>
                               )}
                             </div>
                           </div>
                         ) : (
-                          <span className="text-[10px] text-zinc-400">
+                          <span className="text-[10px] text-brand-muted">
                             No fees configured
                           </span>
                         )}
@@ -331,7 +331,7 @@ const ClassManager = () => {
                               ? "bg-emerald-50 text-emerald-700"
                               : data.status === "draft"
                                 ? "bg-amber-50 text-amber-700"
-                                : "bg-zinc-100 text-zinc-600"
+                                : "bg-brand-bg text-brand-muted"
                           }`}
                         >
                           {data.status || "Unknown"}
@@ -342,7 +342,7 @@ const ClassManager = () => {
                         <button
                           type="button"
                           onClick={() => handleEditClass(asset)}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-2 text-[10px] font-semibold text-zinc-700 transition hover:border-zinc-400 hover:bg-white hover:text-zinc-950"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-brand-border px-3 py-2 text-[10px] font-semibold text-foreground transition hover:border-brand-muted/50 hover:bg-brand-card hover:text-brand-dark"
                         >
                           <Pencil size={12} />
                           Edit

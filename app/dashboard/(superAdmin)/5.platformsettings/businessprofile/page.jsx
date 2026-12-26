@@ -122,15 +122,15 @@ const ProfileField = ({ icon: Icon, label, value }) => {
   return (
     <div className="flex items-start gap-3">
       {Icon && (
-        <Icon size={16} className="mt-0.5 shrink-0 text-gray-400" />
+        <Icon size={16} className="mt-0.5 shrink-0 text-brand-muted" />
       )}
 
       <div className="min-w-0">
-        <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
+        <p className="text-[11px] font-medium uppercase tracking-wide text-brand-muted">
           {label}
         </p>
 
-        <p className="mt-0.5 break-words text-sm text-gray-700">
+        <p className="mt-0.5 break-words text-sm text-foreground">
           {formattedValue}
         </p>
       </div>
@@ -139,8 +139,8 @@ const ProfileField = ({ icon: Icon, label, value }) => {
 };
 
 const Section = ({ title, children }) => (
-  <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
-    <h2 className="mb-5 border-b border-gray-100 pb-3 text-sm font-semibold text-gray-900">
+  <section className="rounded-xl border border-brand-border bg-brand-card p-5 shadow-sm">
+    <h2 className="mb-5 border-b border-brand-border pb-3 text-sm font-semibold text-brand-dark">
       {title}
     </h2>
 
@@ -292,7 +292,7 @@ const BusinessProfile = () => {
   if (loading) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="flex items-center gap-3 text-sm text-gray-500">
+        <div className="flex items-center gap-3 text-sm text-brand-muted">
           <Loader2 size={20} className="animate-spin" />
           Loading institution profile...
         </div>
@@ -302,24 +302,24 @@ const BusinessProfile = () => {
 
   if (!profile) {
     return (
-      <div className="mx-auto flex min-h-[70vh] max-w-3xl items-center justify-center p-6">
-        <div className="w-full rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
-          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
+      <div className="page-container mx-auto flex min-h-[70vh] max-w-3xl items-center justify-center">
+        <div className="card w-full p-8 text-center">
+          <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-bg text-foreground">
             <Building2 size={30} />
           </div>
 
-          <h1 className="text-xl font-bold text-gray-900">
+          <h1 className="page-title">
             No Institution Profile Found
           </h1>
 
-          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-500">
+          <p className="page-description mx-auto mt-2 max-w-md leading-6">
             Create an institution profile to register your school,
             college, TVET institute or training center on LearnDesk.
           </p>
 
           <Link
             href={CREATE_PATH}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gray-900 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gray-800"
+            className="btn btn-primary mt-6"
           >
             <Plus size={17} />
             Create Institution Profile
@@ -330,24 +330,26 @@ const BusinessProfile = () => {
   }
 
   return (
-    <div className="mx-auto min-h-screen max-w-7xl space-y-6 bg-gray-50 p-4 sm:p-6">
+    <div className="page-container mx-auto min-h-screen max-w-7xl space-y-6 bg-brand-bg">
       {/* Header */}
-      <div>
-        <h1 className="text-xl font-bold tracking-tight text-gray-900">
-          Institution Profile
-        </h1>
+      <div className="page-header mb-0">
+        <div>
+          <h1 className="page-title">
+            Institution Profile
+          </h1>
 
-        <p className="mt-1 text-xs text-gray-500">
-          View and manage your institution&apos;s information.
-        </p>
+          <p className="page-description">
+            View and manage your institution&apos;s information.
+          </p>
+        </div>
       </div>
 
       {/* Main institution information */}
-      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-        <div className="border-b border-gray-200 bg-white p-6">
+      <div className="card overflow-hidden p-0">
+        <div className="border-b border-brand-border bg-brand-card p-6">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
             <div className="flex min-w-0 items-center gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-gray-50">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-brand-border bg-brand-bg">
                 {logo ? (
                   <img
                     src={logo}
@@ -355,24 +357,24 @@ const BusinessProfile = () => {
                     className="h-full w-full object-contain"
                   />
                 ) : (
-                  <GraduationCap size={30} className="text-gray-400" />
+                  <GraduationCap size={30} className="text-brand-muted" />
                 )}
               </div>
 
               <div className="min-w-0">
-                <h2 className="text-lg font-bold text-gray-900">
+                <h2 className="section-title mb-0 text-lg">
                   {institutionName}
                 </h2>
 
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   {profileData.institutionType && (
-                    <span className="rounded-md bg-gray-100 px-2.5 py-1 text-xs font-medium text-gray-600">
+                    <span className="badge badge-neutral rounded-md">
                       {profileData.institutionType}
                     </span>
                   )}
 
                   {profileData.shortCode && (
-                    <span className="rounded-md border border-gray-200 px-2.5 py-1 text-xs font-medium text-gray-600">
+                    <span className="badge badge-neutral rounded-md border border-brand-border bg-brand-card">
                       {profileData.shortCode}
                     </span>
                   )}
@@ -383,7 +385,7 @@ const BusinessProfile = () => {
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 href={CREATE_PATH}
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-300 px-4 py-2.5 text-xs font-semibold text-gray-700 transition hover:bg-gray-50"
+                className="btn btn-secondary"
               >
                 <Pencil size={14} />
                 Edit Profile
@@ -393,7 +395,7 @@ const BusinessProfile = () => {
         </div>
 
         {/* Quick contact information */}
-        <div className="grid grid-cols-1 gap-5 bg-gray-50 p-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-5 bg-brand-bg p-6 sm:grid-cols-2 lg:grid-cols-4">
           <ProfileField
             icon={Hash}
             label="EIIN / Registration"
@@ -451,11 +453,11 @@ const BusinessProfile = () => {
                           value.length > 100 ? "sm:col-span-2" : ""
                         }
                       >
-                        <p className="text-[11px] font-medium uppercase tracking-wide text-gray-400">
+                        <p className="text-[11px] font-medium uppercase tracking-wide text-brand-muted">
                           {formatLabel(key)}
                         </p>
 
-                        <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-gray-700">
+                        <p className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-foreground">
                           {value}
                         </p>
 
@@ -464,7 +466,7 @@ const BusinessProfile = () => {
                             href={externalUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="mt-1 inline-flex items-center gap-1 text-xs text-blue-600 hover:underline"
+                            className="mt-1 inline-flex items-center gap-1 text-xs text-brand-primary hover:underline"
                           >
                             Visit link
                             <ExternalLink size={11} />
@@ -479,19 +481,19 @@ const BusinessProfile = () => {
           })}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center">
+        <div className="rounded-xl border border-dashed border-brand-border bg-brand-card p-8 text-center">
           <AlertCircle
-            className="mx-auto mb-3 text-gray-400"
+            className="mx-auto mb-3 text-brand-muted"
             size={24}
           />
 
-          <p className="text-sm font-medium text-gray-700">
+          <p className="text-sm font-medium text-foreground">
             Additional institution information has not been added.
           </p>
 
           <Link
             href={CREATE_PATH}
-            className="mt-3 inline-flex text-xs font-semibold text-blue-600 hover:underline"
+            className="mt-3 inline-flex text-xs font-semibold text-brand-primary hover:underline"
           >
             Complete institution profile
           </Link>

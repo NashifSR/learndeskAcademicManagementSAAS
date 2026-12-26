@@ -226,7 +226,7 @@ const Results = () => {
   };
 
   if (loading) {
-    return <div className="p-6 text-sm text-gray-500">Loading results...</div>;
+    return <div className="p-6 text-sm text-brand-muted">Loading results...</div>;
   }
 
   if (error) {
@@ -241,18 +241,18 @@ const Results = () => {
   }
 
   return (
-    <div className="space-y-5 p-4 sm:p-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="page-container space-y-5">
+      <div className="page-header mb-0">
         <div>
-          <h2 className="text-xl font-semibold text-gray-900">Results</h2>
-          <p className="mt-1 text-sm text-gray-500">
+          <h2 className="page-title">Results</h2>
+          <p className="page-description">
             View assessments and student results across batches.
           </p>
         </div>
 
         <button
           onClick={() => refresh?.()}
-          className="inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm hover:bg-gray-50"
+          className="btn btn-secondary"
         >
           <RefreshCw size={15} />
           Refresh
@@ -284,28 +284,28 @@ const Results = () => {
         />
       </div>
 
-      <div className="space-y-4 rounded-xl border border-gray-200 bg-white p-4">
+      <div className="card space-y-4 p-4">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative w-full lg:max-w-sm">
             <Search
               size={16}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
             />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search student, ID, batch or assessment..."
-              className="w-full rounded-lg border border-gray-300 py-2 pl-9 pr-3 text-sm outline-none focus:border-gray-500"
+              className="input pl-9 pr-3"
             />
           </div>
 
-          <div className="inline-flex w-fit rounded-lg bg-gray-100 p-1">
+          <div className="inline-flex w-fit rounded-lg bg-brand-bg p-1">
             <button
               onClick={() => setView("assessment")}
               className={`rounded-md px-3 py-1.5 text-sm ${
                 view === "assessment"
-                  ? "bg-white font-medium shadow-sm"
-                  : "text-gray-600"
+                  ? "bg-brand-card font-medium shadow-sm"
+                  : "text-brand-muted"
               }`}
             >
               Assessment-wise
@@ -314,8 +314,8 @@ const Results = () => {
               onClick={() => setView("student")}
               className={`rounded-md px-3 py-1.5 text-sm ${
                 view === "student"
-                  ? "bg-white font-medium shadow-sm"
-                  : "text-gray-600"
+                  ? "bg-brand-card font-medium shadow-sm"
+                  : "text-brand-muted"
               }`}
             >
               Student-wise
@@ -390,17 +390,17 @@ const Results = () => {
           <div className="flex items-end">
             <button
               onClick={clearFilters}
-              className="w-full rounded-lg border px-3 py-2 text-sm hover:bg-gray-50"
+              className="w-full rounded-lg border px-3 py-2 text-sm hover:bg-brand-bg"
             >
               Clear filters
             </button>
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-gray-200">
+        <div className="overflow-x-auto rounded-lg border border-brand-border">
           {view === "assessment" ? (
             <table className="w-full min-w-[950px] text-left text-sm">
-              <thead className="bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+              <thead className="bg-brand-bg text-xs uppercase tracking-wide text-brand-muted">
                 <tr>
                   <th className="px-4 py-3">Student</th>
                   <th className="px-4 py-3">Student ID</th>
@@ -412,12 +412,12 @@ const Results = () => {
                   <th className="px-4 py-3 text-right">Percentage</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-brand-border">
                 {filteredRows.map((row) => (
-                  <tr key={row.key} className="hover:bg-gray-50">
+                  <tr key={row.key} className="hover:bg-brand-bg">
                     <td className="px-4 py-3 font-medium">{row.studentName}</td>
                     <td
-                      className="px-4 py-3 text-gray-600"
+                      className="px-4 py-3 text-brand-muted"
                       title={row.studentId}
                     >
                       {row.studentCode || row.studentId}
@@ -442,7 +442,7 @@ const Results = () => {
             </table>
           ) : (
             <table className="w-full min-w-[750px] text-left text-sm">
-              <thead className="bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+              <thead className="bg-brand-bg text-xs uppercase tracking-wide text-brand-muted">
                 <tr>
                   <th className="px-4 py-3">Student</th>
                   <th className="px-4 py-3">Student ID</th>
@@ -453,12 +453,12 @@ const Results = () => {
                   <th className="px-4 py-3 text-right">Overall %</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-brand-border">
                 {studentRows.map((row) => (
-                  <tr key={row.key} className="hover:bg-gray-50">
+                  <tr key={row.key} className="hover:bg-brand-bg">
                     <td className="px-4 py-3 font-medium">{row.studentName}</td>
                     <td
-                      className="px-4 py-3 text-gray-600"
+                      className="px-4 py-3 text-brand-muted"
                       title={row.studentId}
                     >
                       {row.studentCode || row.studentId}
@@ -485,13 +485,13 @@ const Results = () => {
           {(view === "assessment"
             ? filteredRows.length
             : studentRows.length) === 0 && (
-            <div className="px-4 py-12 text-center text-sm text-gray-500">
+            <div className="px-4 py-12 text-center text-sm text-brand-muted">
               No results found.
             </div>
           )}
         </div>
 
-        <p className="text-xs text-gray-500">
+        <p className="text-xs text-brand-muted">
           Showing{" "}
           {view === "assessment" ? filteredRows.length : studentRows.length}{" "}
           {view === "assessment" ? "result records" : "students"}.
@@ -502,12 +502,12 @@ const Results = () => {
 };
 
 const SummaryCard = ({ icon, label, value }) => (
-  <div className="rounded-xl border border-gray-200 bg-white p-4">
-    <div className="flex items-center gap-2 text-gray-500">
+  <div className="rounded-xl border border-brand-border bg-brand-card p-4">
+    <div className="flex items-center gap-2 text-brand-muted">
       {icon}
       <span className="text-xs font-medium">{label}</span>
     </div>
-    <div className="mt-2 text-2xl font-semibold tabular-nums text-gray-900">
+    <div className="mt-2 text-2xl font-semibold tabular-nums text-brand-dark">
       {value}
     </div>
   </div>
@@ -515,13 +515,13 @@ const SummaryCard = ({ icon, label, value }) => (
 
 const FilterSelect = ({ label, value, onChange, children }) => (
   <div>
-    <label className="mb-1 block text-xs font-medium text-gray-600">
+    <label className="mb-1 block text-xs font-medium text-brand-muted">
       {label}
     </label>
     <select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:border-gray-500"
+      className="w-full rounded-lg border border-brand-border bg-brand-card px-3 py-2 text-sm outline-none focus:border-brand-primary"
     >
       {children}
     </select>

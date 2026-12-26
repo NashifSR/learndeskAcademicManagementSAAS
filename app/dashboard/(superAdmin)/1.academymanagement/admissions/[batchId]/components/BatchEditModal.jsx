@@ -21,23 +21,23 @@ const BatchEditModal = ({
 }) => {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/50 p-4 backdrop-blur-sm"
       onClick={() => !isProcessing && onClose()}
     >
       <form
         onSubmit={onSubmit}
         role="dialog"
         aria-modal="true"
-        className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl"
+        className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-card shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         {/* HEADER */}
-        <div className="flex items-center justify-between border-b border-zinc-100 p-5">
+        <div className="flex items-center justify-between border-b border-brand-border p-5">
           <div>
-            <h2 className="text-base font-bold text-zinc-950">
+            <h2 className="text-base font-bold text-brand-dark">
               Edit Batch
             </h2>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-brand-muted">
               Update batch information, class, teacher and schedule.
             </p>
           </div>
@@ -48,7 +48,7 @@ const BatchEditModal = ({
             disabled={isProcessing}
             aria-label="Close"
           >
-            <X size={19} className="text-zinc-400" />
+            <X size={19} className="text-brand-muted" />
           </button>
         </div>
 
@@ -63,7 +63,7 @@ const BatchEditModal = ({
           <div className="grid gap-4 sm:grid-cols-2">
             {/* CLASS */}
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+              <label className="mb-1.5 block text-xs font-medium text-foreground">
                 Class
               </label>
 
@@ -80,7 +80,7 @@ const BatchEditModal = ({
                     selected ? getClassNameFromRecord(selected) : ""
                   );
                 }}
-                className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-xs outline-none focus:border-zinc-900"
+                className="w-full rounded-lg border border-brand-border bg-brand-card px-3 py-2.5 text-xs outline-none focus:border-brand-dark"
               >
                 <option value="">Select class</option>
 
@@ -92,7 +92,7 @@ const BatchEditModal = ({
               </select>
 
               {classesLoading && (
-                <p className="mt-1 text-[10px] text-zinc-400">
+                <p className="mt-1 text-[10px] text-brand-muted">
                   Loading classes...
                 </p>
               )}
@@ -100,7 +100,7 @@ const BatchEditModal = ({
 
             {/* BATCH NAME */}
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+              <label className="mb-1.5 block text-xs font-medium text-foreground">
                 Batch Name *
               </label>
 
@@ -110,13 +110,13 @@ const BatchEditModal = ({
                 onChange={(event) =>
                   onChange("batchName", event.target.value)
                 }
-                className="w-full rounded-lg border border-zinc-200 px-3 py-2.5 text-xs outline-none focus:border-zinc-900"
+                className="w-full rounded-lg border border-brand-border px-3 py-2.5 text-xs outline-none focus:border-brand-dark"
               />
             </div>
 
             {/* BATCH CODE */}
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+              <label className="mb-1.5 block text-xs font-medium text-foreground">
                 Batch Code
               </label>
 
@@ -125,13 +125,13 @@ const BatchEditModal = ({
                 onChange={(event) =>
                   onChange("batchCode", event.target.value)
                 }
-                className="w-full rounded-lg border border-zinc-200 px-3 py-2.5 text-xs outline-none focus:border-zinc-900"
+                className="w-full rounded-lg border border-brand-border px-3 py-2.5 text-xs outline-none focus:border-brand-dark"
               />
             </div>
 
             {/* ASSIGNED TEACHER */}
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+              <label className="mb-1.5 block text-xs font-medium text-foreground">
                 Assigned Teacher
               </label>
 
@@ -148,7 +148,7 @@ const BatchEditModal = ({
                     teacher ? getTeacherName(teacher) : ""
                   );
                 }}
-                className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-xs outline-none focus:border-zinc-900"
+                className="w-full rounded-lg border border-brand-border bg-brand-card px-3 py-2.5 text-xs outline-none focus:border-brand-dark"
               >
                 <option value="">Not assigned</option>
 
@@ -169,7 +169,7 @@ const BatchEditModal = ({
               </select>
 
               {staffLoading && (
-                <p className="mt-1 text-[10px] text-zinc-400">
+                <p className="mt-1 text-[10px] text-brand-muted">
                   Loading staff...
                 </p>
               )}
@@ -177,7 +177,7 @@ const BatchEditModal = ({
 
             {/* BATCH STATUS */}
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+              <label className="mb-1.5 block text-xs font-medium text-foreground">
                 Batch Status
               </label>
 
@@ -186,7 +186,7 @@ const BatchEditModal = ({
                 onChange={(event) =>
                   onChange("status", event.target.value)
                 }
-                className="w-full rounded-lg border border-zinc-200 px-3 py-2.5 text-xs outline-none focus:border-zinc-900"
+                className="w-full rounded-lg border border-brand-border px-3 py-2.5 text-xs outline-none focus:border-brand-dark"
               >
                 {["open", "running", "completed", "closed"].map((status) => (
                   <option key={status} value={status}>
@@ -198,7 +198,7 @@ const BatchEditModal = ({
 
             {/* START DATE */}
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+              <label className="mb-1.5 block text-xs font-medium text-foreground">
                 Start Date
               </label>
 
@@ -208,13 +208,13 @@ const BatchEditModal = ({
                 onChange={(event) =>
                   onChange("startDate", event.target.value)
                 }
-                className="w-full rounded-lg border border-zinc-200 px-3 py-2.5 text-xs outline-none focus:border-zinc-900"
+                className="w-full rounded-lg border border-brand-border px-3 py-2.5 text-xs outline-none focus:border-brand-dark"
               />
             </div>
 
             {/* END DATE */}
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+              <label className="mb-1.5 block text-xs font-medium text-foreground">
                 End Date
               </label>
 
@@ -224,13 +224,13 @@ const BatchEditModal = ({
                 onChange={(event) =>
                   onChange("endDate", event.target.value)
                 }
-                className="w-full rounded-lg border border-zinc-200 px-3 py-2.5 text-xs outline-none focus:border-zinc-900"
+                className="w-full rounded-lg border border-brand-border px-3 py-2.5 text-xs outline-none focus:border-brand-dark"
               />
             </div>
 
             {/* START TIME */}
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+              <label className="mb-1.5 block text-xs font-medium text-foreground">
                 Start Time
               </label>
 
@@ -240,13 +240,13 @@ const BatchEditModal = ({
                 onChange={(event) =>
                   onChange("startTime", event.target.value)
                 }
-                className="w-full rounded-lg border border-zinc-200 px-3 py-2.5 text-xs outline-none focus:border-zinc-900"
+                className="w-full rounded-lg border border-brand-border px-3 py-2.5 text-xs outline-none focus:border-brand-dark"
               />
             </div>
 
             {/* END TIME */}
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+              <label className="mb-1.5 block text-xs font-medium text-foreground">
                 End Time
               </label>
 
@@ -256,13 +256,13 @@ const BatchEditModal = ({
                 onChange={(event) =>
                   onChange("endTime", event.target.value)
                 }
-                className="w-full rounded-lg border border-zinc-200 px-3 py-2.5 text-xs outline-none focus:border-zinc-900"
+                className="w-full rounded-lg border border-brand-border px-3 py-2.5 text-xs outline-none focus:border-brand-dark"
               />
             </div>
 
             {/* SCHEDULE */}
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+              <label className="mb-1.5 block text-xs font-medium text-foreground">
                 Schedule / Class Days
               </label>
 
@@ -272,13 +272,13 @@ const BatchEditModal = ({
                   onChange("schedule", event.target.value)
                 }
                 placeholder="e.g. Saturday, Monday, Wednesday"
-                className="w-full rounded-lg border border-zinc-200 px-3 py-2.5 text-xs outline-none focus:border-zinc-900"
+                className="w-full rounded-lg border border-brand-border px-3 py-2.5 text-xs outline-none focus:border-brand-dark"
               />
             </div>
 
             {/* DESCRIPTION */}
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-xs font-medium text-zinc-700">
+              <label className="mb-1.5 block text-xs font-medium text-foreground">
                 Description
               </label>
 
@@ -288,19 +288,19 @@ const BatchEditModal = ({
                 onChange={(event) =>
                   onChange("description", event.target.value)
                 }
-                className="w-full resize-none rounded-lg border border-zinc-200 px-3 py-2.5 text-xs outline-none focus:border-zinc-900"
+                className="w-full resize-none rounded-lg border border-brand-border px-3 py-2.5 text-xs outline-none focus:border-brand-dark"
               />
             </div>
           </div>
         </div>
 
         {/* FOOTER */}
-        <div className="flex justify-end gap-2 border-t border-zinc-100 px-5 py-4">
+        <div className="flex justify-end gap-2 border-t border-brand-border px-5 py-4">
           <button
             type="button"
             disabled={isProcessing}
             onClick={onClose}
-            className="rounded-lg border border-zinc-200 px-4 py-2.5 text-xs font-semibold text-zinc-700"
+            className="rounded-lg border border-brand-border px-4 py-2.5 text-xs font-semibold text-foreground"
           >
             Cancel
           </button>
@@ -308,7 +308,7 @@ const BatchEditModal = ({
           <button
             type="submit"
             disabled={isProcessing}
-            className="inline-flex items-center gap-2 rounded-lg bg-zinc-950 px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-lg bg-brand-dark px-4 py-2.5 text-xs font-semibold text-white disabled:opacity-50"
           >
             {isProcessing ? (
               <Loader2 size={14} className="animate-spin" />

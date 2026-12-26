@@ -183,7 +183,7 @@ const IssueCertificate = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-50 text-xs text-zinc-500">
+      <div className="flex min-h-screen items-center justify-center bg-brand-bg text-xs text-brand-muted">
         <Loader2 size={18} className="mr-2 animate-spin" />
         Loading certificate details...
       </div>
@@ -192,20 +192,20 @@ const IssueCertificate = () => {
 
   if (enrollmentsError || (!enrollment && !student)) {
     return (
-      <div className="min-h-screen bg-zinc-50 p-6">
-        <div className="mx-auto max-w-xl rounded-xl border border-red-200 bg-white p-6 text-center">
+      <div className="min-h-screen bg-brand-bg p-6">
+        <div className="mx-auto max-w-xl rounded-xl border border-red-200 bg-brand-card p-6 text-center">
           <AlertCircle size={28} className="mx-auto mb-2 text-red-500" />
-          <p className="text-sm font-semibold text-zinc-900">
+          <p className="text-sm font-semibold text-brand-dark">
             Student record not found
           </p>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-brand-muted">
             {enrollmentsError?.message ||
               "Could not find an enrollment or student matching this ID."}
           </p>
           <button
             type="button"
             onClick={() => router.back()}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-brand-dark px-4 py-2 text-xs font-semibold text-white hover:bg-brand-dark-hover"
           >
             <ArrowLeft size={14} />
             Go Back
@@ -216,23 +216,23 @@ const IssueCertificate = () => {
   }
 
   return (
-    <div className="mx-auto min-h-screen max-w-6xl space-y-6 bg-zinc-50 p-4 sm:p-6 print:bg-white print:p-0">
+    <div className="mx-auto min-h-screen max-w-6xl space-y-6 bg-brand-bg p-4 sm:p-6 print:bg-brand-card print:p-0">
       {/* Top Bar (Hidden when printing) */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm print:hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-brand-border bg-brand-card p-4 shadow-sm print:hidden">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => router.back()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 px-3 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-brand-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-brand-bg"
           >
             <ArrowLeft size={14} />
             Back
           </button>
           <div>
-            <h1 className="text-base font-bold text-zinc-950">
+            <h1 className="text-base font-bold text-brand-dark">
               {existingCert ? "Certificate Issued" : "Issue Certificate"}
             </h1>
-            <p className="text-[11px] text-zinc-500">
+            <p className="text-[11px] text-brand-muted">
               {studentName} ({studentCode})
             </p>
           </div>
@@ -241,7 +241,7 @@ const IssueCertificate = () => {
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex items-center gap-2 rounded-lg bg-zinc-950 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
+          className="inline-flex items-center gap-2 rounded-lg bg-brand-dark px-4 py-2 text-xs font-semibold text-white hover:bg-brand-dark-hover"
         >
           <Printer size={14} />
           Print Certificate
@@ -252,11 +252,11 @@ const IssueCertificate = () => {
         {/* Form Panel (Hidden when printing) */}
         <form
           onSubmit={handleIssue}
-          className="space-y-4 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm lg:col-span-1 print:hidden"
+          className="space-y-4 rounded-xl border border-brand-border bg-brand-card p-5 shadow-sm lg:col-span-1 print:hidden"
         >
-          <div className="flex items-center gap-2 border-b border-zinc-100 pb-3">
-            <Award size={18} className="text-zinc-800" />
-            <h2 className="text-sm font-bold text-zinc-900">
+          <div className="flex items-center gap-2 border-b border-brand-border pb-3">
+            <Award size={18} className="text-foreground" />
+            <h2 className="text-sm font-bold text-brand-dark">
               Certificate Settings
             </h2>
           </div>
@@ -275,7 +275,7 @@ const IssueCertificate = () => {
           )}
 
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold text-zinc-600">
+            <label className="text-[11px] font-semibold text-brand-muted">
               Certificate Title
             </label>
             <input
@@ -283,12 +283,12 @@ const IssueCertificate = () => {
               value={displayTitle}
               onChange={(e) => setTitle(e.target.value)}
               disabled={Boolean(existingCert)}
-              className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs outline-none focus:border-zinc-400 disabled:bg-zinc-50"
+              className="w-full rounded-lg border border-brand-border px-3 py-2 text-xs outline-none focus:border-brand-muted/50 disabled:bg-brand-bg"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold text-zinc-600">
+            <label className="text-[11px] font-semibold text-brand-muted">
               Certificate Number
             </label>
             <input
@@ -297,12 +297,12 @@ const IssueCertificate = () => {
               value={displayCertNo}
               onChange={(e) => setCertificateNo(e.target.value)}
               disabled={Boolean(existingCert)}
-              className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs outline-none focus:border-zinc-400 disabled:bg-zinc-50"
+              className="w-full rounded-lg border border-brand-border px-3 py-2 text-xs outline-none focus:border-brand-muted/50 disabled:bg-brand-bg"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold text-zinc-600">
+            <label className="text-[11px] font-semibold text-brand-muted">
               Issue Date
             </label>
             <input
@@ -311,12 +311,12 @@ const IssueCertificate = () => {
               value={displayIssueDate}
               onChange={(e) => setIssueDate(e.target.value)}
               disabled={Boolean(existingCert)}
-              className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs outline-none focus:border-zinc-400 disabled:bg-zinc-50"
+              className="w-full rounded-lg border border-brand-border px-3 py-2 text-xs outline-none focus:border-brand-muted/50 disabled:bg-brand-bg"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] font-semibold text-zinc-600">
+            <label className="text-[11px] font-semibold text-brand-muted">
               Remarks / Grade (Optional)
             </label>
             <textarea
@@ -325,7 +325,7 @@ const IssueCertificate = () => {
               onChange={(e) => setRemarks(e.target.value)}
               disabled={Boolean(existingCert)}
               placeholder="e.g. Completed with distinction..."
-              className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs outline-none focus:border-zinc-400 disabled:bg-zinc-50"
+              className="w-full rounded-lg border border-brand-border px-3 py-2 text-xs outline-none focus:border-brand-muted/50 disabled:bg-brand-bg"
             />
           </div>
 
@@ -333,7 +333,7 @@ const IssueCertificate = () => {
             <button
               type="submit"
               disabled={saving || !createCertificate}
-              className="w-full rounded-lg bg-zinc-950 px-4 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800 disabled:opacity-50"
+              className="w-full rounded-lg bg-brand-dark px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-dark-hover disabled:opacity-50"
             >
               {saving ? "Issuing..." : "Save & Issue Certificate"}
             </button>
@@ -341,27 +341,27 @@ const IssueCertificate = () => {
         </form>
 
         {/* Printable Certificate Preview */}
-        <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm lg:col-span-2 print:rounded-none print:border-0 print:p-0 print:shadow-none">
-          <div className="relative flex min-h-[480px] flex-col items-center justify-between rounded-lg border-8 border-double border-zinc-800 bg-white p-10 text-center">
+        <div className="rounded-xl border border-brand-border bg-brand-card p-6 shadow-sm lg:col-span-2 print:rounded-none print:border-0 print:p-0 print:shadow-none">
+          <div className="relative flex min-h-[480px] flex-col items-center justify-between rounded-lg border-8 border-double border-brand-dark bg-brand-card p-10 text-center">
             <div className="space-y-2">
-              <p className="text-xs font-bold uppercase tracking-[0.25em] text-zinc-500">
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-brand-muted">
                 {instituteName}
               </p>
-              <h2 className="font-serif text-3xl font-bold tracking-wide text-zinc-950 sm:text-4xl">
+              <h2 className="font-serif text-3xl font-bold tracking-wide text-brand-dark sm:text-4xl">
                 {displayTitle}
               </h2>
             </div>
 
             <div className="my-8 space-y-4">
-              <p className="text-xs uppercase tracking-widest text-zinc-500">
+              <p className="text-xs uppercase tracking-widest text-brand-muted">
                 This is proudly presented to
               </p>
-              <p className="border-b-2 border-zinc-300 px-8 pb-2 font-serif text-3xl font-bold text-zinc-900 sm:text-4xl">
+              <p className="border-b-2 border-brand-border px-8 pb-2 font-serif text-3xl font-bold text-brand-dark sm:text-4xl">
                 {studentName}
               </p>
-              <p className="mx-auto max-w-lg text-sm leading-relaxed text-zinc-600">
+              <p className="mx-auto max-w-lg text-sm leading-relaxed text-brand-muted">
                 for successfully completing{" "}
-                <span className="font-semibold text-zinc-900">{className}</span>
+                <span className="font-semibold text-brand-dark">{className}</span>
                 {batchName !== "—" && (
                   <>
                     {" "}
@@ -371,34 +371,34 @@ const IssueCertificate = () => {
                 .
               </p>
               {displayRemarks && (
-                <p className="mx-auto max-w-md text-xs italic text-zinc-500">
+                <p className="mx-auto max-w-md text-xs italic text-brand-muted">
                   “{displayRemarks}”
                 </p>
               )}
             </div>
 
-            <div className="grid w-full grid-cols-3 items-end gap-4 pt-6 text-xs text-zinc-600">
+            <div className="grid w-full grid-cols-3 items-end gap-4 pt-6 text-xs text-brand-muted">
               <div className="text-left">
-                <p className="font-semibold text-zinc-900">
+                <p className="font-semibold text-brand-dark">
                   {formatDate(displayIssueDate)}
                 </p>
-                <p className="mt-1 border-t border-zinc-300 pt-1 text-[10px] uppercase tracking-wider text-zinc-400">
+                <p className="mt-1 border-t border-brand-border pt-1 text-[10px] uppercase tracking-wider text-brand-muted">
                   Date Issued
                 </p>
               </div>
 
               <div className="text-center">
-                <p className="font-mono text-[11px] font-semibold text-zinc-800">
+                <p className="font-mono text-[11px] font-semibold text-foreground">
                   {displayCertNo}
                 </p>
-                <p className="mt-1 text-[10px] uppercase tracking-wider text-zinc-400">
+                <p className="mt-1 text-[10px] uppercase tracking-wider text-brand-muted">
                   Certificate No.
                 </p>
               </div>
 
               <div className="text-right">
-                <p className="font-semibold text-zinc-900">Principal / Director</p>
-                <p className="mt-1 border-t border-zinc-300 pt-1 text-[10px] uppercase tracking-wider text-zinc-400">
+                <p className="font-semibold text-brand-dark">Principal / Director</p>
+                <p className="mt-1 border-t border-brand-border pt-1 text-[10px] uppercase tracking-wider text-brand-muted">
                   Authorized Signature
                 </p>
               </div>

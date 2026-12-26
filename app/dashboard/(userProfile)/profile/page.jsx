@@ -22,8 +22,8 @@ const Profile = () => {
 
   if (loading) {
     return (
-      <main className="p-6">
-        <div className="flex justify-center py-20 text-sm text-zinc-500">
+      <main className="page-container">
+        <div className="empty-state flex items-center justify-center py-20 text-sm">
           <Loader2 className="mr-2 h-5 w-5 animate-spin" />
           Loading...
         </div>
@@ -33,8 +33,10 @@ const Profile = () => {
 
   if (!user) {
     return (
-      <main className="p-6">
-        Please sign in to view your account.
+      <main className="page-container">
+        <div className="card empty-state">
+          Please sign in to view your account.
+        </div>
       </main>
     );
   }
@@ -43,20 +45,22 @@ const Profile = () => {
     user.displayName || user.email?.split("@")[0] || "User";
 
   return (
-    <main className="min-h-screen bg-zinc-50 p-4 sm:p-6">
+    <main className="page-container min-h-screen bg-brand-bg">
       <div className="mx-auto max-w-4xl space-y-6">
-        <div>
-          <h1 className="text-2xl font-semibold text-zinc-900">
-            My Account
-          </h1>
-          <p className="mt-1 text-sm text-zinc-500">
-            Your account information.
-          </p>
+        <div className="page-header mb-0">
+          <div>
+            <h1 className="page-title">
+              My Account
+            </h1>
+            <p className="page-description">
+              Your account information.
+            </p>
+          </div>
         </div>
 
-        <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
+        <section className="card overflow-hidden p-0">
           <div className="flex items-center gap-4 p-6">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-zinc-100 text-xl font-semibold text-zinc-500">
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-bg text-xl font-semibold text-brand-muted">
               {user.photoURL ? (
                 <img
                   src={user.photoURL}
@@ -69,31 +73,31 @@ const Profile = () => {
             </div>
 
             <div className="min-w-0">
-              <h2 className="text-xl font-semibold text-zinc-900">
+              <h2 className="text-xl font-semibold text-brand-dark">
                 {displayName}
               </h2>
-              <p className="text-sm text-zinc-500">
+              <p className="text-sm text-brand-muted">
                 {user.email}
               </p>
             </div>
           </div>
 
-          <div className="divide-y divide-zinc-100 border-t border-zinc-100">
+          <div className="divide-y divide-brand-border border-t border-brand-border">
             <div className="flex items-center gap-3 p-5">
-              <User size={18} className="text-zinc-400" />
+              <User size={18} className="text-brand-muted" />
               <div>
-                <p className="text-xs text-zinc-400">Display Name</p>
-                <p className="text-sm text-zinc-800">
+                <p className="text-xs text-brand-muted">Display Name</p>
+                <p className="text-sm text-foreground">
                   {user.displayName || "Not set"}
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-3 p-5">
-              <Mail size={18} className="text-zinc-400" />
+              <Mail size={18} className="text-brand-muted" />
               <div>
-                <p className="text-xs text-zinc-400">Email Address</p>
-                <p className="text-sm text-zinc-800">
+                <p className="text-xs text-brand-muted">Email Address</p>
+                <p className="text-sm text-foreground">
                   {user.email || "Not available"}
                 </p>
               </div>

@@ -149,20 +149,20 @@ const ManageClients = () => {
   );
 
   return (
-    <div className="mx-auto max-w-7xl p-6 space-y-6 bg-gray-50 min-h-screen">
+    <div className="page-container mx-auto max-w-7xl space-y-6 bg-brand-bg min-h-screen">
       {/* 1. Page Header with Action Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+      <div className="card page-header mb-0">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+          <h1 className="page-title">
             Client Directory & Subscriptions
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="page-description">
             Manage individual subscriber profiles, network credentials, and active sessions.
           </p>
         </div>
         <button
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center justify-center px-4 py-2.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg shadow-sm transition-colors gap-2 cursor-pointer shrink-0"
+          className="btn btn-primary shrink-0"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" />
@@ -172,7 +172,7 @@ const ManageClients = () => {
       </div>
 
       {/* 2. Main Client List Container */}
-      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+      <div className="card">
         <AssetManager
           type="client"
           title="Active Subscribers"
@@ -183,24 +183,24 @@ const ManageClients = () => {
       {/* 3. Modal Popup for Universal Client Registration */}
       {isModalOpen && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/40 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-dark/40 backdrop-blur-sm"
           onClick={() => setIsModalOpen(false)}
         >
           <div 
-            className="relative w-full max-w-2xl bg-white rounded-xl shadow-xl border border-gray-200 overflow-hidden"
+            className="relative w-full max-w-2xl bg-brand-card rounded-xl shadow-xl border border-brand-border overflow-hidden"
             role="dialog"
             aria-modal="true"
             aria-labelledby="modal-title"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-gray-50">
-              <h3 id="modal-title" className="text-lg font-semibold text-gray-900">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-brand-border bg-brand-bg">
+              <h3 id="modal-title" className="text-lg font-semibold text-brand-dark">
                 Provision New ISP Client
               </h3>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 text-gray-400 hover:text-gray-600 rounded-lg transition-colors cursor-pointer"
+                className="p-1.5 text-brand-muted hover:text-brand-muted rounded-lg transition-colors cursor-pointer"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />

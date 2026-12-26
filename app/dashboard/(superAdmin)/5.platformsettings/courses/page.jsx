@@ -63,7 +63,7 @@ function CourseCard({ asset, onView }) {
   const course = getCourseData(asset);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-zinc-300 hover:shadow-lg">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-card shadow-sm transition hover:-translate-y-1 hover:border-brand-border hover:shadow-lg">
       {/* Card Header */}
       <div className="relative flex h-36 items-center justify-center overflow-hidden bg-gradient-to-br from-zinc-900 to-zinc-700">
         <BookOpen
@@ -72,11 +72,11 @@ function CourseCard({ asset, onView }) {
           className="text-white/80 transition duration-300 group-hover:scale-110"
         />
 
-        <span className="absolute right-4 top-4 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
+        <span className="absolute right-4 top-4 rounded-full border border-white/20 bg-brand-card/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white backdrop-blur">
           Published
         </span>
 
-        <span className="absolute bottom-4 left-4 rounded-md bg-white/15 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur">
+        <span className="absolute bottom-4 left-4 rounded-md bg-brand-card/15 px-2.5 py-1 text-[10px] font-medium text-white backdrop-blur">
           {course.code || "COURSE"}
         </span>
       </div>
@@ -84,51 +84,51 @@ function CourseCard({ asset, onView }) {
       {/* Card Content */}
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-3">
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-brand-muted">
             {course.category || "General"}
           </p>
 
-          <h2 className="line-clamp-2 text-lg font-bold leading-snug text-zinc-950">
+          <h2 className="line-clamp-2 text-lg font-bold leading-snug text-brand-dark">
             {course.title || "Untitled Course"}
           </h2>
         </div>
 
-        <p className="mb-5 line-clamp-3 min-h-[60px] text-xs leading-relaxed text-zinc-500">
+        <p className="mb-5 line-clamp-3 min-h-[60px] text-xs leading-relaxed text-brand-muted">
           {course.description || "Course information will be available soon."}
         </p>
 
-        <div className="mt-auto space-y-3 border-t border-zinc-100 pt-4">
-          <div className="flex items-center justify-between gap-3 text-xs text-zinc-600">
+        <div className="mt-auto space-y-3 border-t border-brand-border pt-4">
+          <div className="flex items-center justify-between gap-3 text-xs text-brand-muted">
             <span className="flex items-center gap-2">
-              <UserRound size={14} className="text-zinc-400" />
+              <UserRound size={14} className="text-brand-muted" />
               Instructor
             </span>
 
-            <span className="max-w-[55%] truncate font-medium text-zinc-800">
+            <span className="max-w-[55%] truncate font-medium text-foreground">
               {course.instructor || "Not assigned"}
             </span>
           </div>
 
-          <div className="flex items-center justify-between gap-3 text-xs text-zinc-600">
+          <div className="flex items-center justify-between gap-3 text-xs text-brand-muted">
             <span className="flex items-center gap-2">
-              <Clock3 size={14} className="text-zinc-400" />
+              <Clock3 size={14} className="text-brand-muted" />
               Duration
             </span>
 
-            <span className="font-medium text-zinc-800">
+            <span className="font-medium text-foreground">
               {course.durationHours
                 ? `${course.durationHours} hours`
                 : "Not specified"}
             </span>
           </div>
 
-          <div className="flex items-center justify-between gap-3 text-xs text-zinc-600">
+          <div className="flex items-center justify-between gap-3 text-xs text-brand-muted">
             <span className="flex items-center gap-2">
-              <Wallet size={14} className="text-zinc-400" />
+              <Wallet size={14} className="text-brand-muted" />
               Course Fee
             </span>
 
-            <span className="font-bold text-zinc-950">
+            <span className="font-bold text-brand-dark">
               {formatPrice(course.price)}
             </span>
           </div>
@@ -137,7 +137,7 @@ function CourseCard({ asset, onView }) {
         <button
           type="button"
           onClick={() => onView(asset)}
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-zinc-950 px-4 py-3 text-xs font-semibold text-white transition hover:bg-zinc-700"
+          className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-brand-dark px-4 py-3 text-xs font-semibold text-white transition hover:bg-zinc-700"
         >
           View Course Details
           <ArrowRight size={14} />
@@ -166,32 +166,32 @@ function CourseDetailsModal({ asset, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/60 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="course-details-title"
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl"
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-brand-card shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="relative overflow-hidden bg-zinc-950 px-6 py-8 text-white sm:px-8">
+        <div className="relative overflow-hidden bg-brand-dark px-6 py-8 text-white sm:px-8">
           <button
             type="button"
             onClick={onClose}
             aria-label="Close course details"
-            className="absolute right-5 top-5 rounded-lg p-2 text-white/70 transition hover:bg-white/10 hover:text-white"
+            className="absolute right-5 top-5 rounded-lg p-2 text-white/70 transition hover:bg-brand-card/10 hover:text-white"
           >
             <X size={20} />
           </button>
 
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
+          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-card/10">
             <BookOpen size={24} />
           </div>
 
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-zinc-400">
+          <p className="mb-2 text-[10px] font-bold uppercase tracking-widest text-brand-muted">
             {course.category || "Course"}
           </p>
 
@@ -202,7 +202,7 @@ function CourseDetailsModal({ asset, onClose }) {
             {course.title || "Untitled Course"}
           </h2>
 
-          <p className="mt-2 text-xs text-zinc-400">
+          <p className="mt-2 text-xs text-brand-muted">
             Course Code: {course.code || "Not specified"}
           </p>
         </div>
@@ -210,46 +210,46 @@ function CourseDetailsModal({ asset, onClose }) {
         {/* Modal Body */}
         <div className="space-y-6 p-6 sm:p-8">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="rounded-xl bg-zinc-50 p-4">
-              <UserRound size={18} className="mb-3 text-zinc-500" />
-              <p className="text-[10px] text-zinc-500">Instructor</p>
-              <p className="mt-1 text-sm font-semibold text-zinc-900">
+            <div className="rounded-xl bg-brand-bg p-4">
+              <UserRound size={18} className="mb-3 text-brand-muted" />
+              <p className="text-[10px] text-brand-muted">Instructor</p>
+              <p className="mt-1 text-sm font-semibold text-brand-dark">
                 {course.instructor || "Not assigned"}
               </p>
             </div>
 
-            <div className="rounded-xl bg-zinc-50 p-4">
-              <Clock3 size={18} className="mb-3 text-zinc-500" />
-              <p className="text-[10px] text-zinc-500">Duration</p>
-              <p className="mt-1 text-sm font-semibold text-zinc-900">
+            <div className="rounded-xl bg-brand-bg p-4">
+              <Clock3 size={18} className="mb-3 text-brand-muted" />
+              <p className="text-[10px] text-brand-muted">Duration</p>
+              <p className="mt-1 text-sm font-semibold text-brand-dark">
                 {course.durationHours
                   ? `${course.durationHours} hours`
                   : "Not specified"}
               </p>
             </div>
 
-            <div className="rounded-xl bg-zinc-50 p-4">
-              <Wallet size={18} className="mb-3 text-zinc-500" />
-              <p className="text-[10px] text-zinc-500">Course Fee</p>
-              <p className="mt-1 text-sm font-semibold text-zinc-900">
+            <div className="rounded-xl bg-brand-bg p-4">
+              <Wallet size={18} className="mb-3 text-brand-muted" />
+              <p className="text-[10px] text-brand-muted">Course Fee</p>
+              <p className="mt-1 text-sm font-semibold text-brand-dark">
                 {formatPrice(course.price)}
               </p>
             </div>
           </div>
 
           <section>
-            <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-zinc-950">
+            <h3 className="mb-3 flex items-center gap-2 text-sm font-bold text-brand-dark">
               <BookMarked size={17} />
               About This Course
             </h3>
 
-            <p className="whitespace-pre-wrap text-sm leading-7 text-zinc-600">
+            <p className="whitespace-pre-wrap text-sm leading-7 text-brand-muted">
               {course.description ||
                 "Detailed course information has not been provided yet."}
             </p>
           </section>
 
-          <div className="flex items-center justify-between border-t border-zinc-100 pt-5">
+          <div className="flex items-center justify-between border-t border-brand-border pt-5">
             <span className="flex items-center gap-2 text-xs font-medium text-emerald-700">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               Available Course
@@ -258,7 +258,7 @@ function CourseDetailsModal({ asset, onClose }) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg bg-zinc-950 px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-zinc-700"
+              className="rounded-lg bg-brand-dark px-5 py-2.5 text-xs font-semibold text-white transition hover:bg-zinc-700"
             >
               Close
             </button>
@@ -335,41 +335,41 @@ export default function CoursesPage() {
   }, [publishedCourses, search, selectedCategory]);
 
   return (
-    <main className="min-h-screen bg-zinc-50">
+    <main className="min-h-screen bg-brand-bg">
       {/* Hero / Page Header */}
-      <section className="border-b border-zinc-200 bg-white">
+      <section className="border-b border-brand-border bg-brand-card">
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-zinc-950 text-white">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-dark text-white">
               <GraduationCap size={25} />
             </div>
 
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500">
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-muted">
                 Learning Portal
               </p>
 
-              <h1 className="text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+              <h1 className="text-2xl font-bold tracking-tight text-brand-dark sm:text-3xl">
                 Explore Our Courses
               </h1>
             </div>
           </div>
 
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-zinc-500">
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-brand-muted">
             Discover available courses, explore their details, and find
             learning opportunities that match your interests and goals.
           </p>
 
-          <div className="mt-7 flex flex-wrap gap-3 text-xs text-zinc-500">
-            <span className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2">
-              <strong className="text-zinc-950">
+          <div className="mt-7 flex flex-wrap gap-3 text-xs text-brand-muted">
+            <span className="rounded-lg border border-brand-border bg-brand-bg px-3 py-2">
+              <strong className="text-brand-dark">
                 {publishedCourses.length}
               </strong>{" "}
               Published Courses
             </span>
 
-            <span className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2">
-              <strong className="text-zinc-950">
+            <span className="rounded-lg border border-brand-border bg-brand-bg px-3 py-2">
+              <strong className="text-brand-dark">
                 {categories.length}
               </strong>{" "}
               Categories
@@ -385,7 +385,7 @@ export default function CoursesPage() {
           <div className="relative flex-1">
             <Search
               size={17}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400"
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-muted"
             />
 
             <input
@@ -393,20 +393,20 @@ export default function CoursesPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search courses, subjects, instructors..."
-              className="w-full rounded-xl border border-zinc-200 bg-white py-3 pl-11 pr-4 text-sm outline-none transition placeholder:text-zinc-400 focus:border-zinc-500 focus:ring-2 focus:ring-zinc-100"
+              className="input pl-11 pr-4"
             />
           </div>
 
           <div className="relative sm:w-64">
             <Tag
               size={15}
-              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400"
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-brand-muted"
             />
 
             <select
               value={selectedCategory}
               onChange={(event) => setSelectedCategory(event.target.value)}
-              className="w-full appearance-none rounded-xl border border-zinc-200 bg-white py-3 pl-10 pr-4 text-sm text-zinc-700 outline-none focus:border-zinc-500"
+              className="select appearance-none pl-10 pr-4"
             >
               <option value="all">All Categories</option>
 
@@ -421,11 +421,11 @@ export default function CoursesPage() {
 
         {/* Result Count */}
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-sm font-bold text-zinc-900">
+          <h2 className="text-sm font-bold text-brand-dark">
             Available Courses
           </h2>
 
-          <p className="text-xs text-zinc-500">
+          <p className="text-xs text-brand-muted">
             {filteredCourses.length} result
             {filteredCourses.length !== 1 ? "s" : ""}
           </p>
@@ -433,9 +433,9 @@ export default function CoursesPage() {
 
         {/* Loading */}
         {loading && (
-          <div className="flex min-h-64 flex-col items-center justify-center gap-3 rounded-2xl border border-zinc-200 bg-white">
-            <Loader2 size={27} className="animate-spin text-zinc-500" />
-            <p className="text-sm text-zinc-500">Loading courses...</p>
+          <div className="flex min-h-64 flex-col items-center justify-center gap-3 rounded-2xl border border-brand-border bg-brand-card">
+            <Loader2 size={27} className="animate-spin text-brand-muted" />
+            <p className="text-sm text-brand-muted">Loading courses...</p>
           </div>
         )}
 
@@ -457,18 +457,18 @@ export default function CoursesPage() {
 
         {/* Empty State */}
         {!loading && !error && filteredCourses.length === 0 && (
-          <div className="flex min-h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center">
-            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-zinc-100">
-              <BookOpen size={25} className="text-zinc-400" />
+          <div className="flex min-h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-brand-border bg-brand-card p-8 text-center">
+            <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-brand-bg">
+              <BookOpen size={25} className="text-brand-muted" />
             </div>
 
-            <h3 className="text-base font-bold text-zinc-900">
+            <h3 className="text-base font-bold text-brand-dark">
               {publishedCourses.length === 0
                 ? "No courses available yet"
                 : "No matching courses found"}
             </h3>
 
-            <p className="mt-2 max-w-sm text-xs leading-6 text-zinc-500">
+            <p className="mt-2 max-w-sm text-xs leading-6 text-brand-muted">
               {publishedCourses.length === 0
                 ? "Published courses will appear here when they become available."
                 : "Try another search term or select a different category."}
@@ -481,7 +481,7 @@ export default function CoursesPage() {
                   setSearch("");
                   setSelectedCategory("all");
                 }}
-                className="mt-5 text-xs font-semibold text-zinc-900 underline underline-offset-4"
+                className="mt-5 text-xs font-semibold text-brand-dark underline underline-offset-4"
               >
                 Clear filters
               </button>

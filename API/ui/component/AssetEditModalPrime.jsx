@@ -113,32 +113,32 @@ const AssetEditModalPrime = ({
     switch (groupName.toLowerCase()) {
       case "client":
       case "personal":
-        return <User size={14} className="text-zinc-400" />;
+        return <User size={14} className="text-brand-muted" />;
       case "address":
       case "installation":
-        return <MapPin size={14} className="text-zinc-400" />;
+        return <MapPin size={14} className="text-brand-muted" />;
       default:
-        return <Settings size={14} className="text-zinc-400" />;
+        return <Settings size={14} className="text-brand-muted" />;
     }
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/40 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="mx-auto flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl transition-all"
+        className="mx-auto flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl bg-brand-card shadow-2xl transition-all"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-brand-border px-6 py-4">
           <div>
-            <h3 className="text-sm font-semibold text-zinc-900 flex items-center gap-2">
-              <Layers size={16} className="text-zinc-500" />
+            <h3 className="text-sm font-semibold text-brand-dark flex items-center gap-2">
+              <Layers size={16} className="text-brand-muted" />
               Edit Record ({selectedAsset.type || "Asset"})
             </h3>
-            <p className="mt-0.5 font-mono text-xs text-zinc-400">
+            <p className="mt-0.5 font-mono text-xs text-brand-muted">
               ID: {recordId || "—"}
             </p>
           </div>
@@ -147,7 +147,7 @@ const AssetEditModalPrime = ({
             type="button"
             disabled={saving}
             onClick={onClose}
-            className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-700 disabled:opacity-50 cursor-pointer"
+            className="rounded-lg p-1.5 text-brand-muted hover:bg-brand-bg hover:text-foreground disabled:opacity-50 cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -161,8 +161,8 @@ const AssetEditModalPrime = ({
               .replace(/^./, (str) => str.toUpperCase());
 
             return (
-              <div key={groupName} className="border-b border-zinc-100 pb-5 last:border-0 last:pb-0">
-                <div className="flex items-center gap-2 mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">
+              <div key={groupName} className="border-b border-brand-border pb-5 last:border-0 last:pb-0">
+                <div className="flex items-center gap-2 mb-3 text-xs font-semibold uppercase tracking-wider text-brand-muted">
                   {getGroupIcon(groupName)}
                   <span>{formattedGroupTitle}</span>
                 </div>
@@ -175,7 +175,7 @@ const AssetEditModalPrime = ({
 
                     return (
                       <div key={path} className="sm:col-span-1">
-                        <label className="block text-xs font-medium text-zinc-700 mb-1">
+                        <label className="block text-xs font-medium text-foreground mb-1">
                           {formattedLabel}
                         </label>
                         <input
@@ -184,7 +184,7 @@ const AssetEditModalPrime = ({
                           value={formData[path] !== undefined ? formData[path] : ""}
                           onChange={handleChange}
                           disabled={saving}
-                          className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs text-zinc-900 outline-none focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900 disabled:opacity-60"
+                          className="w-full rounded-lg border border-brand-border bg-brand-card px-3 py-2 text-xs text-brand-dark outline-none focus:border-brand-dark focus:ring-1 focus:ring-brand-dark disabled:opacity-60"
                         />
                       </div>
                     );
@@ -214,7 +214,7 @@ const AssetEditModalPrime = ({
         )}
 
         {/* Modal Footer */}
-        <div className="flex items-center justify-between border-t border-zinc-200 bg-zinc-50/50 px-6 py-3.5">
+        <div className="flex items-center justify-between border-t border-brand-border bg-brand-bg/50 px-6 py-3.5">
           <button
             type="button"
             disabled={saving}
@@ -230,7 +230,7 @@ const AssetEditModalPrime = ({
               type="button"
               disabled={saving}
               onClick={onClose}
-              className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 disabled:opacity-50 cursor-pointer"
+              className="rounded-lg border border-brand-border bg-brand-card px-4 py-2 text-xs font-semibold text-foreground hover:bg-brand-bg disabled:opacity-50 cursor-pointer"
             >
               Cancel
             </button>
@@ -239,7 +239,7 @@ const AssetEditModalPrime = ({
               type="button"
               disabled={saving}
               onClick={onUpdate}
-              className="flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
+              className="flex items-center justify-center gap-2 rounded-lg bg-brand-dark px-4 py-2 text-xs font-semibold text-white transition hover:bg-brand-dark-hover disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
               {saving ? (
                 <Loader2 size={14} className="animate-spin" />

@@ -100,18 +100,18 @@ const QuestionBankPage = () => {
   );
 
   return (
-    <div className="mx-auto max-w-7xl p-6 space-y-6 bg-zinc-50 min-h-screen">
+    <div className="page-container mx-auto max-w-7xl space-y-6 bg-brand-bg min-h-screen">
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-xl shadow-sm border border-zinc-200">
+      <div className="card page-header mb-0">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-sm">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-dark text-white shadow-sm">
             <HelpCircle size={20} />
           </div>
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
+            <h1 className="page-title">
               Question Bank Repository
             </h1>
-            <p className="text-xs text-zinc-500 mt-0.5">
+            <p className="page-description">
               Create and organize reusable questions across courses, formats (MCQs, written, matching), and difficulty tiers.
             </p>
           </div>
@@ -120,7 +120,7 @@ const QuestionBankPage = () => {
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-950 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-zinc-800 cursor-pointer shrink-0"
+          className="btn btn-primary shrink-0"
         >
           <Plus size={15} />
           <span>Add New Question</span>
@@ -128,7 +128,7 @@ const QuestionBankPage = () => {
       </div>
 
       {/* Main Table View */}
-      <div className="bg-white p-6 rounded-xl shadow-sm border border-zinc-200">
+      <div className="card">
         <AssetManager
           type="question"
           title="Question Bank Pool"
@@ -141,29 +141,29 @@ const QuestionBankPage = () => {
       {/* Modal Form */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/40 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/40 p-4 backdrop-blur-sm"
           onClick={() => setIsModalOpen(false)}
         >
           <div
-            className="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-zinc-200 overflow-hidden"
+            className="card relative w-full max-w-2xl overflow-hidden p-0 shadow-2xl"
             role="dialog"
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-100 bg-zinc-50/50">
-              <h3 className="text-base font-bold text-zinc-950">
+            <div className="flex items-center justify-between border-b border-brand-border bg-brand-bg/50 px-6 py-4">
+              <h3 className="section-title mb-0">
                 Author New Question
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1 text-zinc-400 hover:text-zinc-600 rounded-lg transition"
+                className="rounded-lg p-1 text-brand-muted transition hover:bg-brand-bg hover:text-brand-dark"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="p-6 max-h-[80vh] overflow-y-auto">
+            <div className="max-h-[80vh] overflow-y-auto p-6">
               <UniversalDataCollectionTemplate
                 title=""
                 description="Add questions with answer keys, scoring values, and rubric explanations."

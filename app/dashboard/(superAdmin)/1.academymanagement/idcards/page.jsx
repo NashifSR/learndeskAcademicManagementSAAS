@@ -424,7 +424,7 @@ const IdCards = () => {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center gap-3 text-sm text-zinc-500">
+      <div className="flex min-h-[60vh] items-center justify-center gap-3 text-sm text-brand-muted">
         <Loader2 className="animate-spin" size={20} />
         Loading student records...
       </div>
@@ -450,24 +450,24 @@ const IdCards = () => {
 
   return (
     <>
-      <main className="min-h-screen bg-zinc-50 p-4 sm:p-6">
+      <main className="page-container min-h-screen bg-brand-bg">
         <div className="mx-auto max-w-7xl space-y-6">
 
           {/* HEADER */}
 
           <div>
-            <div className="flex items-center gap-2 text-xs text-zinc-500">
+            <div className="flex items-center gap-2 text-xs text-brand-muted">
               <CreditCard size={15} />
               Student Management
             </div>
 
-            <div className="mt-2 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="page-header mt-2 mb-0">
               <div>
-                <h1 className="text-2xl font-bold text-zinc-950">
+                <h1 className="page-title">
                   Student ID Cards
                 </h1>
 
-                <p className="mt-1 text-xs text-zinc-500">
+                <p className="page-description">
                   Select enrolled students and generate printable ID cards.
                 </p>
               </div>
@@ -475,7 +475,7 @@ const IdCards = () => {
               <button
                 onClick={handleGenerate}
                 disabled={selectedStudents.length === 0}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-950 px-5 py-3 text-xs font-semibold text-white hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
+                className="btn btn-primary"
               >
                 <Printer size={15} />
                 Generate ID Cards ({selectedStudents.length})
@@ -486,41 +486,41 @@ const IdCards = () => {
           {/* SUMMARY */}
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-zinc-200 bg-white p-5">
+            <div className="card">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-brand-muted">
                   Enrolled Students
                 </p>
-                <Users size={18} className="text-zinc-400" />
+                <Users size={18} className="text-brand-muted" />
               </div>
 
-              <p className="mt-2 text-2xl font-bold text-zinc-950">
+              <p className="mt-2 text-2xl font-bold text-brand-dark">
                 {enrolledStudents.length}
               </p>
             </div>
 
-            <div className="rounded-xl border border-zinc-200 bg-white p-5">
+            <div className="card">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-brand-muted">
                   Selected Students
                 </p>
-                <CheckSquare size={18} className="text-zinc-400" />
+                <CheckSquare size={18} className="text-brand-muted" />
               </div>
 
-              <p className="mt-2 text-2xl font-bold text-zinc-950">
+              <p className="mt-2 text-2xl font-bold text-brand-dark">
                 {selectedStudents.length}
               </p>
             </div>
 
-            <div className="rounded-xl border border-zinc-200 bg-white p-5">
+            <div className="card">
               <div className="flex items-center justify-between">
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-brand-muted">
                   Available Batches
                 </p>
-                <Layers size={18} className="text-zinc-400" />
+                <Layers size={18} className="text-brand-muted" />
               </div>
 
-              <p className="mt-2 text-2xl font-bold text-zinc-950">
+              <p className="mt-2 text-2xl font-bold text-brand-dark">
                 {availableBatches.length}
               </p>
             </div>
@@ -532,22 +532,22 @@ const IdCards = () => {
 
             {/* CARD PREVIEW */}
 
-            <div className="rounded-xl border border-zinc-200 bg-white p-5">
+            <div className="rounded-xl border border-brand-border bg-brand-card p-5">
               <div className="mb-5">
-                <h2 className="text-sm font-bold text-zinc-900">
+                <h2 className="text-sm font-bold text-brand-dark">
                   ID Card Design
                 </h2>
 
-                <p className="mt-1 text-xs text-zinc-500">
+                <p className="mt-1 text-xs text-brand-muted">
                   Default horizontal student ID card.
                 </p>
               </div>
 
-              <div className="flex min-h-[250px] items-center justify-center rounded-xl bg-zinc-100 p-6">
-                <div className="w-full max-w-[390px] overflow-hidden rounded-xl border border-zinc-300 bg-white shadow-md">
+              <div className="flex min-h-[250px] items-center justify-center rounded-xl bg-brand-bg p-6">
+                <div className="w-full max-w-[390px] overflow-hidden rounded-xl border border-brand-border bg-brand-card shadow-md">
 
-                  <div className="flex items-center gap-3 bg-zinc-950 px-4 py-3 text-white">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white/15">
+                  <div className="flex items-center gap-3 bg-brand-dark px-4 py-3 text-white">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-brand-card/15">
                       {instituteLogo ? (
                         <img
                           src={instituteLogo}
@@ -564,14 +564,14 @@ const IdCards = () => {
                         {instituteName}
                       </p>
 
-                      <p className="text-[9px] tracking-widest text-zinc-300">
+                      <p className="text-[9px] tracking-widest text-brand-muted/50">
                         STUDENT IDENTITY CARD
                       </p>
                     </div>
                   </div>
 
                   <div className="flex gap-4 p-4">
-                    <div className="flex h-24 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-zinc-200 bg-zinc-100">
+                    <div className="flex h-24 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-brand-border bg-brand-bg">
                       {enrolledStudents[0]?.studentPhoto ? (
                         <img
                           src={enrolledStudents[0].studentPhoto}
@@ -579,7 +579,7 @@ const IdCards = () => {
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <User size={38} className="text-zinc-400" />
+                        <User size={38} className="text-brand-muted" />
                       )}
                     </div>
 
@@ -591,11 +591,11 @@ const IdCards = () => {
 
                         return (
                           <div key={fieldId}>
-                            <p className="text-[8px] font-semibold uppercase text-zinc-400">
+                            <p className="text-[8px] font-semibold uppercase text-brand-muted">
                               {field?.label}
                             </p>
 
-                            <p className="truncate text-[11px] font-semibold text-zinc-800">
+                            <p className="truncate text-[11px] font-semibold text-foreground">
                               {fieldId === "studentName"
                                 ? "Student Name"
                                 : fieldId === "studentCode"
@@ -614,8 +614,8 @@ const IdCards = () => {
                     </div>
                   </div>
 
-                  <div className="border-t border-zinc-100 bg-zinc-50 px-4 py-2 text-center">
-                    <p className="text-[9px] font-medium text-zinc-500">
+                  <div className="border-t border-brand-border bg-brand-bg px-4 py-2 text-center">
+                    <p className="text-[9px] font-medium text-brand-muted">
                       Academic Year 2026
                     </p>
                   </div>
@@ -625,12 +625,12 @@ const IdCards = () => {
 
             {/* FIELD OPTIONS */}
 
-            <div className="rounded-xl border border-zinc-200 bg-white p-5">
-              <h2 className="text-sm font-bold text-zinc-900">
+            <div className="rounded-xl border border-brand-border bg-brand-card p-5">
+              <h2 className="text-sm font-bold text-brand-dark">
                 Card Information
               </h2>
 
-              <p className="mt-1 text-xs text-zinc-500">
+              <p className="mt-1 text-xs text-brand-muted">
                 Choose which information appears on each card.
               </p>
 
@@ -641,7 +641,7 @@ const IdCards = () => {
                   return (
                     <label
                       key={field.id}
-                      className="flex cursor-pointer items-center gap-3 text-xs text-zinc-700"
+                      className="flex cursor-pointer items-center gap-3 text-xs text-foreground"
                     >
                       <input
                         type="checkbox"
@@ -656,12 +656,12 @@ const IdCards = () => {
                 })}
               </div>
 
-              <div className="mt-5 border-t border-zinc-100 pt-4">
-                <p className="text-[11px] text-zinc-500">
+              <div className="mt-5 border-t border-brand-border pt-4">
+                <p className="text-[11px] text-brand-muted">
                   Card size
                 </p>
 
-                <p className="mt-1 text-xs font-semibold text-zinc-800">
+                <p className="mt-1 text-xs font-semibold text-foreground">
                   CR80 — 85.6 × 54 mm
                 </p>
               </div>
@@ -670,20 +670,20 @@ const IdCards = () => {
 
           {/* STUDENT SELECTION */}
 
-          <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
-            <div className="border-b border-zinc-100 p-5">
+          <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-card">
+            <div className="border-b border-brand-border p-5">
               <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                 <div>
-                  <h2 className="text-sm font-bold text-zinc-900">
+                  <h2 className="text-sm font-bold text-brand-dark">
                     Select Students
                   </h2>
 
-                  <p className="mt-1 text-xs text-zinc-500">
+                  <p className="mt-1 text-xs text-brand-muted">
                     Only currently enrolled students are shown.
                   </p>
                 </div>
 
-                <p className="text-xs font-semibold text-zinc-600">
+                <p className="text-xs font-semibold text-brand-muted">
                   {selectedStudents.length} selected
                 </p>
               </div>
@@ -694,7 +694,7 @@ const IdCards = () => {
                 <div className="relative">
                   <Search
                     size={16}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
                   />
 
                   <input
@@ -703,7 +703,7 @@ const IdCards = () => {
                       setSearch(event.target.value)
                     }
                     placeholder="Search student name, ID or guardian..."
-                    className="w-full rounded-lg border border-zinc-200 py-2.5 pl-10 pr-3 text-xs outline-none focus:border-zinc-900"
+                    className="w-full rounded-lg border border-brand-border py-2.5 pl-10 pr-3 text-xs outline-none focus:border-brand-dark"
                   />
                 </div>
 
@@ -712,7 +712,7 @@ const IdCards = () => {
                   onChange={(event) =>
                     setSelectedBatch(event.target.value)
                   }
-                  className="rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-xs outline-none focus:border-zinc-900"
+                  className="rounded-lg border border-brand-border bg-brand-card px-3 py-2.5 text-xs outline-none focus:border-brand-dark"
                 >
                   <option value="all">
                     All Batches
@@ -731,11 +731,11 @@ const IdCards = () => {
 
               {/* SELECT ALL */}
 
-              <div className="mt-4 flex items-center justify-between border-t border-zinc-100 pt-4">
+              <div className="mt-4 flex items-center justify-between border-t border-brand-border pt-4">
                 <button
                   onClick={toggleAllFiltered}
                   disabled={filteredStudents.length === 0}
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-700 disabled:opacity-40"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-foreground disabled:opacity-40"
                 >
                   {allFilteredSelected ? (
                     <CheckSquare size={16} />
@@ -746,7 +746,7 @@ const IdCards = () => {
                   Select all visible students
                 </button>
 
-                <span className="text-[11px] text-zinc-400">
+                <span className="text-[11px] text-brand-muted">
                   {filteredStudents.length} students found
                 </span>
               </div>
@@ -758,27 +758,27 @@ const IdCards = () => {
               <div className="p-12 text-center">
                 <Users
                   size={30}
-                  className="mx-auto mb-3 text-zinc-300"
+                  className="mx-auto mb-3 text-brand-muted/50"
                 />
 
-                <p className="text-sm font-semibold text-zinc-700">
+                <p className="text-sm font-semibold text-foreground">
                   No enrolled students found
                 </p>
 
-                <p className="mt-1 text-xs text-zinc-500">
+                <p className="mt-1 text-xs text-brand-muted">
                   Try changing your search or batch filter.
                 </p>
               </div>
             ) : (
-              <div className="divide-y divide-zinc-100">
+              <div className="divide-y divide-brand-border">
                 {filteredStudents.map((student) => {
                   const checked = selectedIds.includes(student.id);
 
                   return (
                     <label
                       key={student.id}
-                      className={`flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-zinc-50 ${
-                        checked ? "bg-zinc-50" : ""
+                      className={`flex cursor-pointer items-center gap-4 px-5 py-4 transition hover:bg-brand-bg ${
+                        checked ? "bg-brand-bg" : ""
                       }`}
                     >
                       <input
@@ -788,7 +788,7 @@ const IdCards = () => {
                         className="h-4 w-4 shrink-0 accent-zinc-950"
                       />
 
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-zinc-100">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-bg">
                         {student.studentPhoto ? (
                           <img
                             src={student.studentPhoto}
@@ -798,27 +798,27 @@ const IdCards = () => {
                         ) : (
                           <User
                             size={19}
-                            className="text-zinc-400"
+                            className="text-brand-muted"
                           />
                         )}
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold text-zinc-900">
+                        <p className="truncate text-xs font-semibold text-brand-dark">
                           {student.studentName}
                         </p>
 
-                        <p className="mt-1 text-[11px] text-zinc-500">
+                        <p className="mt-1 text-[11px] text-brand-muted">
                           ID: {student.studentCode}
                         </p>
                       </div>
 
                       <div className="hidden text-right sm:block">
-                        <p className="text-xs font-medium text-zinc-700">
+                        <p className="text-xs font-medium text-foreground">
                           {student.batchName}
                         </p>
 
-                        <p className="mt-1 text-[10px] text-zinc-400">
+                        <p className="mt-1 text-[10px] text-brand-muted">
                           {student.className}
                         </p>
                       </div>
@@ -830,15 +830,15 @@ const IdCards = () => {
 
             {/* FOOTER */}
 
-            <div className="flex flex-col justify-between gap-3 border-t border-zinc-100 bg-zinc-50 p-5 sm:flex-row sm:items-center">
-              <p className="text-xs text-zinc-600">
+            <div className="flex flex-col justify-between gap-3 border-t border-brand-border bg-brand-bg p-5 sm:flex-row sm:items-center">
+              <p className="text-xs text-brand-muted">
                 {selectedStudents.length} student(s) selected for ID cards.
               </p>
 
               <button
                 onClick={handleGenerate}
                 disabled={selectedStudents.length === 0}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-950 px-5 py-3 text-xs font-semibold text-white hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-dark px-5 py-3 text-xs font-semibold text-white hover:bg-brand-dark-hover disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Printer size={15} />
                 Generate ID Cards

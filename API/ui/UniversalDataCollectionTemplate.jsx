@@ -25,11 +25,11 @@ const normalizeName = (user) =>
 const LoadingCard = ({ label }) => (
   <div
     role="status"
-    className="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-6 text-sm text-zinc-500 shadow-sm"
+    className="card flex items-center gap-3 text-sm text-brand-muted"
   >
     <Loader2
       size={18}
-      className="animate-spin text-zinc-900"
+      className="animate-spin text-brand-primary"
       aria-hidden="true"
     />
     <span>{label}</span>
@@ -39,7 +39,7 @@ const LoadingCard = ({ label }) => (
 const ErrorCard = ({ message }) => (
   <div
     role="alert"
-    className="rounded-2xl border border-red-200 bg-red-50 p-6 text-sm text-red-700"
+    className="error-message rounded-2xl border border-red-200 bg-red-50 p-6"
   >
     {message}
   </div>
@@ -225,18 +225,18 @@ const UniversalDataCollectionTemplate = ({
       className={
         bare
           ? "w-full"
-          : "mx-auto max-w-2xl rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8"
+          : "mx-auto max-w-2xl rounded-2xl border border-brand-border bg-brand-card p-6 shadow-sm sm:p-8"
       }
     >
       {(title || description) && (
-        <div className="mb-6 border-b border-zinc-100 pb-5">
+        <div className="mb-6 border-b border-brand-border pb-5">
           {title && (
-            <h2 className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
+            <h2 className="text-xl font-bold tracking-tight text-brand-dark sm:text-2xl">
               {title}
             </h2>
           )}
           {description && (
-            <p className="mt-1 text-sm leading-relaxed text-zinc-500">
+            <p className="mt-1 text-sm leading-relaxed text-brand-muted">
               {description}
             </p>
           )}

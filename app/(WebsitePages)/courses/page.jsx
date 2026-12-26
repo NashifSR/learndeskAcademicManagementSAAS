@@ -297,7 +297,6 @@ export default function Courses() {
                         ৳{Number(data.price || 0).toLocaleString()}
                       </p>
                     </div>
-
                     <div className="flex items-center gap-2.5">
                       {modulesList.length > 0 && (
                         <button

@@ -322,8 +322,8 @@ const PackageBuilder = () => {
 
   if (packagesLoading || subjectsLoading) {
     return (
-      <main className="min-h-screen bg-zinc-50 p-6">
-        <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 py-28 text-sm text-zinc-500">
+      <main className="min-h-screen bg-brand-bg p-6">
+        <div className="mx-auto flex max-w-6xl items-center justify-center gap-3 py-28 text-sm text-brand-muted">
           <Loader2 className="h-5 w-5 animate-spin" />
           Loading package builder...
         </div>
@@ -336,7 +336,7 @@ const PackageBuilder = () => {
   ======================================================== */
 
   return (
-    <main className="min-h-screen bg-zinc-50/70 p-6">
+    <main className="min-h-screen bg-brand-bg/70 p-6">
       <div className="mx-auto max-w-6xl space-y-8">
 
         {/* HEADER */}
@@ -344,22 +344,22 @@ const PackageBuilder = () => {
         <section>
           <Link
             href="../"
-            className="mb-5 inline-flex items-center gap-2 text-sm text-zinc-500 transition hover:text-zinc-900"
+            className="mb-5 inline-flex items-center gap-2 text-sm text-brand-muted transition hover:text-brand-dark"
           >
             <ArrowLeft size={16} />
             Back to packages
           </Link>
 
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-muted">
             <ShoppingBag size={14} />
             Account & Access
           </div>
 
-          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-900">
+          <h1 className="mt-2 text-2xl font-semibold tracking-tight text-brand-dark">
             Build Your Package
           </h1>
 
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-500">
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-brand-muted">
             Choose your academic level, access type, subjects and
             subscription duration.
           </p>
@@ -382,7 +382,7 @@ const PackageBuilder = () => {
                 refreshPackages?.();
                 refreshSubjects?.();
               }}
-              className="inline-flex items-center gap-2 self-start rounded-lg border border-amber-200 bg-white px-3 py-2 text-xs font-medium hover:bg-amber-100"
+              className="inline-flex items-center gap-2 self-start rounded-lg border border-amber-200 bg-brand-card px-3 py-2 text-xs font-medium hover:bg-amber-100"
             >
               <RefreshCw size={13} />
               Retry
@@ -392,18 +392,18 @@ const PackageBuilder = () => {
 
         {/* PACKAGE SELECTION */}
 
-        <section className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
+        <section className="rounded-2xl border border-brand-border bg-brand-card p-5 sm:p-6">
           <div className="mb-4 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-bg text-foreground">
               <GraduationCap size={20} />
             </div>
 
             <div>
-              <h2 className="text-base font-semibold text-zinc-900">
+              <h2 className="text-base font-semibold text-brand-dark">
                 1. Select Grade / Level
               </h2>
 
-              <p className="text-xs text-zinc-500">
+              <p className="text-xs text-brand-muted">
                 {initialBusinessType.charAt(0).toUpperCase() +
                   initialBusinessType.slice(1)}
               </p>
@@ -416,7 +416,7 @@ const PackageBuilder = () => {
               onChange={(event) =>
                 setSelectedPackageId(event.target.value)
               }
-              className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm text-zinc-800 outline-none transition focus:border-zinc-500 focus:ring-2 focus:ring-zinc-100"
+              className="w-full rounded-xl border border-brand-border bg-brand-card px-4 py-3 text-sm text-foreground outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-border"
             >
               <option value="">Choose a grade or level</option>
 
@@ -435,14 +435,14 @@ const PackageBuilder = () => {
               })}
             </select>
           ) : (
-            <div className="rounded-xl border border-dashed border-zinc-300 bg-zinc-50 p-5 text-center">
-              <Package className="mx-auto h-7 w-7 text-zinc-400" />
+            <div className="rounded-xl border border-dashed border-brand-border bg-brand-bg p-5 text-center">
+              <Package className="mx-auto h-7 w-7 text-brand-muted" />
 
-              <p className="mt-2 text-sm font-medium text-zinc-700">
+              <p className="mt-2 text-sm font-medium text-foreground">
                 No packages available
               </p>
 
-              <p className="mt-1 text-xs text-zinc-500">
+              <p className="mt-1 text-xs text-brand-muted">
                 There are no active packages for this category yet.
               </p>
             </div>
@@ -453,18 +453,18 @@ const PackageBuilder = () => {
           <>
             {/* ACCESS TYPE */}
 
-            <section className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
+            <section className="rounded-2xl border border-brand-border bg-brand-card p-5 sm:p-6">
               <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-bg text-foreground">
                   <UserRound size={20} />
                 </div>
 
                 <div>
-                  <h2 className="text-base font-semibold text-zinc-900">
+                  <h2 className="text-base font-semibold text-brand-dark">
                     2. Choose Access Type
                   </h2>
 
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-brand-muted">
                     Select the features you want to unlock.
                   </p>
                 </div>
@@ -481,21 +481,21 @@ const PackageBuilder = () => {
                       onClick={() => setAccessType(type.id)}
                       className={`rounded-xl border p-4 text-left transition ${
                         active
-                          ? "border-zinc-900 bg-zinc-50 ring-1 ring-zinc-900"
-                          : "border-zinc-200 hover:border-zinc-400"
+                          ? "border-brand-dark bg-brand-bg ring-1 ring-brand-dark"
+                          : "border-brand-border hover:border-brand-muted/50"
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-sm font-semibold text-zinc-900">
+                        <span className="text-sm font-semibold text-brand-dark">
                           {type.label}
                         </span>
 
                         {active && (
-                          <Check size={17} className="text-zinc-900" />
+                          <Check size={17} className="text-brand-dark" />
                         )}
                       </div>
 
-                      <p className="mt-2 text-xs leading-relaxed text-zinc-500">
+                      <p className="mt-2 text-xs leading-relaxed text-brand-muted">
                         {type.description}
                       </p>
                     </button>
@@ -506,19 +506,19 @@ const PackageBuilder = () => {
 
             {/* SUBJECT SELECTION */}
 
-            <section className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
+            <section className="rounded-2xl border border-brand-border bg-brand-card p-5 sm:p-6">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-bg text-foreground">
                     <BookOpen size={20} />
                   </div>
 
                   <div>
-                    <h2 className="text-base font-semibold text-zinc-900">
+                    <h2 className="text-base font-semibold text-brand-dark">
                       3. Select Subjects
                     </h2>
 
-                    <p className="text-xs text-zinc-500">
+                    <p className="text-xs text-brand-muted">
                       Choose the subjects you want access to.
                     </p>
                   </div>
@@ -529,7 +529,7 @@ const PackageBuilder = () => {
                     <button
                       type="button"
                       onClick={selectAllSubjects}
-                      className="text-zinc-700 hover:text-black"
+                      className="text-foreground hover:text-black"
                     >
                       Select all
                     </button>
@@ -537,7 +537,7 @@ const PackageBuilder = () => {
                     <button
                       type="button"
                       onClick={clearSubjects}
-                      className="text-zinc-400 hover:text-zinc-700"
+                      className="text-brand-muted hover:text-foreground"
                     >
                       Clear
                     </button>
@@ -569,26 +569,26 @@ const PackageBuilder = () => {
                         onClick={() => toggleSubject(subjectId)}
                         className={`flex items-start gap-3 rounded-xl border p-4 text-left transition ${
                           selected
-                            ? "border-zinc-900 bg-zinc-50"
-                            : "border-zinc-200 hover:border-zinc-400"
+                            ? "border-brand-dark bg-brand-bg"
+                            : "border-brand-border hover:border-brand-muted/50"
                         }`}
                       >
                         <span
                           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                             selected
-                              ? "border-zinc-900 bg-zinc-900 text-white"
-                              : "border-zinc-300 bg-white"
+                              ? "border-brand-dark bg-brand-dark text-white"
+                              : "border-brand-border bg-brand-card"
                           }`}
                         >
                           {selected && <Check size={13} />}
                         </span>
 
                         <span className="min-w-0 flex-1">
-                          <span className="block text-sm font-semibold text-zinc-800">
+                          <span className="block text-sm font-semibold text-foreground">
                             {name}
                           </span>
 
-                          <span className="mt-1 block text-xs text-zinc-500">
+                          <span className="mt-1 block text-xs text-brand-muted">
                             {formatAmount(price)} / month
                           </span>
                         </span>
@@ -597,39 +597,39 @@ const PackageBuilder = () => {
                   })}
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-zinc-300 bg-zinc-50 p-8 text-center">
-                  <BookOpen className="mx-auto h-7 w-7 text-zinc-400" />
+                <div className="rounded-xl border border-dashed border-brand-border bg-brand-bg p-8 text-center">
+                  <BookOpen className="mx-auto h-7 w-7 text-brand-muted" />
 
-                  <p className="mt-2 text-sm font-medium text-zinc-700">
+                  <p className="mt-2 text-sm font-medium text-foreground">
                     No subjects configured
                   </p>
 
-                  <p className="mt-1 text-xs text-zinc-500">
+                  <p className="mt-1 text-xs text-brand-muted">
                     This package does not contain any subject references,
                     or its subjects could not be loaded.
                   </p>
                 </div>
               )}
 
-              <p className="mt-4 text-xs text-zinc-400">
+              <p className="mt-4 text-xs text-brand-muted">
                 {selectedSubjectIds.length} of {includedSubjects.length} subjects selected
               </p>
             </section>
 
             {/* DURATION */}
 
-            <section className="rounded-2xl border border-zinc-200 bg-white p-5 sm:p-6">
+            <section className="rounded-2xl border border-brand-border bg-brand-card p-5 sm:p-6">
               <div className="mb-4 flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-bg text-foreground">
                   <Clock size={20} />
                 </div>
 
                 <div>
-                  <h2 className="text-base font-semibold text-zinc-900">
+                  <h2 className="text-base font-semibold text-brand-dark">
                     4. Subscription Duration
                   </h2>
 
-                  <p className="text-xs text-zinc-500">
+                  <p className="text-xs text-brand-muted">
                     Choose how long you need access.
                   </p>
                 </div>
@@ -651,12 +651,12 @@ const PackageBuilder = () => {
                       onClick={() => setDuration(item.id)}
                       className={`rounded-xl border p-4 text-left transition ${
                         active
-                          ? "border-zinc-900 bg-zinc-50 ring-1 ring-zinc-900"
-                          : "border-zinc-200 hover:border-zinc-400"
+                          ? "border-brand-dark bg-brand-bg ring-1 ring-brand-dark"
+                          : "border-brand-border hover:border-brand-muted/50"
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-sm font-semibold text-zinc-900">
+                        <span className="text-sm font-semibold text-brand-dark">
                           {item.label}
                         </span>
 
@@ -665,7 +665,7 @@ const PackageBuilder = () => {
                         )}
                       </div>
 
-                      <p className="mt-2 text-xs text-zinc-500">
+                      <p className="mt-2 text-xs text-brand-muted">
                         {item.id === "weekly"
                           ? "7 days"
                           : item.id === "monthly"
@@ -686,8 +686,8 @@ const PackageBuilder = () => {
 
             {/* ORDER SUMMARY */}
 
-            <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5 text-white sm:p-7">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            <section className="rounded-2xl border border-brand-dark bg-brand-dark p-5 text-white sm:p-7">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-muted">
                 <ShoppingBag size={15} />
                 Order Summary
               </div>
@@ -696,34 +696,34 @@ const PackageBuilder = () => {
                 {packageData.name || "Selected Package"}
               </h2>
 
-              <p className="mt-1 text-sm text-zinc-400">
+              <p className="mt-1 text-sm text-brand-muted">
                 {packageData.level || initialBusinessType}
               </p>
 
-              <div className="mt-6 space-y-4 border-t border-zinc-700 pt-5">
+              <div className="mt-6 space-y-4 border-t border-white/15 pt-5">
                 <div className="flex justify-between gap-4 text-sm">
-                  <span className="text-zinc-400">Access type</span>
+                  <span className="text-brand-muted">Access type</span>
                   <span className="font-medium capitalize">
                     {accessType}
                   </span>
                 </div>
 
                 <div className="flex justify-between gap-4 text-sm">
-                  <span className="text-zinc-400">Selected subjects</span>
+                  <span className="text-brand-muted">Selected subjects</span>
                   <span className="font-medium">
                     {pricing.selectedCount}
                   </span>
                 </div>
 
                 <div className="flex justify-between gap-4 text-sm">
-                  <span className="text-zinc-400">Duration</span>
+                  <span className="text-brand-muted">Duration</span>
                   <span className="font-medium capitalize">
                     {duration}
                   </span>
                 </div>
 
                 <div className="flex justify-between gap-4 text-sm">
-                  <span className="text-zinc-400">Monthly subtotal</span>
+                  <span className="text-brand-muted">Monthly subtotal</span>
                   <span className="font-medium">
                     {formatAmount(pricing.monthlyTotal)}
                   </span>
@@ -731,16 +731,16 @@ const PackageBuilder = () => {
 
                 {pricing.discount > 0 && (
                   <div className="flex justify-between gap-4 text-sm">
-                    <span className="text-zinc-400">Discount</span>
+                    <span className="text-brand-muted">Discount</span>
                     <span className="font-medium text-emerald-400">
                       {pricing.discount}%
                     </span>
                   </div>
                 )}
 
-                <div className="flex items-end justify-between gap-4 border-t border-zinc-700 pt-5">
+                <div className="flex items-end justify-between gap-4 border-t border-white/15 pt-5">
                   <div>
-                    <p className="text-xs text-zinc-400">
+                    <p className="text-xs text-brand-muted">
                       Estimated total
                     </p>
 
@@ -749,7 +749,7 @@ const PackageBuilder = () => {
                     </p>
                   </div>
 
-                  <span className="text-xs text-zinc-400">
+                  <span className="text-xs text-brand-muted">
                     {duration}
                   </span>
                 </div>
@@ -769,7 +769,7 @@ const PackageBuilder = () => {
                 </p>
               )}
 
-              <p className="mt-5 text-xs leading-relaxed text-zinc-500">
+              <p className="mt-5 text-xs leading-relaxed text-brand-muted">
                 This is a price preview. The server must calculate and
                 verify the final amount before payment.
               </p>
@@ -780,14 +780,14 @@ const PackageBuilder = () => {
         {/* NO PACKAGE SELECTED */}
 
         {!selectedPackage && availablePackages.length > 0 && (
-          <div className="rounded-2xl border border-dashed border-zinc-300 bg-white px-6 py-12 text-center">
-            <Package className="mx-auto h-8 w-8 text-zinc-400" />
+          <div className="rounded-2xl border border-dashed border-brand-border bg-brand-card px-6 py-12 text-center">
+            <Package className="mx-auto h-8 w-8 text-brand-muted" />
 
-            <h2 className="mt-4 text-base font-semibold text-zinc-800">
+            <h2 className="mt-4 text-base font-semibold text-foreground">
               Choose a package to get started
             </h2>
 
-            <p className="mt-2 text-sm text-zinc-500">
+            <p className="mt-2 text-sm text-brand-muted">
               Select a grade or level above to load its subjects and
               configure your access.
             </p>

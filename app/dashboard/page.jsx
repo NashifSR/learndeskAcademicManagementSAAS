@@ -19,10 +19,8 @@ import {
   Mail,
   CalendarDays,
   MapPin,
-  Building2,
   ChevronRight,
   Clock3,
-  CheckCircle2,
 } from "lucide-react";
 
 import useAuth from "@/Auth/hooks/useAuth";
@@ -44,9 +42,7 @@ const getStatus = (asset) =>
 
 const getImageUrl = (value) => {
   if (!value) return "";
-
   if (typeof value === "string") return value.trim();
-
   if (Array.isArray(value)) return getImageUrl(value[0]);
 
   if (typeof value === "object") {
@@ -102,8 +98,8 @@ const getTimestamp = (asset) => {
 ============================================================ */
 
 const AssetReference = ({ asset }) => (
-  <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] text-zinc-400">
-    <span className="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-medium text-zinc-500">
+  <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] text-brand-muted">
+    <span className="badge badge-neutral">
       {getType(asset)}
     </span>
     <span className="break-all">ID: {getId(asset)}</span>
@@ -118,15 +114,11 @@ const DashboardPage = () => {
   const { user } = useAuth();
   const [logoError, setLogoError] = useState(false);
 
-  /* BUSINESS / INSTITUTE PROFILE */
-
   const {
     assets: instituteProfiles = [],
     loading: loadingInstitute,
     error: instituteError,
   } = useAssets({ type: "business_profile" });
-
-  /* STUDENTS */
 
   const {
     assets: students = [],
@@ -134,15 +126,11 @@ const DashboardPage = () => {
     error: studentsError,
   } = useAssets({ type: "student" });
 
-  /* CLASSES */
-
   const {
     assets: classes = [],
     loading: loadingClasses,
     error: classesError,
   } = useAssets({ type: "class" });
-
-  /* BATCHES */
 
   const {
     assets: batches = [],
@@ -150,15 +138,11 @@ const DashboardPage = () => {
     error: batchesError,
   } = useAssets({ type: "batches" });
 
-  /* ADMISSIONS */
-
   const {
     assets: admissions = [],
     loading: loadingAdmissions,
     error: admissionsError,
   } = useAssets({ type: "admissions" });
-
-  /* ACTIVITY LOGS */
 
   const {
     assets: activities = [],
@@ -184,7 +168,7 @@ const DashboardPage = () => {
     admissionsError ||
     activitiesError;
 
-  /* FIND CURRENT USER'S EDUCATION BUSINESS PROFILE */
+  /* INSTITUTE PROFILE */
 
   const instituteProfile = useMemo(() => {
     if (!user?.uid) return null;
@@ -200,8 +184,6 @@ const DashboardPage = () => {
   }, [instituteProfiles, user]);
 
   const institute = getData(instituteProfile);
-
-  /* INSTITUTE INFORMATION */
 
   const instituteName =
     institute.companyName || "Institute Profile Not Set Up";
@@ -256,7 +238,7 @@ const DashboardPage = () => {
     return [];
   }, [institute.academicPrograms]);
 
-  /* STUDENT COUNTS */
+  /* COUNTS */
 
   const activeStudents = useMemo(
     () =>
@@ -267,8 +249,6 @@ const DashboardPage = () => {
     [students],
   );
 
-  /* CLASS COUNTS */
-
   const activeClasses = useMemo(
     () =>
       classes.filter((item) => {
@@ -277,8 +257,6 @@ const DashboardPage = () => {
       }),
     [classes],
   );
-
-  /* BATCH COUNTS */
 
   const activeBatches = useMemo(
     () =>
@@ -289,8 +267,6 @@ const DashboardPage = () => {
     [batches],
   );
 
-  /* ENROLLMENT COUNTS */
-
   const activeEnrollments = useMemo(
     () =>
       admissions.filter((item) => {
@@ -300,7 +276,7 @@ const DashboardPage = () => {
     [admissions],
   );
 
-  /* RECENT STUDENTS */
+  /* RECENT RECORDS */
 
   const recentStudents = useMemo(
     () =>
@@ -309,8 +285,6 @@ const DashboardPage = () => {
         .slice(0, 5),
     [students],
   );
-
-  /* RECENT ACTIVITIES */
 
   const recentActivities = useMemo(
     () =>
@@ -325,19 +299,19 @@ const DashboardPage = () => {
   ============================================================ */
 
   return (
-    <main className="min-h-screen bg-[#f8fafc]">
+    <main className="min-h-screen bg-brand-bg">
 
       {/* INSTITUTE HEADER */}
 
-      <header className="border-b border-zinc-200/80 bg-white">
-        <div className="px-5 py-7 lg:px-8">
+      <header className="border-b border-brand-border bg-brand-card">
+        <div className="page-container lg:px-8">
 
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
 
             <div className="flex min-w-0 items-center gap-4">
 
               {instituteLogo && !logoError ? (
-                <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm">
+                <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-brand-border bg-brand-card p-2 shadow-sm">
                   <img
                     key={instituteLogo}
                     src={instituteLogo}
@@ -347,7 +321,7 @@ const DashboardPage = () => {
                   />
                 </div>
               ) : (
-                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-zinc-900 text-white shadow-sm">
+                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-brand-dark text-white shadow-sm">
                   <School size={34} />
                 </div>
               )}
@@ -355,23 +329,23 @@ const DashboardPage = () => {
               <div className="min-w-0">
 
                 <div className="mb-1 flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-bold uppercase tracking-[0.15em] text-zinc-500">
+                  <span className="text-xs font-bold uppercase tracking-wider text-brand-muted">
                     {formatLabel(instituteType) || "Institute Dashboard"}
                   </span>
 
-                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700">
+                  <span className="badge badge-success">
                     Management Portal
                   </span>
                 </div>
 
-                <h1 className="truncate text-2xl font-bold tracking-tight text-zinc-950 sm:text-3xl">
+                <h1 className="page-title truncate sm:text-3xl">
                   {instituteName}
                 </h1>
 
-                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-zinc-500">
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-brand-muted">
 
                   {institute.shortCode && (
-                    <span className="font-semibold text-zinc-700">
+                    <span className="font-semibold text-foreground">
                       {institute.shortCode}
                     </span>
                   )}
@@ -392,19 +366,17 @@ const DashboardPage = () => {
               </div>
             </div>
 
-            {/* ACADEMIC YEAR */}
+            <div className="flex items-center gap-3 rounded-lg border border-brand-border bg-brand-bg p-4 lg:min-w-[210px]">
 
-            <div className="flex items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 p-4 lg:min-w-[210px]">
-
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-zinc-700 shadow-sm">
+              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-card text-foreground shadow-sm">
                 <CalendarDays size={21} />
               </div>
 
               <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-brand-muted">
                   Academic Year
                 </p>
-                <p className="mt-1 text-base font-bold text-zinc-950">
+                <p className="mt-1 text-base font-bold text-brand-dark">
                   {academicYear}
                 </p>
               </div>
@@ -413,28 +385,26 @@ const DashboardPage = () => {
 
           </div>
 
-          {/* CONTACT INFORMATION */}
-
           {(institutePhone || instituteEmail || instituteHead) && (
-            <div className="mt-6 flex flex-wrap gap-x-7 gap-y-3 border-t border-zinc-100 pt-5">
+            <div className="mt-6 flex flex-wrap gap-x-7 gap-y-3 border-t border-brand-border pt-5">
 
               {institutePhone && (
-                <div className="flex items-center gap-2 text-xs text-zinc-600">
-                  <Phone size={14} className="text-zinc-400" />
+                <div className="flex items-center gap-2 text-xs text-brand-muted">
+                  <Phone size={14} />
                   {institutePhone}
                 </div>
               )}
 
               {instituteEmail && (
-                <div className="flex items-center gap-2 text-xs text-zinc-600">
-                  <Mail size={14} className="text-zinc-400" />
+                <div className="flex items-center gap-2 text-xs text-brand-muted">
+                  <Mail size={14} />
                   {instituteEmail}
                 </div>
               )}
 
               {instituteHead && (
-                <div className="flex items-center gap-2 text-xs text-zinc-600">
-                  <Users size={14} className="text-zinc-400" />
+                <div className="flex items-center gap-2 text-xs text-brand-muted">
+                  <Users size={14} />
                   {institute.headDesignation || "Owner"}: {instituteHead}
                 </div>
               )}
@@ -447,28 +417,24 @@ const DashboardPage = () => {
 
       {/* MAIN CONTENT */}
 
-      <div className="space-y-8 px-5 py-7 lg:px-8">
-
-        {/* LOADING */}
+      <div className="page-container space-y-8 lg:px-8">
 
         {isLoading && (
-          <div className="flex items-center gap-2 text-xs font-medium text-zinc-500">
+          <div className="flex items-center gap-2 text-xs font-medium text-brand-muted">
             <Loader2 size={15} className="animate-spin" />
             Syncing institute data...
           </div>
         )}
 
-        {/* ERRORS */}
-
         {hasError && (
-          <div className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <div className="flex items-center gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
             <AlertCircle size={18} />
             Some dashboard information could not be loaded.
           </div>
         )}
 
         {!loadingInstitute && !instituteProfile && (
-          <div className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
+          <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4">
             <AlertCircle size={19} className="mt-0.5 shrink-0 text-amber-700" />
             <div>
               <p className="text-sm font-semibold text-amber-950">
@@ -485,7 +451,7 @@ const DashboardPage = () => {
         {/* ACADEMIC PROGRAMMES */}
 
         {programmes.length > 0 && (
-          <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
+          <section className="card">
 
             <SectionHeading
               title="Academic Programmes"
@@ -502,7 +468,7 @@ const DashboardPage = () => {
                 return (
                   <span
                     key={`${value}-${index}`}
-                    className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2 text-xs font-semibold capitalize text-zinc-700 transition hover:border-zinc-400"
+                    className="badge badge-neutral rounded-md px-3 py-2 capitalize"
                   >
                     {formatLabel(value)}
                   </span>
@@ -516,7 +482,6 @@ const DashboardPage = () => {
         {/* INSTITUTE OVERVIEW */}
 
         <section>
-
           <SectionHeading
             title="Institute Overview"
             description="A snapshot of your institute's current records."
@@ -529,7 +494,7 @@ const DashboardPage = () => {
               value={formatNumber(students.length)}
               description="Registered student profiles"
               icon={Users}
-              iconStyle="bg-blue-50 text-blue-700"
+              iconStyle="bg-brand-primary/10 text-brand-primary"
               href="/dashboard/1.academymanagement/managestudents"
             />
 
@@ -565,7 +530,7 @@ const DashboardPage = () => {
 
         {/* QUICK ACTIONS */}
 
-        <section className="rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm">
+        <section className="card">
 
           <SectionHeading
             title="Quick Actions"
@@ -577,7 +542,7 @@ const DashboardPage = () => {
             <QuickAction
               icon={Plus}
               label="View Student"
-              description="Manage Enrolled student profile"
+              description="Manage enrolled student profiles"
               href="/dashboard/1.academymanagement/studentprofiles"
             />
 
@@ -609,11 +574,9 @@ const DashboardPage = () => {
 
         <div className="grid gap-6 xl:grid-cols-3">
 
-          {/* RECENT STUDENTS */}
+          <section className="card overflow-hidden p-0 xl:col-span-2">
 
-          <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm xl:col-span-2">
-
-            <div className="flex items-center justify-between border-b border-zinc-100 px-5 py-5">
+            <div className="flex items-center justify-between border-b border-brand-border px-5 py-5">
 
               <SectionHeading
                 title="Recently Registered Students"
@@ -621,8 +584,8 @@ const DashboardPage = () => {
               />
 
               <Link
-                href="/dashboard/2.institutemanagement/managestudents"
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-950"
+                href="/dashboard/1.academymanagement/studentprofiles"
+                className="btn btn-secondary min-h-0 px-3 py-2 text-xs"
               >
                 View all
                 <ArrowUpRight size={15} />
@@ -630,7 +593,7 @@ const DashboardPage = () => {
 
             </div>
 
-            <div className="divide-y divide-zinc-100">
+            <div className="divide-y divide-brand-border">
 
               {recentStudents.length > 0 ? (
                 recentStudents.map((student, index) => {
@@ -639,20 +602,20 @@ const DashboardPage = () => {
                   return (
                     <div
                       key={getId(student) || index}
-                      className="flex items-center gap-3 px-5 py-4 transition hover:bg-zinc-50/70"
+                      className="flex items-center gap-3 px-5 py-4 transition hover:bg-brand-bg"
                     >
 
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-brand-primary/10 text-brand-primary">
                         <Users size={19} />
                       </div>
 
                       <div className="min-w-0 flex-1">
 
-                        <p className="truncate text-sm font-semibold text-zinc-900">
+                        <p className="truncate text-sm font-semibold text-brand-dark">
                           {data.name || "Unnamed Student"}
                         </p>
 
-                        <p className="mt-1 truncate text-xs text-zinc-500">
+                        <p className="mt-1 truncate text-xs text-brand-muted">
                           {data.studentId || "No student ID"}
                           {data.className ? ` · ${data.className}` : ""}
                         </p>
@@ -663,11 +626,11 @@ const DashboardPage = () => {
 
                       <div className="shrink-0 text-right">
 
-                        <span className="inline-flex rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold capitalize text-zinc-600">
+                        <span className="badge badge-neutral capitalize">
                           {data.status || "Registered"}
                         </span>
 
-                        <p className="mt-2 text-[11px] text-zinc-400">
+                        <p className="mt-2 text-[11px] text-brand-muted">
                           {formatDate(
                             data.createdAt ||
                               student.createdAt ||
@@ -687,18 +650,16 @@ const DashboardPage = () => {
             </div>
           </section>
 
-          {/* OPERATIONAL SUMMARY */}
+          <section className="card overflow-hidden p-0">
 
-          <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
-
-            <div className="border-b border-zinc-100 px-5 py-5">
+            <div className="border-b border-brand-border px-5 py-5">
               <SectionHeading
                 title="Operational Summary"
                 description="Current institute records."
               />
             </div>
 
-            <div className="divide-y divide-zinc-100">
+            <div className="divide-y divide-brand-border">
 
               <SummaryItem
                 label="Registered Students"
@@ -737,22 +698,22 @@ const DashboardPage = () => {
 
         {/* RECENT ACTIVITY */}
 
-        <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm">
+        <section className="card overflow-hidden p-0">
 
-          <div className="flex items-center justify-between border-b border-zinc-100 px-5 py-5">
+          <div className="flex items-center justify-between border-b border-brand-border px-5 py-5">
 
             <SectionHeading
               title="Recent Activity"
               description="Recent recorded institute operations."
             />
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-zinc-100 text-zinc-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-bg text-brand-muted">
               <Activity size={19} />
             </div>
 
           </div>
 
-          <div className="divide-y divide-zinc-100">
+          <div className="divide-y divide-brand-border">
 
             {recentActivities.length > 0 ? (
               recentActivities.map((activity, index) => {
@@ -790,18 +751,16 @@ const DashboardPage = () => {
 
 const SectionHeading = ({ title, description }) => (
   <div>
-    <h2 className="text-sm font-bold tracking-tight text-zinc-950">
+    <h2 className="section-title mb-0 text-sm font-bold tracking-tight">
       {title}
     </h2>
-    <p className="mt-1 text-xs text-zinc-500">
+    <p className="page-description mt-1 text-xs">
       {description}
     </p>
   </div>
 );
 
-/* ============================================================
-   STAT CARD
-============================================================ */
+/* STAT CARD */
 
 const StatCard = ({
   title,
@@ -813,42 +772,42 @@ const StatCard = ({
 }) => (
   <Link
     href={href}
-    className="group relative overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-zinc-300 hover:shadow-md"
+    className="card group block transition duration-200 hover:-translate-y-1 hover:border-brand-primary/30 hover:shadow-md"
   >
 
     <div className="flex items-start justify-between">
 
       <div className="min-w-0">
 
-        <p className="text-xs font-semibold text-zinc-500">
+        <p className="text-xs font-semibold text-brand-muted">
           {title}
         </p>
 
-        <p className="mt-3 text-3xl font-bold tracking-tight text-zinc-950">
+        <p className="mt-3 text-3xl font-bold tracking-tight text-brand-dark">
           {value}
         </p>
 
-        <p className="mt-2 text-xs text-zinc-400">
+        <p className="mt-2 text-xs text-brand-muted">
           {description}
         </p>
 
       </div>
 
-      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${iconStyle}`}>
+      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg ${iconStyle}`}>
         <Icon size={21} />
       </div>
 
     </div>
 
-    <div className="mt-5 flex items-center justify-between border-t border-zinc-100 pt-3">
+    <div className="mt-5 flex items-center justify-between border-t border-brand-border pt-3">
 
-      <span className="text-[11px] font-medium text-zinc-400">
+      <span className="text-[11px] font-medium text-brand-muted">
         View details
       </span>
 
       <ArrowUpRight
         size={15}
-        className="text-zinc-400 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-zinc-900"
+        className="text-brand-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand-primary"
       />
 
     </div>
@@ -856,27 +815,25 @@ const StatCard = ({
   </Link>
 );
 
-/* ============================================================
-   QUICK ACTION
-============================================================ */
+/* QUICK ACTION */
 
 const QuickAction = ({ icon: Icon, label, description, href }) => (
   <Link
     href={href}
-    className="group flex items-center gap-3 rounded-xl border border-zinc-200 p-4 transition duration-200 hover:border-zinc-400 hover:bg-zinc-50"
+    className="group flex items-center gap-3 rounded-lg border border-brand-border p-4 transition hover:border-brand-primary/30 hover:bg-brand-bg"
   >
 
-    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-100 text-zinc-700 transition group-hover:bg-zinc-900 group-hover:text-white">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-bg text-foreground transition group-hover:bg-brand-primary group-hover:text-white">
       <Icon size={19} />
     </div>
 
     <div className="min-w-0 flex-1">
 
-      <p className="text-sm font-semibold text-zinc-900">
+      <p className="text-sm font-semibold text-brand-dark">
         {label}
       </p>
 
-      <p className="mt-1 text-xs text-zinc-500">
+      <p className="mt-1 text-xs text-brand-muted">
         {description}
       </p>
 
@@ -884,58 +841,50 @@ const QuickAction = ({ icon: Icon, label, description, href }) => (
 
     <ChevronRight
       size={16}
-      className="shrink-0 text-zinc-300 transition group-hover:translate-x-1 group-hover:text-zinc-700"
+      className="shrink-0 text-brand-muted/50 transition group-hover:translate-x-1 group-hover:text-brand-primary"
     />
 
   </Link>
 );
 
-/* ============================================================
-   SUMMARY ITEM
-============================================================ */
+/* SUMMARY ITEM */
 
 const SummaryItem = ({ label, value, icon: Icon }) => (
-  <div className="flex items-center gap-3 px-5 py-4 transition hover:bg-zinc-50">
+  <div className="flex items-center gap-3 px-5 py-4 transition hover:bg-brand-bg">
 
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-600">
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-bg text-brand-muted">
       <Icon size={17} />
     </div>
 
     <div className="min-w-0 flex-1">
-      <p className="text-xs font-medium text-zinc-600">
+      <p className="text-xs font-medium text-brand-muted">
         {label}
       </p>
     </div>
 
-    <p className="text-base font-bold tabular-nums text-zinc-950">
+    <p className="text-base font-bold tabular-nums text-brand-dark">
       {formatNumber(value)}
     </p>
 
   </div>
 );
 
-/* ============================================================
-   ACTIVITY ITEM
-============================================================ */
+/* ACTIVITY ITEM */
 
 const ActivityItem = ({ title, description, time, asset }) => (
-  <div className="flex items-start gap-4 px-5 py-4 transition hover:bg-zinc-50/70">
+  <div className="flex flex-col gap-3 px-5 py-4 transition hover:bg-brand-bg sm:flex-row sm:items-start sm:gap-4">
 
-    <div className="relative flex shrink-0 flex-col items-center">
-
-      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 text-blue-700">
-        <Activity size={16} />
-      </div>
-
+    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-primary/10 text-brand-primary">
+      <Activity size={16} />
     </div>
 
     <div className="min-w-0 flex-1">
 
-      <p className="text-sm font-semibold text-zinc-900">
+      <p className="text-sm font-semibold text-brand-dark">
         {title}
       </p>
 
-      <p className="mt-1 text-xs leading-relaxed text-zinc-500">
+      <p className="mt-1 text-xs leading-relaxed text-brand-muted">
         {description}
       </p>
 
@@ -943,7 +892,7 @@ const ActivityItem = ({ title, description, time, asset }) => (
 
     </div>
 
-    <div className="flex shrink-0 items-center gap-1.5 text-[11px] text-zinc-400">
+    <div className="flex shrink-0 items-center gap-1.5 text-[11px] text-brand-muted">
       <Clock3 size={12} />
       {time}
     </div>
@@ -951,21 +900,17 @@ const ActivityItem = ({ title, description, time, asset }) => (
   </div>
 );
 
-/* ============================================================
-   EMPTY STATE
-============================================================ */
+/* EMPTY STATE */
 
 const EmptyState = ({ message }) => (
-  <div className="flex flex-col items-center justify-center px-5 py-12 text-center">
-
-    <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-100 text-zinc-400">
+  <div className="empty-state">
+    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-brand-bg text-brand-muted">
       <ClipboardList size={22} />
     </div>
 
-    <p className="text-sm font-medium text-zinc-600">
+    <p className="text-sm font-medium text-brand-muted">
       {message}
     </p>
-
   </div>
 );
 

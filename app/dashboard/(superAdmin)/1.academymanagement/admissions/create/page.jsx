@@ -245,28 +245,28 @@ const CreateBatch = () => {
   );
 
   return (
-    <div className="mx-auto min-h-screen max-w-5xl space-y-6 bg-zinc-50 p-6">
+    <div className="mx-auto min-h-screen max-w-5xl space-y-6 bg-brand-bg p-6">
       {/* HEADER */}
-      <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+      <div className="flex flex-col gap-4 rounded-xl border border-brand-border bg-brand-card p-6 shadow-sm">
         <button
           type="button"
           onClick={() => router.push(ADMISSIONS_PATH)}
-          className="inline-flex w-fit items-center gap-2 text-xs font-semibold text-zinc-500 transition hover:text-zinc-950"
+          className="inline-flex w-fit items-center gap-2 text-xs font-semibold text-brand-muted transition hover:text-brand-dark"
         >
           <ArrowLeft size={16} />
           Back to Class Admission
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-sm">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-dark text-white shadow-sm">
             <Layers size={20} />
           </div>
 
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
+            <h1 className="text-xl font-bold tracking-tight text-brand-dark sm:text-2xl">
               Create New Batch
             </h1>
-            <p className="mt-0.5 text-xs text-zinc-500">
+            <p className="mt-0.5 text-xs text-brand-muted">
               Choose a class, select a batch name and configure its schedule.
             </p>
           </div>
@@ -274,11 +274,11 @@ const CreateBatch = () => {
       </div>
 
       {/* FORM */}
-      <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-1 text-sm font-bold text-zinc-900">
+      <div className="rounded-xl border border-brand-border bg-brand-card p-6 shadow-sm">
+        <h2 className="mb-1 text-sm font-bold text-brand-dark">
           Batch Information
         </h2>
-        <p className="mb-5 text-xs text-zinc-500">
+        <p className="mb-5 text-xs text-brand-muted">
           Only the class, batch name, academic year and start date are required.
           Other details can be added when needed.
         </p>

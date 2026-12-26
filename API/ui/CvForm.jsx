@@ -44,10 +44,10 @@ const VariantStepper = ({ value = 1, total = 1, onChange, disabled = false }) =>
     onChange(next);
   };
   return (
-    <div className="inline-flex items-center gap-1 rounded-lg border border-zinc-200 bg-zinc-50 px-1 py-0.5">
-      <button type="button" disabled={disabled} onClick={() => go(-1)} className="flex h-6 w-6 items-center justify-center rounded-md text-zinc-600 hover:bg-white disabled:opacity-40">‹</button>
-      <span className="min-w-8 text-center text-[11px] font-semibold text-zinc-700">{current}/{total}</span>
-      <button type="button" disabled={disabled} onClick={() => go(1)} className="flex h-6 w-6 items-center justify-center rounded-md text-zinc-600 hover:bg-white disabled:opacity-40">›</button>
+    <div className="inline-flex items-center gap-1 rounded-lg border border-brand-border bg-brand-bg px-1 py-0.5">
+      <button type="button" disabled={disabled} onClick={() => go(-1)} className="flex h-6 w-6 items-center justify-center rounded-md text-brand-muted hover:bg-brand-card disabled:opacity-40">‹</button>
+      <span className="min-w-8 text-center text-[11px] font-semibold text-foreground">{current}/{total}</span>
+      <button type="button" disabled={disabled} onClick={() => go(1)} className="flex h-6 w-6 items-center justify-center rounded-md text-brand-muted hover:bg-brand-card disabled:opacity-40">›</button>
     </div>
   );
 };
@@ -101,16 +101,16 @@ const SectionImageUploader = ({ label, name, value, onChange, disabled = false, 
       <label htmlFor={id} className={LABEL}>{label}</label>
       <div className="flex items-center gap-3">
         {preview ? (
-          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md border border-zinc-200 bg-zinc-50">
+          <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md border border-brand-border bg-brand-bg">
             <img src={preview} alt={label} className="h-full w-full object-cover" />
           </div>
         ) : (
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-dashed border-zinc-300 bg-zinc-50 text-zinc-400">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-dashed border-brand-border bg-brand-bg text-brand-muted">
             <ImageIcon size={16} />
           </div>
         )}
         <div className="flex-1">
-          <label className={`inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}>
+          <label className={`inline-flex items-center gap-2 rounded-lg border border-brand-border bg-brand-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-brand-bg ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}>
             <Upload size={14} />
             {value ? "Change Image" : "Upload Image"}
             <input id={id} type="file" accept="image/*" className="sr-only" disabled={disabled} onChange={(e) => {
@@ -134,22 +134,22 @@ const RepeatableSection = ({ title, description, icon: Icon, items = EMPTY_ARRAY
   const removeItem = (index) => { if (!disabled) onChange(items.filter((_, i) => i !== index)); };
 
   return (
-    <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
-      <div className="flex items-start gap-3 border-b border-zinc-100 px-5 py-4 sm:px-6">
-        <div className="rounded-lg bg-zinc-100 p-2 text-zinc-700"><Icon size={18} /></div>
+    <section className="overflow-hidden rounded-2xl border border-brand-border bg-brand-card">
+      <div className="flex items-start gap-3 border-b border-brand-border px-5 py-4 sm:px-6">
+        <div className="rounded-lg bg-brand-bg p-2 text-foreground"><Icon size={18} /></div>
         <div className="min-w-0 flex-1">
-          <h2 className="text-sm font-bold text-zinc-900">{title}</h2>
-          {description && <p className="mt-1 text-xs text-zinc-500">{description}</p>}
+          <h2 className="text-sm font-bold text-brand-dark">{title}</h2>
+          {description && <p className="mt-1 text-xs text-brand-muted">{description}</p>}
         </div>
         <VariantStepper value={variantValue} total={variantTotal} onChange={onVariantChange} disabled={disabled} />
       </div>
 
       <div className="space-y-4 p-5 sm:p-6">
-        {items.length === 0 && <p className="rounded-lg border border-dashed border-zinc-200 bg-zinc-50 px-4 py-6 text-center text-xs text-zinc-500">Nothing added yet.</p>}
+        {items.length === 0 && <p className="rounded-lg border border-dashed border-brand-border bg-brand-bg px-4 py-6 text-center text-xs text-brand-muted">Nothing added yet.</p>}
         {items.map((item, index) => (
-          <div key={item.id || index} className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-4">
+          <div key={item.id || index} className="rounded-xl border border-brand-border bg-brand-bg/70 p-4">
             <div className="mb-4 flex items-center justify-between">
-              <p className="text-xs font-semibold text-zinc-700">{title.replace(/s$/, "")} {index + 1}</p>
+              <p className="text-xs font-semibold text-foreground">{title.replace(/s$/, "")} {index + 1}</p>
               <button type="button" disabled={disabled} onClick={() => removeItem(index)} className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-red-600 hover:bg-red-50"><Trash2 size={13} />Remove</button>
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -165,7 +165,7 @@ const RepeatableSection = ({ title, description, icon: Icon, items = EMPTY_ARRAY
             </div>
           </div>
         ))}
-        <button type="button" disabled={disabled} onClick={addItem} className="inline-flex items-center gap-2 rounded-lg border border-dashed border-zinc-300 px-3.5 py-2.5 text-xs font-semibold text-zinc-700 hover:border-zinc-500 hover:bg-zinc-50"><Plus size={15} />{addLabel || `Add ${title.replace(/s$/, "")}`}</button>
+        <button type="button" disabled={disabled} onClick={addItem} className="inline-flex items-center gap-2 rounded-lg border border-dashed border-brand-border px-3.5 py-2.5 text-xs font-semibold text-foreground hover:border-brand-muted/50 hover:bg-brand-bg"><Plus size={15} />{addLabel || `Add ${title.replace(/s$/, "")}`}</button>
       </div>
     </section>
   );
@@ -183,14 +183,14 @@ const ImageUpload = ({ label, currentImage, file, onChange, onRemove, disabled =
   const preview = previewUrl || getImageUrl(currentImage);
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-      <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-zinc-300 bg-zinc-50">
-        {preview ? <img src={preview} alt={label} className="h-full w-full object-cover" /> : <UserRound className="text-zinc-300" size={32} />}
+      <div className="flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-brand-border bg-brand-bg">
+        {preview ? <img src={preview} alt={label} className="h-full w-full object-cover" /> : <UserRound className="text-brand-muted/50" size={32} />}
       </div>
       <div className="space-y-2">
-        <label htmlFor={id} className={`inline-flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-semibold text-zinc-700 ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-zinc-50"}`}><Upload size={14} />{file || currentImage ? "Change photo" : "Upload photo"}</label>
+        <label htmlFor={id} className={`inline-flex items-center gap-2 rounded-lg border border-brand-border bg-brand-card px-3 py-2 text-xs font-semibold text-foreground ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-brand-bg"}`}><Upload size={14} />{file || currentImage ? "Change photo" : "Upload photo"}</label>
         <input id={id} type="file" accept="image/*" disabled={disabled} className="sr-only" onChange={(e) => { onChange(e.target.files?.[0] || null); e.target.value = ""; }} />
-        <p className="text-[11px] text-zinc-500">Use a clear, professional headshot.</p>
-        {file && <div className="flex items-center gap-2 text-xs text-zinc-600"><span className="max-w-48 truncate">{file.name}</span><button type="button" onClick={onRemove} disabled={disabled} className="text-red-600 disabled:opacity-50"><X size={14} /></button></div>}
+        <p className="text-[11px] text-brand-muted">Use a clear, professional headshot.</p>
+        {file && <div className="flex items-center gap-2 text-xs text-brand-muted"><span className="max-w-48 truncate">{file.name}</span><button type="button" onClick={onRemove} disabled={disabled} className="text-red-600 disabled:opacity-50"><X size={14} /></button></div>}
       </div>
     </div>
   );
@@ -201,10 +201,10 @@ const ExistingGallery = ({ images = EMPTY_ARRAY }) => {
   if (!validImages.length) return null;
   return (
     <div className="space-y-2">
-      <p className="text-xs font-semibold text-zinc-700">Existing images</p>
+      <p className="text-xs font-semibold text-foreground">Existing images</p>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {validImages.map((image) => (
-          <div key={image.key} className="aspect-square overflow-hidden rounded-lg border border-zinc-200 bg-zinc-50"><img src={image.url} alt="CV portfolio" className="h-full w-full object-cover" /></div>
+          <div key={image.key} className="aspect-square overflow-hidden rounded-lg border border-brand-border bg-brand-bg"><img src={image.url} alt="CV portfolio" className="h-full w-full object-cover" /></div>
         ))}
       </div>
     </div>
@@ -364,10 +364,10 @@ const CvForm = ({
     <form id={formId} onSubmit={handleSubmit} className="w-full space-y-6">
       {shownError && <div role="alert" className="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3.5 text-xs text-red-700"><AlertCircle size={16} className="mt-0.5 shrink-0" /><span>{shownError}</span></div>}
 
-      <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
-        <div className="flex items-center gap-3 border-b border-zinc-100 px-5 py-4 sm:px-6">
-          <div className="rounded-lg bg-zinc-100 p-2 text-zinc-700"><UserRound size={18} /></div>
-          <div className="min-w-0 flex-1"><h2 className="text-sm font-bold text-zinc-900">Personal Information</h2><p className="mt-1 text-xs text-zinc-500">Your identity, organization, and professional contact details.</p></div>
+      <section className="overflow-hidden rounded-2xl border border-brand-border bg-brand-card">
+        <div className="flex items-center gap-3 border-b border-brand-border px-5 py-4 sm:px-6">
+          <div className="rounded-lg bg-brand-bg p-2 text-foreground"><UserRound size={18} /></div>
+          <div className="min-w-0 flex-1"><h2 className="text-sm font-bold text-brand-dark">Personal Information</h2><p className="mt-1 text-xs text-brand-muted">Your identity, organization, and professional contact details.</p></div>
           <VariantStepper value={formData.variants?.hero} total={DEFAULT_VARIANT_TOTAL} onChange={(val) => updateVariant("hero", val)} disabled={loading} />
         </div>
         <div className="space-y-5 p-5 sm:p-6">
@@ -378,10 +378,10 @@ const CvForm = ({
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
-        <div className="flex items-center gap-3 border-b border-zinc-100 px-5 py-4 sm:px-6">
-          <div className="rounded-lg bg-zinc-100 p-2 text-zinc-700"><FileText size={18} /></div>
-          <div className="min-w-0 flex-1"><h2 className="text-sm font-bold text-zinc-900">Professional Summary</h2><p className="mt-1 text-xs text-zinc-500">A short introduction highlighting your experience and strengths.</p></div>
+      <section className="overflow-hidden rounded-2xl border border-brand-border bg-brand-card">
+        <div className="flex items-center gap-3 border-b border-brand-border px-5 py-4 sm:px-6">
+          <div className="rounded-lg bg-brand-bg p-2 text-foreground"><FileText size={18} /></div>
+          <div className="min-w-0 flex-1"><h2 className="text-sm font-bold text-brand-dark">Professional Summary</h2><p className="mt-1 text-xs text-brand-muted">A short introduction highlighting your experience and strengths.</p></div>
           <VariantStepper value={formData.variants?.about} total={DEFAULT_VARIANT_TOTAL} onChange={(val) => updateVariant("about", val)} disabled={loading} />
         </div>
         <div className="p-5 sm:p-6">
@@ -393,41 +393,41 @@ const CvForm = ({
         <RepeatableSection key={section.key} title={section.title} description={section.description} icon={section.icon} items={formData[section.key]} fields={section.fields} createItem={section.createItem} addLabel={section.addLabel} disabled={loading} onChange={(items) => updateField(section.key, items)} variantTotal={DEFAULT_VARIANT_TOTAL} variantValue={formData.variants?.[section.key]} onVariantChange={(val) => updateVariant(section.key, val)} />
       ))}
 
-      <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
-        <div className="flex items-center gap-3 border-b border-zinc-100 px-5 py-4 sm:px-6">
-          <div className="rounded-lg bg-zinc-100 p-2 text-zinc-700"><Upload size={18} /></div>
-          <div className="min-w-0 flex-1"><h2 className="text-sm font-bold text-zinc-900">Additional Images</h2><p className="mt-1 text-xs text-zinc-500">Optional images for your CV portfolio.</p></div>
+      <section className="overflow-hidden rounded-2xl border border-brand-border bg-brand-card">
+        <div className="flex items-center gap-3 border-b border-brand-border px-5 py-4 sm:px-6">
+          <div className="rounded-lg bg-brand-bg p-2 text-foreground"><Upload size={18} /></div>
+          <div className="min-w-0 flex-1"><h2 className="text-sm font-bold text-brand-dark">Additional Images</h2><p className="mt-1 text-xs text-brand-muted">Optional images for your CV portfolio.</p></div>
           <VariantStepper value={formData.variants?.gallery} total={DEFAULT_VARIANT_TOTAL} onChange={(val) => updateVariant("gallery", val)} disabled={loading} />
         </div>
         <div className="space-y-4 p-5 sm:p-6">
           <ExistingGallery images={formData.media?.gallery || []} />
-          <label className={`inline-flex items-center gap-2 rounded-lg border border-zinc-300 px-3 py-2 text-xs font-semibold text-zinc-700 ${loading ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-zinc-50"}`}><Plus size={14} />Add images<input type="file" accept="image/*" multiple disabled={loading} className="sr-only" onChange={(e) => { setGalleryFiles((c) => [...c, ...Array.from(e.target.files || [])]); e.target.value = ""; }} /></label>
-          {galleryFiles.length > 0 && <div className="space-y-2"><p className="text-xs font-semibold text-zinc-700">New images</p>{galleryFiles.map((file, i) => <div key={i} className="flex items-center justify-between rounded-lg border border-zinc-200 px-3 py-2 text-xs"><span className="truncate">{file.name}</span><button type="button" onClick={() => setGalleryFiles((c) => c.filter((_, idx) => idx !== i))} disabled={loading} className="ml-3 text-red-600"><X size={14} /></button></div>)}</div>}
+          <label className={`inline-flex items-center gap-2 rounded-lg border border-brand-border px-3 py-2 text-xs font-semibold text-foreground ${loading ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:bg-brand-bg"}`}><Plus size={14} />Add images<input type="file" accept="image/*" multiple disabled={loading} className="sr-only" onChange={(e) => { setGalleryFiles((c) => [...c, ...Array.from(e.target.files || [])]); e.target.value = ""; }} /></label>
+          {galleryFiles.length > 0 && <div className="space-y-2"><p className="text-xs font-semibold text-foreground">New images</p>{galleryFiles.map((file, i) => <div key={i} className="flex items-center justify-between rounded-lg border border-brand-border px-3 py-2 text-xs"><span className="truncate">{file.name}</span><button type="button" onClick={() => setGalleryFiles((c) => c.filter((_, idx) => idx !== i))} disabled={loading} className="ml-3 text-red-600"><X size={14} /></button></div>)}</div>}
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
-        <div className="flex items-center gap-3 border-b border-zinc-100 px-5 py-4 sm:px-6">
-          <div className="rounded-lg bg-zinc-100 p-2 text-zinc-700"><Link2 size={18} /></div>
-          <div><h2 className="text-sm font-bold text-zinc-900">Your Portfolio Link</h2><p className="mt-1 text-xs text-zinc-500">Built automatically from your name, role, and organization. Change it if you want.</p></div>
+      <section className="overflow-hidden rounded-2xl border border-brand-border bg-brand-card">
+        <div className="flex items-center gap-3 border-b border-brand-border px-5 py-4 sm:px-6">
+          <div className="rounded-lg bg-brand-bg p-2 text-foreground"><Link2 size={18} /></div>
+          <div><h2 className="text-sm font-bold text-brand-dark">Your Portfolio Link</h2><p className="mt-1 text-xs text-brand-muted">Built automatically from your name, role, and organization. Change it if you want.</p></div>
         </div>
         <div className="space-y-3.5 p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor={handleId} className="text-xs font-semibold text-zinc-800">Handle</label>
+            <label htmlFor={handleId} className="text-xs font-semibold text-foreground">Handle</label>
             <div className="flex flex-wrap items-center gap-1.5">
-              {HANDLE_STYLES.map((preset) => <button key={preset.id} type="button" disabled={loading} onClick={() => applyPresetStyle(preset.id)} className={`rounded-md border px-2 py-1 text-[11px] font-medium transition ${selectedStyle === preset.id ? "border-zinc-900 bg-zinc-900 text-white" : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400 hover:bg-zinc-100"}`}>{preset.label}</button>)}
-              {slugTouched && !assetId && <button type="button" disabled={loading} onClick={resetToAutoHandle} className="rounded-md px-2 py-1 text-[11px] font-medium text-zinc-500 underline hover:text-zinc-800">Auto</button>}
+              {HANDLE_STYLES.map((preset) => <button key={preset.id} type="button" disabled={loading} onClick={() => applyPresetStyle(preset.id)} className={`rounded-md border px-2 py-1 text-[11px] font-medium transition ${selectedStyle === preset.id ? "border-brand-dark bg-brand-dark text-white" : "border-brand-border bg-brand-card text-foreground hover:border-brand-muted/50 hover:bg-brand-bg"}`}>{preset.label}</button>)}
+              {slugTouched && !assetId && <button type="button" disabled={loading} onClick={resetToAutoHandle} className="rounded-md px-2 py-1 text-[11px] font-medium text-brand-muted underline hover:text-foreground">Auto</button>}
             </div>
           </div>
           <input id={handleId} type="text" value={slug} disabled={loading} placeholder="ahmed_nashif@ucep" onChange={(e) => { setSlugTouched(true); setSlug(cleanHandleInput(e.target.value)); setSubmitError(""); }} onBlur={() => setSlug((p) => finalizeHandle(p))} className={INPUT} />
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs"><span className="text-zinc-500">How your page link will look:</span><code className="font-mono font-semibold text-zinc-900">/checkmycv/{previewHandle || "your_handle"}</code></div>
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-brand-border bg-brand-bg px-3.5 py-2.5 text-xs"><span className="text-brand-muted">How your page link will look:</span><code className="font-mono font-semibold text-brand-dark">/checkmycv/{previewHandle || "your_handle"}</code></div>
         </div>
       </section>
 
-      <section className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
-        <div className="flex items-center gap-3 border-b border-zinc-100 px-5 py-4 sm:px-6">
-          <div className="rounded-lg bg-zinc-100 p-2 text-zinc-700"><Globe size={18} /></div>
-          <div><h2 className="text-sm font-bold text-zinc-900">Read Visibility</h2><p className="mt-1 text-xs text-zinc-500">Choose whether visitors can view this CV without signing in.</p></div>
+      <section className="overflow-hidden rounded-2xl border border-brand-border bg-brand-card">
+        <div className="flex items-center gap-3 border-b border-brand-border px-5 py-4 sm:px-6">
+          <div className="rounded-lg bg-brand-bg p-2 text-foreground"><Globe size={18} /></div>
+          <div><h2 className="text-sm font-bold text-brand-dark">Read Visibility</h2><p className="mt-1 text-xs text-brand-muted">Choose whether visitors can view this CV without signing in.</p></div>
         </div>
         <div className="p-5 sm:p-6">
           <label htmlFor={visibilityId} className={LABEL}>Visibility</label>
@@ -438,9 +438,9 @@ const CvForm = ({
         </div>
       </section>
 
-      <div className="flex items-center justify-end gap-3 border-t border-zinc-200 pt-5">
-        {onCancel && <button type="button" onClick={onCancel} disabled={loading} className="rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 disabled:opacity-50">{cancelLabel}</button>}
-        <button type="submit" disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50">{loading && <Loader2 size={14} className="animate-spin" />}{loading ? "Saving CV..." : submitLabel || (assetId ? "Update CV" : "Create My CV")}</button>
+      <div className="flex items-center justify-end gap-3 border-t border-brand-border pt-5">
+        {onCancel && <button type="button" onClick={onCancel} disabled={loading} className="rounded-lg border border-brand-border bg-brand-card px-4 py-2.5 text-xs font-semibold text-foreground hover:bg-brand-bg disabled:opacity-50">{cancelLabel}</button>}
+        <button type="submit" disabled={loading} className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-dark px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand-dark-hover disabled:cursor-not-allowed disabled:opacity-50">{loading && <Loader2 size={14} className="animate-spin" />}{loading ? "Saving CV..." : submitLabel || (assetId ? "Update CV" : "Create My CV")}</button>
       </div>
     </form>
   );

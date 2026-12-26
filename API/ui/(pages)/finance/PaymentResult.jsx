@@ -56,23 +56,23 @@ export default function PaymentResult() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-[80vh] space-y-4">
-        <Loader2 className="w-10 h-10 animate-spin text-blue-600" />
-        <p className="text-sm font-medium text-zinc-600">Verifying your transaction...</p>
+        <Loader2 className="w-10 h-10 animate-spin text-brand-primary" />
+        <p className="text-sm font-medium text-brand-muted">Verifying your transaction...</p>
       </div>
     );
   }
 
   return (
-    <div className="max-w-md mx-auto mt-16 p-8 bg-white border border-zinc-200 rounded-2xl shadow-sm text-center">
+    <div className="card mx-auto mt-16 max-w-md rounded-2xl p-8 text-center">
       {isSuccess && (
         <div className="flex flex-col items-center space-y-4">
           <CheckCircle2 className="w-16 h-16 text-emerald-500" />
-          <h1 className="text-2xl font-bold text-zinc-900">Payment Successful!</h1>
-          <p className="text-sm text-zinc-500">
+          <h1 className="page-title">Payment Successful!</h1>
+          <p className="page-description">
             Your transaction has been verified and processed successfully.
           </p>
           {tran_id && (
-            <div className="w-full bg-zinc-50 p-3 rounded-lg text-xs text-zinc-600 font-mono">
+            <div className="w-full rounded-lg bg-brand-bg p-3 font-mono text-xs text-brand-muted">
               Transaction ID: {tran_id}
             </div>
           )}
@@ -82,8 +82,8 @@ export default function PaymentResult() {
       {isCancelled && (
         <div className="flex flex-col items-center space-y-4">
           <AlertCircle className="w-16 h-16 text-amber-500" />
-          <h1 className="text-2xl font-bold text-zinc-900">Payment Cancelled</h1>
-          <p className="text-sm text-zinc-500">
+          <h1 className="page-title">Payment Cancelled</h1>
+          <p className="page-description">
             You cancelled the payment process. No charges were made.
           </p>
         </div>
@@ -92,8 +92,8 @@ export default function PaymentResult() {
       {!isSuccess && !isCancelled && (
         <div className="flex flex-col items-center space-y-4">
           <XCircle className="w-16 h-16 text-rose-500" />
-          <h1 className="text-2xl font-bold text-zinc-900">Payment Failed</h1>
-          <p className="text-sm text-zinc-500">
+          <h1 className="page-title">Payment Failed</h1>
+          <p className="page-description">
             {error || "Something went wrong with your transaction. Please try again."}
           </p>
         </div>
@@ -102,7 +102,7 @@ export default function PaymentResult() {
       <div className="mt-8">
         <Link
           href="/dashboard"
-          className="inline-block w-full py-2.5 px-4 bg-zinc-900 text-white text-sm font-medium rounded-xl hover:bg-zinc-800 transition"
+          className="btn btn-primary w-full"
         >
           Return to Dashboard
         </Link>

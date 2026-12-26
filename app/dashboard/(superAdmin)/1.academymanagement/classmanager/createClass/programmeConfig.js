@@ -1,3 +1,4 @@
+
 export const PROGRAMME_LEVELS = {
   general: [
     { label: "Class 1", value: "class_1", title: "Class 1", code: "C1" },
@@ -20,6 +21,116 @@ export const PROGRAMME_LABELS = {
 };
 
 export const PROGRAMME_ALIASES = {};
+
+// Default subject catalogue
+export const SUBJECTS = {
+  bangla: { label: "Bangla", code: "BAN" },
+  english: { label: "English", code: "ENG" },
+  mathematics: { label: "Mathematics", code: "MAT" },
+  science: { label: "Science", code: "SCI" },
+  bangladesh_studies: {
+    label: "Bangladesh and Global Studies",
+    code: "BGS",
+  },
+  religion: { label: "Religion and Moral Education", code: "REL" },
+  ict: { label: "Information and Communication Technology", code: "ICT" },
+  physical_education: { label: "Physical Education", code: "PE" },
+  arts: { label: "Arts and Crafts", code: "ART" },
+  agriculture: { label: "Agriculture Studies", code: "AGR" },
+  home_science: { label: "Home Science", code: "HSC" },
+  physics: { label: "Physics", code: "PHY" },
+  chemistry: { label: "Chemistry", code: "CHE" },
+  biology: { label: "Biology", code: "BIO" },
+  higher_mathematics: { label: "Higher Mathematics", code: "HM" },
+  accounting: { label: "Accounting", code: "ACC" },
+  business_entrepreneurship: {
+    label: "Business Entrepreneurship",
+    code: "BE",
+  },
+  finance_banking: { label: "Finance and Banking", code: "FB" },
+  economics: { label: "Economics", code: "ECO" },
+  history: { label: "History", code: "HIS" },
+  geography: { label: "Geography", code: "GEO" },
+  civics: { label: "Civics", code: "CIV" },
+};
+
+// Default subjects by class
+// These are editable institutional defaults, not mandatory curriculum rules.
+export const PROGRAMME_SUBJECTS = {
+  general: {
+    class_1: [
+      "bangla", "english", "mathematics", "science",
+      "religion", "physical_education", "arts",
+    ],
+    class_2: [
+      "bangla", "english", "mathematics", "science",
+      "religion", "physical_education", "arts",
+    ],
+    class_3: [
+      "bangla", "english", "mathematics", "science",
+      "bangladesh_studies", "religion", "physical_education", "arts",
+    ],
+    class_4: [
+      "bangla", "english", "mathematics", "science",
+      "bangladesh_studies", "religion", "physical_education", "arts",
+    ],
+    class_5: [
+      "bangla", "english", "mathematics", "science",
+      "bangladesh_studies", "religion", "physical_education", "arts",
+    ],
+    class_6: [
+      "bangla", "english", "mathematics", "science",
+      "bangladesh_studies", "religion", "ict",
+      "physical_education", "arts",
+    ],
+    class_7: [
+      "bangla", "english", "mathematics", "science",
+      "bangladesh_studies", "religion", "ict",
+      "physical_education", "arts",
+    ],
+    class_8: [
+      "bangla", "english", "mathematics", "science",
+      "bangladesh_studies", "religion", "ict",
+      "physical_education", "arts",
+    ],
+    class_9: [
+      "bangla", "english", "mathematics", "religion",
+      "ict", "physics", "chemistry", "biology",
+      "higher_mathematics",
+    ],
+    class_10: [
+      "bangla", "english", "mathematics", "religion",
+      "ict", "physics", "chemistry", "biology",
+      "higher_mathematics",
+    ],
+    class_11: [
+      "bangla", "english", "ict", "physics",
+      "chemistry", "biology", "higher_mathematics",
+    ],
+    class_12: [
+      "bangla", "english", "ict", "physics",
+      "chemistry", "biology", "higher_mathematics",
+    ],
+  },
+};
+
+// Convert subject catalogue entries into structured records
+export const getProgrammeSubjects = (programme, level) => {
+  const normalized = normalizeProgramme(programme);
+
+  if (!normalized || !level) return [];
+
+  const subjectKeys =
+    PROGRAMME_SUBJECTS[normalized.value]?.[level] || [];
+
+  return subjectKeys
+    .filter((key) => SUBJECTS[key])
+    .map((key) => ({
+      name: SUBJECTS[key].label,
+      code: SUBJECTS[key].code,
+      type: "compulsory",
+    }));
+};
 
 export const normalizeProgramme = (programme) => {
   if (!programme) return null;

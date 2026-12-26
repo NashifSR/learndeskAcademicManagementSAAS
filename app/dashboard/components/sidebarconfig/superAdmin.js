@@ -328,7 +328,7 @@ export const adminSidebar = [
         href: ROUTES.CLASS_ROUTINE,
         icon: CalendarDays,
         roles: [ROLES.STUDENT, ...ACADEMIC_STAFF],
-        active: false,
+        active: true,
       }),
       makeItem({
         label: "Homework & Diary",

@@ -288,19 +288,19 @@ const Sidebar = () => {
   const content = (
     <>
       {/* BRANDING + BUSINESS HEADER */}
-      <div className="shrink-0 border-b border-zinc-200/70 px-4 py-3.5">
+      <div className="shrink-0 border-b border-brand-border px-4 py-3.5">
         <div className="flex items-center justify-between gap-2">
           <Link href="/" className="flex min-w-0 items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-zinc-950 text-white shadow-sm">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-dark text-white shadow-sm">
               <GraduationCap size={19} />
             </div>
 
             <div className="min-w-0">
-              <p className="truncate text-sm font-bold leading-tight text-zinc-900">
+              <p className="truncate text-sm font-bold leading-tight text-brand-dark">
                 {businessHeader.name}
               </p>
 
-              <p className="mt-0.5 truncate font-mono text-[11px] text-zinc-500">
+              <p className="mt-0.5 truncate font-mono text-[11px] text-brand-muted">
                 {businessHeader.identifier || "No identifier"}
               </p>
             </div>
@@ -310,7 +310,7 @@ const Sidebar = () => {
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close menu"
-            className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 lg:hidden"
+            className="rounded-lg p-2 text-brand-muted hover:bg-brand-bg lg:hidden"
           >
             <X size={18} />
           </button>
@@ -330,7 +330,7 @@ const Sidebar = () => {
               key={`${section.id || section.label}-${sectionIdx}`}
               className="mb-4 last:mb-0"
             >
-              <div className="mb-1.5 flex items-center gap-1.5 px-2 text-[10px] font-semibold uppercase tracking-widest text-zinc-400">
+              <div className="mb-1.5 flex items-center gap-1.5 px-2 text-[10px] font-semibold uppercase tracking-widest text-brand-muted">
                 {SectionIcon && (
                   <SectionIcon size={12} className="shrink-0" />
                 )}
@@ -353,10 +353,10 @@ const Sidebar = () => {
                         aria-current={active ? "page" : undefined}
                         className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[13px] font-medium transition-colors ${
                           active
-                            ? "bg-zinc-900 text-white"
+                            ? "bg-brand-dark text-white"
                             : inactive
-                              ? "text-zinc-400 hover:bg-amber-50 hover:text-amber-700"
-                              : "text-zinc-700 hover:bg-zinc-100"
+                              ? "text-brand-muted/70 hover:bg-amber-50 hover:text-amber-700"
+                              : "text-foreground hover:bg-brand-bg"
                         }`}
                       >
                         {Icon && (
@@ -368,7 +368,7 @@ const Sidebar = () => {
                                 ? "shrink-0 text-white"
                                 : inactive
                                   ? "shrink-0 text-amber-500"
-                                  : "shrink-0 text-zinc-400"
+                                  : "shrink-0 text-brand-muted"
                             }
                           />
                         )}
@@ -378,7 +378,7 @@ const Sidebar = () => {
                         </span>
 
                         {inactive && (
-                          <span className="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-amber-700">
+                          <span className="badge badge-warning shrink-0 px-1.5 py-0.5 text-[9px] uppercase tracking-wide">
                             Inactive
                           </span>
                         )}
@@ -393,10 +393,10 @@ const Sidebar = () => {
       </nav>
 
       {/* USER PROFILE */}
-      <div className="shrink-0 border-t border-zinc-200/70 p-3">
+      <div className="shrink-0 border-t border-brand-border p-3">
         <Link
           href="/dashboard/profile"
-          className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-zinc-50"
+          className="group flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-brand-bg"
         >
           {photoURL && !imageError ? (
             <Image
@@ -405,28 +405,28 @@ const Sidebar = () => {
               width={36}
               height={36}
               onError={() => setImageError(true)}
-              className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-zinc-200"
+              className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-brand-border"
               unoptimized
             />
           ) : (
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-sm font-semibold text-white">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-dark text-sm font-semibold text-white">
               {initial}
             </div>
           )}
 
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-zinc-900">
+            <p className="truncate text-sm font-semibold text-brand-dark">
               {displayName}
             </p>
 
-            <p className="truncate text-xs text-zinc-500">
+            <p className="truncate text-xs text-brand-muted">
               {normalizedRole}
             </p>
           </div>
 
           <ChevronRight
             size={15}
-            className="shrink-0 text-zinc-300 transition group-hover:translate-x-0.5 group-hover:text-zinc-500"
+            className="shrink-0 text-brand-muted/60 transition group-hover:translate-x-0.5 group-hover:text-brand-muted"
           />
         </Link>
 
@@ -439,7 +439,7 @@ const Sidebar = () => {
             className={`mt-2 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[12px] font-medium transition-colors ${
               showInactivePages
                 ? "bg-amber-50 text-amber-700 hover:bg-amber-100"
-                : "text-zinc-500 hover:bg-zinc-100 hover:text-zinc-800"
+                : "text-brand-muted hover:bg-brand-bg hover:text-brand-dark"
             }`}
           >
             {showInactivePages ? (
@@ -464,7 +464,7 @@ const Sidebar = () => {
           <button
             type="button"
             onClick={handleLogout}
-            className="mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium text-zinc-500 transition-colors hover:bg-red-50 hover:text-red-600"
+            className="mt-1 flex w-full items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium text-brand-muted transition-colors hover:bg-brand-accent/10 hover:text-brand-accent"
           >
             <LogOut size={16} />
             Sign out
@@ -480,8 +480,8 @@ const Sidebar = () => {
 
   if (user && profilesLoading) {
     return (
-      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 items-center justify-center border-r border-zinc-200/70 bg-white lg:flex">
-        <div className="text-xs text-zinc-400">
+      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 items-center justify-center border-r border-brand-border bg-brand-card lg:flex">
+        <div className="text-xs text-brand-muted">
           Loading navigation...
         </div>
       </aside>
@@ -495,7 +495,7 @@ const Sidebar = () => {
   return (
     <>
       {/* DESKTOP SIDEBAR */}
-      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col self-start border-r border-zinc-200/70 bg-white lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col self-start border-r border-brand-border bg-brand-card lg:flex">
         {content}
       </aside>
 
@@ -505,7 +505,7 @@ const Sidebar = () => {
         onClick={() => setMobileOpen(true)}
         aria-label="Open menu"
         aria-expanded={mobileOpen}
-        className="fixed left-3 top-3 z-40 rounded-lg border border-zinc-200 bg-white p-2 text-zinc-700 shadow-sm lg:hidden"
+        className="fixed left-3 top-3 z-40 rounded-lg border border-brand-border bg-brand-card p-2 text-foreground shadow-sm lg:hidden"
       >
         <Menu size={18} />
       </button>
@@ -513,7 +513,7 @@ const Sidebar = () => {
       {/* MOBILE BACKDROP */}
       <div
         onClick={() => setMobileOpen(false)}
-        className={`fixed inset-0 z-40 bg-zinc-950/40 backdrop-blur-sm transition-opacity lg:hidden ${
+        className={`fixed inset-0 z-40 bg-brand-dark/40 backdrop-blur-sm transition-opacity lg:hidden ${
           mobileOpen
             ? "opacity-100"
             : "pointer-events-none opacity-0"
@@ -522,7 +522,7 @@ const Sidebar = () => {
 
       {/* MOBILE DRAWER */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-80 max-w-[88vw] flex-col bg-white shadow-xl transition-transform duration-200 lg:hidden ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-80 max-w-[88vw] flex-col bg-brand-card shadow-xl transition-transform duration-200 lg:hidden ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

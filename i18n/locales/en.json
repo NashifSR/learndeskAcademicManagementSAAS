@@ -1,0 +1,38 @@
+
+{
+  "app": {
+    "name": "LearnDesk"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "students": "Students",
+    "admissions": "Admissions",
+    "classes": "Classes",
+    "batches": "Batches",
+    "attendance": "Attendance",
+    "staff": "Staff",
+    "settings": "Settings",
+    "logout": "Logout"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "loading": "Loading...",
+    "noData": "No data available",
+    "actions": "Actions",
+    "status": "Status",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous"
+  },
+  "auth": {
+    "login": "Sign in",
+    "email": "Email address",
+    "password": "Password",
+    "forgotPassword": "Forgot password?",
+    "createAccount": "Create an account"
+  }
+}

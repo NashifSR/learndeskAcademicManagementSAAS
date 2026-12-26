@@ -66,9 +66,9 @@ const FeeStrucutre = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-50">
-        <Loader2 className="h-6 w-6 animate-spin text-zinc-500" />
-        <span className="ml-2 text-xs text-zinc-500">
+      <div className="flex min-h-screen items-center justify-center bg-brand-bg">
+        <Loader2 className="h-6 w-6 animate-spin text-brand-muted" />
+        <span className="ml-2 text-xs text-brand-muted">
           Loading fee structures...
         </span>
       </div>
@@ -77,13 +77,13 @@ const FeeStrucutre = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-zinc-50 p-6">
-        <div className="mx-auto max-w-5xl rounded-xl border border-red-200 bg-white p-6">
+      <div className="min-h-screen bg-brand-bg p-6">
+        <div className="mx-auto max-w-5xl rounded-xl border border-red-200 bg-brand-card p-6">
           <div className="flex items-center gap-2 text-sm font-semibold text-red-700">
             <AlertCircle size={18} />
             Could not load fee structures.
           </div>
-          <p className="mt-2 text-xs text-zinc-500">
+          <p className="mt-2 text-xs text-brand-muted">
             {error?.message || "Please try again."}
           </p>
         </div>
@@ -94,18 +94,18 @@ const FeeStrucutre = () => {
   const classList = Array.isArray(classes) ? classes : [];
 
   return (
-    <div className="mx-auto min-h-screen max-w-7xl space-y-6 bg-zinc-50 p-6">
-      <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+    <div className="page-container mx-auto min-h-screen max-w-7xl space-y-6 bg-brand-bg">
+      <div className="card page-header mb-0">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-900 text-white">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-dark text-white">
             <Wallet size={20} />
           </div>
 
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
+            <h1 className="page-title">
               Fee Structure
             </h1>
-            <p className="mt-0.5 text-xs text-zinc-500">
+            <p className="page-description">
               View and manage the fees configured for each class.
             </p>
           </div>
@@ -113,12 +113,12 @@ const FeeStrucutre = () => {
       </div>
 
       {classList.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-zinc-300 bg-white p-12 text-center">
-          <School size={32} className="mx-auto mb-3 text-zinc-400" />
-          <h2 className="text-sm font-semibold text-zinc-800">
+        <div className="empty-state rounded-xl border border-dashed border-brand-border bg-brand-card p-12">
+          <School size={32} className="mx-auto mb-3 text-brand-muted" />
+          <h2 className="text-sm font-semibold text-foreground">
             No classes found
           </h2>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-brand-muted">
             Create a class and configure its fee structure first.
           </p>
         </div>
@@ -132,22 +132,22 @@ const FeeStrucutre = () => {
             return (
               <section
                 key={id}
-                className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm"
+                className="card overflow-hidden p-0"
               >
-                <div className="flex flex-col gap-3 border-b border-zinc-200 p-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="card-header mb-0 flex-col items-start border-b border-brand-border p-5 sm:flex-row sm:items-center">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-base font-bold text-zinc-950">
+                      <h2 className="section-title mb-0">
                         {data.title || "Untitled Class"}
                       </h2>
                       {data.code && (
-                        <span className="rounded bg-zinc-100 px-2 py-1 text-[10px] font-semibold text-zinc-600">
+                        <span className="badge badge-neutral rounded text-[10px]">
                           {data.code}
                         </span>
                       )}
                     </div>
 
-                    <p className="mt-1 text-xs text-zinc-500">
+                    <p className="page-description mt-1 text-xs">
                       {data.medium || "Medium not specified"}
                       {data.stream ? ` · ${data.stream}` : ""}
                     </p>
@@ -156,7 +156,7 @@ const FeeStrucutre = () => {
                   <button
                     type="button"
                     onClick={() => handleEdit(asset)}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-200 px-3 py-2 text-xs font-semibold text-zinc-700 transition hover:border-zinc-400 hover:bg-zinc-50"
+                    className="btn btn-secondary min-h-0 px-3 py-2 text-xs"
                   >
                     <Pencil size={14} />
                     Edit Class & Fees
@@ -164,10 +164,10 @@ const FeeStrucutre = () => {
                 </div>
 
                 {fees.length > 0 ? (
-                  <div className="overflow-x-auto">
-                    <table className="w-full min-w-[600px] text-left">
-                      <thead className="bg-zinc-50">
-                        <tr className="text-[10px] font-semibold uppercase tracking-wide text-zinc-500">
+                  <div className="table-container rounded-none border-0">
+                    <table className="table min-w-[600px]">
+                      <thead>
+                        <tr className="text-[10px] uppercase tracking-wide">
                           <th className="px-5 py-3">Fee Name</th>
                           <th className="px-5 py-3">Amount</th>
                           <th className="px-5 py-3">Frequency</th>
@@ -175,18 +175,18 @@ const FeeStrucutre = () => {
                         </tr>
                       </thead>
 
-                      <tbody className="divide-y divide-zinc-100">
+                      <tbody className="divide-y divide-brand-border">
                         {fees.map((fee, index) => (
                           <tr key={`${fee.name}-${index}`}>
-                            <td className="px-5 py-3 text-xs font-medium text-zinc-800">
+                            <td className="px-5 py-3 text-xs font-medium text-foreground">
                               {FEE_LABELS[fee.name] || fee.name || "Unnamed Fee"}
                             </td>
 
-                            <td className="px-5 py-3 text-xs font-semibold tabular-nums text-zinc-900">
+                            <td className="px-5 py-3 text-xs font-semibold tabular-nums text-brand-dark">
                               {formatAmount(fee.amount)}
                             </td>
 
-                            <td className="px-5 py-3 text-xs text-zinc-600">
+                            <td className="px-5 py-3 text-xs text-brand-muted">
                               {FREQUENCY_LABELS[fee.frequency] ||
                                 fee.frequency ||
                                 "Not specified"}
@@ -196,8 +196,8 @@ const FeeStrucutre = () => {
                               <span
                                 className={`rounded-full px-2 py-1 text-[10px] font-semibold ${
                                   fee.mandatory
-                                    ? "bg-blue-50 text-blue-700"
-                                    : "bg-zinc-100 text-zinc-600"
+                                    ? "bg-brand-primary/10 text-brand-primary"
+                                    : "bg-brand-bg text-brand-muted"
                                 }`}
                               >
                                 {fee.mandatory ? "Mandatory" : "Optional"}
@@ -209,7 +209,7 @@ const FeeStrucutre = () => {
                     </table>
                   </div>
                 ) : (
-                  <div className="flex items-center gap-2 p-5 text-xs text-zinc-500">
+                  <div className="flex items-center gap-2 p-5 text-xs text-brand-muted">
                     <Receipt size={16} />
                     No fee structure configured.
                   </div>

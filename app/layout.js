@@ -1,19 +1,24 @@
+
 import { AuthProvider } from "@/Auth/context/AuthContext";
+import LanguageProvider from "@/i18n/LanguageProvider";
+
 import "./globals.css";
 import LayoutWrapper from "./sharedComponents/LayoutWrapper";
 
 export const metadata = {
-  title: "My App",
-  description: "App description",
+  title: "LearnDesk",
+  description: "Education Management Platform",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <AuthProvider>
-          <LayoutWrapper>{children}</LayoutWrapper>
-        </AuthProvider>
+        <LanguageProvider>
+          <AuthProvider>
+            <LayoutWrapper>{children}</LayoutWrapper>
+          </AuthProvider>
+        </LanguageProvider>
       </body>
     </html>
   );

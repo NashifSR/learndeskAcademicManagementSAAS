@@ -17,19 +17,19 @@ const SubscriptionPlans = () => {
   );
 
   return (
-    <div className="mx-auto max-w-7xl p-6 space-y-6 bg-gray-50 min-h-screen">
+    <div className="mx-auto max-w-7xl p-6 space-y-6 bg-brand-bg min-h-screen">
       {/* Page Header */}
-      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-        <h1 className="text-2xl font-bold tracking-tight text-gray-900">
+      <div className="bg-brand-card p-6 rounded-xl shadow-sm border border-brand-border">
+        <h1 className="text-2xl font-bold tracking-tight text-brand-dark">
           Subscription Plans Catalog
         </h1>
-        <p className="text-sm text-gray-500 mt-1">
+        <p className="text-sm text-brand-muted mt-1">
           Explore available software tiers, subscriber scaling limits, and developer pricing plans.
         </p>
       </div>
 
       {/* Data Table Display */}
-      <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+      <div className="bg-brand-card p-6 rounded-xl shadow-sm border border-brand-border">
         <AssetManager
           type="package"
           title="Available Platform Tiers"

@@ -150,21 +150,21 @@ const PreEnroll = () => {
   // ----------------------------------------------------------
 
   return (
-    <div className="mx-auto min-h-screen max-w-7xl space-y-6 bg-zinc-50 p-6">
+    <div className="page-container mx-auto min-h-screen max-w-7xl space-y-6 bg-brand-bg">
       {/* PAGE HEADER */}
 
-      <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="card page-header mb-0">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-sm">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-dark text-white shadow-sm">
             <Users size={20} />
           </div>
 
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
+            <h1 className="page-title">
               Pre-Enroll Students
             </h1>
 
-            <p className="mt-0.5 text-xs text-zinc-500">
+            <p className="page-description">
               Register prospective students and manage their personal and
               guardian information.
             </p>
@@ -174,7 +174,7 @@ const PreEnroll = () => {
         <button
           type="button"
           onClick={() => setIsModalOpen(true)}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-zinc-950 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-zinc-800"
+          className="btn btn-primary shrink-0"
         >
           <Plus size={15} />
           <span>Register New Student</span>
@@ -183,20 +183,20 @@ const PreEnroll = () => {
 
       {/* STUDENT DIRECTORY */}
 
-      <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+      <div className="card">
         <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h2 className="text-sm font-bold text-zinc-950">
+            <h2 className="section-title mb-0 text-sm font-bold">
               Registered Students
             </h2>
 
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="page-description mt-1 text-xs">
               Prospective student records. Batch enrollment is managed
               separately through Class Admission.
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-zinc-500">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-brand-muted">
             <UserRoundCog size={15} />
             Student Profiles
           </div>
@@ -217,11 +217,11 @@ const PreEnroll = () => {
 
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-900/40 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/40 p-4 backdrop-blur-sm"
           onClick={closeModal}
         >
           <div
-            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-2xl"
+            className="relative w-full max-w-2xl overflow-hidden rounded-2xl border border-brand-border bg-brand-card shadow-2xl"
             role="dialog"
             aria-modal="true"
             aria-labelledby="student-modal-title"
@@ -229,16 +229,16 @@ const PreEnroll = () => {
           >
             {/* MODAL HEADER */}
 
-            <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/50 px-6 py-4">
+            <div className="flex items-center justify-between border-b border-brand-border bg-brand-bg/50 px-6 py-4">
               <div>
                 <h3
                   id="student-modal-title"
-                  className="text-base font-bold text-zinc-950"
+                  className="text-base font-bold text-brand-dark"
                 >
                   Register New Student
                 </h3>
 
-                <p className="mt-1 text-xs text-zinc-500">
+                <p className="mt-1 text-xs text-brand-muted">
                   Create a student profile before batch enrollment.
                 </p>
               </div>
@@ -247,7 +247,7 @@ const PreEnroll = () => {
                 type="button"
                 onClick={closeModal}
                 aria-label="Close modal"
-                className="rounded-lg p-1 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-600"
+                className="rounded-lg p-1 text-brand-muted transition hover:bg-brand-bg hover:text-brand-muted"
               >
                 <X size={18} />
               </button>

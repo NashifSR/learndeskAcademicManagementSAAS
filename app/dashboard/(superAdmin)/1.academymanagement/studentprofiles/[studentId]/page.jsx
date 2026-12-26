@@ -142,7 +142,7 @@ const getStatusStyle = (status) => {
   }
 
   if (normalized === "promoted") {
-    return "bg-blue-50 text-blue-700";
+    return "bg-brand-primary/10 text-brand-primary";
   }
 
   if (normalized === "transferred") {
@@ -150,14 +150,14 @@ const getStatusStyle = (status) => {
   }
 
   if (normalized === "completed") {
-    return "bg-gray-100 text-gray-700";
+    return "bg-brand-bg text-foreground";
   }
 
   if (["withdrawn", "cancelled", "canceled"].includes(normalized)) {
     return "bg-red-50 text-red-700";
   }
 
-  return "bg-gray-100 text-gray-600";
+  return "bg-brand-bg text-brand-muted";
 };
 
 const PAYMENT_METHODS = [
@@ -553,7 +553,7 @@ const StudentProfileDetails = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-[400px] items-center justify-center gap-3 text-gray-500">
+      <div className="flex min-h-[400px] items-center justify-center gap-3 text-brand-muted">
         <RefreshCw size={20} className="animate-spin" />
         Loading student profile...
       </div>
@@ -569,7 +569,7 @@ const StudentProfileDetails = () => {
       <div className="space-y-4 p-6">
         <button
           onClick={() => router.back()}
-          className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900"
+          className="flex items-center gap-2 text-sm text-brand-muted hover:text-brand-dark"
         >
           <ArrowLeft size={17} />
           Back
@@ -582,7 +582,7 @@ const StudentProfileDetails = () => {
 
         <button
           onClick={handleRefresh}
-          className="rounded-lg border px-4 py-2 text-sm hover:bg-gray-50"
+          className="rounded-lg border px-4 py-2 text-sm hover:bg-brand-bg"
         >
           Try Again
         </button>
@@ -601,16 +601,16 @@ const StudentProfileDetails = () => {
           onClick={() =>
             router.push("/dashboard/2.institutemanagement/studentprofiles")
           }
-          className="flex items-center gap-2 text-sm text-gray-600 hover:text-gray-900"
+          className="flex items-center gap-2 text-sm text-brand-muted hover:text-brand-dark"
         >
           <ArrowLeft size={17} />
           Back to Student Profiles
         </button>
 
-        <div className="rounded-xl border bg-white p-12 text-center">
-          <User size={40} className="mx-auto mb-3 text-gray-300" />
-          <h2 className="font-semibold text-gray-800">Student Not Found</h2>
-          <p className="mt-1 text-sm text-gray-500">
+        <div className="rounded-xl border bg-brand-card p-12 text-center">
+          <User size={40} className="mx-auto mb-3 text-brand-muted/50" />
+          <h2 className="font-semibold text-foreground">Student Not Found</h2>
+          <p className="mt-1 text-sm text-brand-muted">
             This student profile could not be found.
           </p>
         </div>
@@ -646,15 +646,15 @@ const StudentProfileDetails = () => {
             onClick={() =>
               router.push("/dashboard/2.institutemanagement/studentprofiles")
             }
-            className="mb-3 flex items-center gap-2 text-sm text-gray-500 hover:text-gray-900"
+            className="mb-3 flex items-center gap-2 text-sm text-brand-muted hover:text-brand-dark"
           >
             <ArrowLeft size={17} />
             Back to Student Profiles
           </button>
 
-          <h1 className="text-2xl font-bold text-gray-900">Student Profile</h1>
+          <h1 className="text-2xl font-bold text-brand-dark">Student Profile</h1>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-brand-muted">
             Student information, enrollment history, and payments.
           </p>
         </div>
@@ -662,7 +662,7 @@ const StudentProfileDetails = () => {
         <div className="flex flex-wrap gap-2">
           <button
             onClick={handleRefresh}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-brand-border px-4 py-2 text-sm font-medium hover:bg-brand-bg"
           >
             <RefreshCw size={16} />
             Refresh
@@ -670,7 +670,7 @@ const StudentProfileDetails = () => {
 
           <button
             onClick={openEditModal}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-primary px-4 py-2 text-sm font-medium text-white hover:bg-brand-primary/90"
           >
             <Pencil size={16} />
             Edit Profile
@@ -680,9 +680,9 @@ const StudentProfileDetails = () => {
 
       {/* STUDENT HEADER */}
 
-      <div className="rounded-xl border bg-white p-5 md:p-6">
+      <div className="rounded-xl border bg-brand-card p-5 md:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-gray-200 bg-blue-50 text-blue-600">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-brand-border bg-brand-primary/10 text-brand-primary">
             {studentPhotoUrl ? (
               <img
                 src={studentPhotoUrl}
@@ -695,15 +695,15 @@ const StudentProfileDetails = () => {
           </div>
 
           <div className="min-w-0 flex-1">
-            <h2 className="text-xl font-bold text-gray-900">{studentName}</h2>
+            <h2 className="text-xl font-bold text-brand-dark">{studentName}</h2>
 
             {studentData.studentNameBn && studentData.studentNameEn && (
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-brand-muted">
                 {studentData.studentNameBn}
               </p>
             )}
 
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-500">
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-brand-muted">
               <span>Serial / Roll: {studentCode}</span>
               {studentData.formNumber && (
                 <span>Form No.: {studentData.formNumber}</span>
@@ -765,10 +765,10 @@ const StudentProfileDetails = () => {
       {/* ADMISSION INFORMATION */}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border bg-white p-5">
+        <div className="rounded-xl border bg-brand-card p-5">
           <div className="mb-5 flex items-center gap-2">
-            <User size={19} className="text-blue-600" />
-            <h2 className="font-semibold text-gray-900">Student Information</h2>
+            <User size={19} className="text-brand-primary" />
+            <h2 className="font-semibold text-brand-dark">Student Information</h2>
           </div>
 
           <div className="space-y-4">
@@ -814,10 +814,10 @@ const StudentProfileDetails = () => {
           </div>
         </div>
 
-        <div className="rounded-xl border bg-white p-5">
+        <div className="rounded-xl border bg-brand-card p-5">
           <div className="mb-5 flex items-center gap-2">
-            <Users size={19} className="text-blue-600" />
-            <h2 className="font-semibold text-gray-900">
+            <Users size={19} className="text-brand-primary" />
+            <h2 className="font-semibold text-brand-dark">
               Parent & Guardian Information
             </h2>
           </div>
@@ -866,33 +866,33 @@ const StudentProfileDetails = () => {
       {/* ADDRESS INFORMATION */}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-xl border bg-white p-5">
+        <div className="rounded-xl border bg-brand-card p-5">
           <div className="mb-4 flex items-center gap-2">
-            <MapPin size={19} className="text-blue-600" />
-            <h2 className="font-semibold text-gray-900">Present Address</h2>
+            <MapPin size={19} className="text-brand-primary" />
+            <h2 className="font-semibold text-brand-dark">Present Address</h2>
           </div>
-          <p className="text-sm leading-7 text-gray-700">{presentAddress}</p>
+          <p className="text-sm leading-7 text-foreground">{presentAddress}</p>
         </div>
 
-        <div className="rounded-xl border bg-white p-5">
+        <div className="rounded-xl border bg-brand-card p-5">
           <div className="mb-4 flex items-center gap-2">
-            <MapPin size={19} className="text-blue-600" />
-            <h2 className="font-semibold text-gray-900">Permanent Address</h2>
+            <MapPin size={19} className="text-brand-primary" />
+            <h2 className="font-semibold text-brand-dark">Permanent Address</h2>
           </div>
-          <p className="text-sm leading-7 text-gray-700">{permanentAddress}</p>
+          <p className="text-sm leading-7 text-foreground">{permanentAddress}</p>
         </div>
       </div>
 
       {/* ADMISSION DOCUMENTS */}
 
-      <div className="rounded-xl border bg-white p-5">
+      <div className="rounded-xl border bg-brand-card p-5">
         <div className="mb-4 flex items-center gap-2">
-          <FileCheck size={19} className="text-blue-600" />
-          <h2 className="font-semibold text-gray-900">Admission Documents</h2>
+          <FileCheck size={19} className="text-brand-primary" />
+          <h2 className="font-semibold text-brand-dark">Admission Documents</h2>
         </div>
 
         {availableDocuments.length === 0 ? (
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-brand-muted">
             No uploaded admission documents are available.
           </p>
         ) : (
@@ -903,15 +903,15 @@ const StudentProfileDetails = () => {
                 className="flex items-center justify-between gap-3 rounded-lg border p-4"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <div className="rounded-lg bg-blue-50 p-2.5 text-blue-600">
+                  <div className="rounded-lg bg-brand-primary/10 p-2.5 text-brand-primary">
                     <FileText size={20} />
                   </div>
 
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-gray-800">
+                    <p className="text-sm font-medium text-foreground">
                       {document.label}
                     </p>
-                    <p className="text-xs text-gray-500">Uploaded document</p>
+                    <p className="text-xs text-brand-muted">Uploaded document</p>
                   </div>
                 </div>
 
@@ -919,7 +919,7 @@ const StudentProfileDetails = () => {
                   href={document.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="shrink-0 rounded-lg p-2 text-blue-600 hover:bg-blue-50"
+                  className="shrink-0 rounded-lg p-2 text-brand-primary hover:bg-brand-primary/10"
                   title="Open document"
                 >
                   <ExternalLink size={17} />
@@ -932,10 +932,10 @@ const StudentProfileDetails = () => {
 
       {/* DECLARATION */}
 
-      <div className="rounded-xl border bg-white p-5">
+      <div className="rounded-xl border bg-brand-card p-5">
         <div className="mb-4 flex items-center gap-2">
-          <CheckCircle2 size={19} className="text-blue-600" />
-          <h2 className="font-semibold text-gray-900">Admission Declaration</h2>
+          <CheckCircle2 size={19} className="text-brand-primary" />
+          <h2 className="font-semibold text-brand-dark">Admission Declaration</h2>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
@@ -955,11 +955,11 @@ const StudentProfileDetails = () => {
       {/* CURRENT / LATEST ENROLLMENT */}
 
       {currentEnrollment && (
-        <div className="rounded-xl border bg-white p-5">
+        <div className="rounded-xl border bg-brand-card p-5">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
-              <GraduationCap size={20} className="text-blue-600" />
-              <h2 className="font-semibold text-gray-900">
+              <GraduationCap size={20} className="text-brand-primary" />
+              <h2 className="font-semibold text-brand-dark">
                 Current / Latest Enrollment
               </h2>
             </div>
@@ -967,7 +967,7 @@ const StudentProfileDetails = () => {
             {currentEnrollment.batchId && (
               <button
                 onClick={() => openBatch(currentEnrollment.batchId)}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-brand-primary/25 px-3 py-2 text-sm font-medium text-brand-primary hover:bg-brand-primary/10"
               >
                 Manage Batch
                 <ExternalLink size={15} />
@@ -989,15 +989,15 @@ const StudentProfileDetails = () => {
 
       {/* FEE PAYMENTS */}
 
-      <section className="overflow-hidden rounded-xl border bg-white">
+      <section className="overflow-hidden rounded-xl border bg-brand-card">
         <div className="flex flex-col gap-3 border-b px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <Wallet size={20} className="text-blue-600" />
-              <h2 className="font-semibold text-gray-900">Fee Payments</h2>
+              <Wallet size={20} className="text-brand-primary" />
+              <h2 className="font-semibold text-brand-dark">Fee Payments</h2>
             </div>
 
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-brand-muted">
               Record payments received from this student.
             </p>
           </div>
@@ -1008,7 +1008,7 @@ const StudentProfileDetails = () => {
               resetPaymentForm();
               setPaymentFormOpen((previous) => !previous);
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-blue-700"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-primary px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-primary/90"
           >
             {paymentFormOpen ? (
               <>
@@ -1024,17 +1024,17 @@ const StudentProfileDetails = () => {
           </button>
         </div>
 
-        <div className="grid gap-4 border-b bg-gray-50 p-5 sm:grid-cols-2">
+        <div className="grid gap-4 border-b bg-brand-bg p-5 sm:grid-cols-2">
           <div>
-            <p className="text-xs text-gray-500">Total Amount Recorded</p>
-            <p className="mt-1 text-2xl font-bold text-gray-900">
+            <p className="text-xs text-brand-muted">Total Amount Recorded</p>
+            <p className="mt-1 text-2xl font-bold text-brand-dark">
               {formatCurrency(totalPaid)}
             </p>
           </div>
 
           <div>
-            <p className="text-xs text-gray-500">Number of Transactions</p>
-            <p className="mt-1 text-2xl font-bold text-gray-900">
+            <p className="text-xs text-brand-muted">Number of Transactions</p>
+            <p className="mt-1 text-2xl font-bold text-brand-dark">
               {studentPayments.length}
             </p>
           </div>
@@ -1051,13 +1051,13 @@ const StudentProfileDetails = () => {
         {paymentFormOpen && (
           <form
             onSubmit={handleRecordPayment}
-            className="space-y-5 border-b bg-white p-5"
+            className="space-y-5 border-b bg-brand-card p-5"
           >
             <div>
-              <h3 className="font-semibold text-gray-900">
+              <h3 className="font-semibold text-brand-dark">
                 Record a New Payment
               </h3>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-brand-muted">
                 Enter the received amount and attach proof if available.
               </p>
             </div>
@@ -1132,19 +1132,19 @@ const StudentProfileDetails = () => {
 
               <div className="sm:col-span-2 lg:col-span-3">
                 <FormField label="Payment Proof Image">
-                  <div className="rounded-xl border border-dashed border-gray-300 p-4">
+                  <div className="rounded-xl border border-dashed border-brand-border p-4">
                     {paymentProof ? (
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="rounded-lg bg-blue-50 p-3 text-blue-600">
+                          <div className="rounded-lg bg-brand-primary/10 p-3 text-brand-primary">
                             <ImageIcon size={22} />
                           </div>
 
                           <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-gray-800">
+                            <p className="truncate text-sm font-medium text-foreground">
                               {paymentProof.name}
                             </p>
-                            <p className="text-xs text-gray-500">
+                            <p className="text-xs text-brand-muted">
                               {(paymentProof.size / 1024 / 1024).toFixed(2)} MB
                             </p>
                           </div>
@@ -1160,11 +1160,11 @@ const StudentProfileDetails = () => {
                       </div>
                     ) : (
                       <label className="flex cursor-pointer flex-col items-center justify-center py-5 text-center">
-                        <Upload size={25} className="mb-2 text-gray-400" />
-                        <span className="text-sm font-medium text-gray-700">
+                        <Upload size={25} className="mb-2 text-brand-muted" />
+                        <span className="text-sm font-medium text-foreground">
                           Upload payment proof
                         </span>
-                        <span className="mt-1 text-xs text-gray-500">
+                        <span className="mt-1 text-xs text-brand-muted">
                           Image files only, maximum 10 MB
                         </span>
 
@@ -1190,7 +1190,7 @@ const StudentProfileDetails = () => {
                   setPaymentFormOpen(false);
                 }}
                 disabled={paymentSubmitting}
-                className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50"
+                className="rounded-lg border border-brand-border px-4 py-2.5 text-sm font-medium text-foreground hover:bg-brand-bg disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -1198,7 +1198,7 @@ const StudentProfileDetails = () => {
               <button
                 type="submit"
                 disabled={paymentSubmitting}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {paymentSubmitting ? (
                   <>
@@ -1220,13 +1220,13 @@ const StudentProfileDetails = () => {
 
         <div>
           <div className="border-b px-5 py-3">
-            <h3 className="text-sm font-semibold text-gray-800">
+            <h3 className="text-sm font-semibold text-foreground">
               Payment History
             </h3>
           </div>
 
           {paymentsLoading ? (
-            <div className="flex items-center justify-center gap-2 p-8 text-sm text-gray-500">
+            <div className="flex items-center justify-center gap-2 p-8 text-sm text-brand-muted">
               <RefreshCw size={16} className="animate-spin" />
               Loading payment records...
             </div>
@@ -1237,18 +1237,18 @@ const StudentProfileDetails = () => {
             </div>
           ) : studentPayments.length === 0 ? (
             <div className="p-10 text-center">
-              <Receipt size={34} className="mx-auto mb-3 text-gray-300" />
-              <p className="text-sm font-medium text-gray-700">
+              <Receipt size={34} className="mx-auto mb-3 text-brand-muted/50" />
+              <p className="text-sm font-medium text-foreground">
                 No payments recorded
               </p>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-brand-muted">
                 Payments recorded for this student will appear here.
               </p>
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+                <thead className="bg-brand-bg text-xs uppercase text-brand-muted">
                   <tr>
                     <th className="px-5 py-3">Date</th>
                     <th className="px-5 py-3">Amount</th>
@@ -1258,25 +1258,25 @@ const StudentProfileDetails = () => {
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-brand-border">
                   {studentPayments.map((payment) => {
                     const proofUrl = getImageUrl(payment.proof);
 
                     return (
-                      <tr key={payment.id} className="hover:bg-gray-50">
-                        <td className="whitespace-nowrap px-5 py-4 text-gray-600">
+                      <tr key={payment.id} className="hover:bg-brand-bg">
+                        <td className="whitespace-nowrap px-5 py-4 text-brand-muted">
                           {formatDate(payment.paymentDate)}
                         </td>
 
-                        <td className="whitespace-nowrap px-5 py-4 font-semibold text-gray-900">
+                        <td className="whitespace-nowrap px-5 py-4 font-semibold text-brand-dark">
                           {formatCurrency(payment.amount)}
                         </td>
 
-                        <td className="whitespace-nowrap px-5 py-4 text-gray-700">
+                        <td className="whitespace-nowrap px-5 py-4 text-foreground">
                           {getPaymentMethodLabel(payment.paymentMethod)}
                         </td>
 
-                        <td className="max-w-[220px] px-5 py-4 text-gray-600">
+                        <td className="max-w-[220px] px-5 py-4 text-brand-muted">
                           <span className="block truncate">
                             {payment.note || "—"}
                           </span>
@@ -1288,12 +1288,12 @@ const StudentProfileDetails = () => {
                               type="button"
                               onClick={() => openProof(proofUrl)}
                               title="View payment proof"
-                              className="inline-flex items-center justify-center rounded-lg p-2 text-blue-600 hover:bg-blue-50"
+                              className="inline-flex items-center justify-center rounded-lg p-2 text-brand-primary hover:bg-brand-primary/10"
                             >
                               <Eye size={17} />
                             </button>
                           ) : (
-                            <span className="text-gray-300">—</span>
+                            <span className="text-brand-muted/50">—</span>
                           )}
                         </td>
                       </tr>
@@ -1308,26 +1308,26 @@ const StudentProfileDetails = () => {
 
       {/* ENROLLMENT HISTORY */}
 
-      <div className="overflow-hidden rounded-xl border bg-white">
+      <div className="overflow-hidden rounded-xl border bg-brand-card">
         <div className="border-b px-5 py-4">
           <div className="flex items-center gap-2">
-            <Clock size={19} className="text-blue-600" />
-            <h2 className="font-semibold text-gray-900">Enrollment History</h2>
+            <Clock size={19} className="text-brand-primary" />
+            <h2 className="font-semibold text-brand-dark">Enrollment History</h2>
           </div>
 
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="mt-1 text-xs text-brand-muted">
             All enrollment records are retained for the student's history.
           </p>
         </div>
 
         {studentEnrollments.length === 0 ? (
-          <div className="p-10 text-center text-sm text-gray-500">
+          <div className="p-10 text-center text-sm text-brand-muted">
             No enrollment records found.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+              <thead className="bg-brand-bg text-xs uppercase text-brand-muted">
                 <tr>
                   <th className="px-5 py-3">Class</th>
                   <th className="px-5 py-3">Batch</th>
@@ -1338,25 +1338,25 @@ const StudentProfileDetails = () => {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-brand-border">
                 {studentEnrollments.map((enrollment) => (
-                  <tr key={enrollment.id} className="hover:bg-gray-50">
-                    <td className="px-5 py-4 font-medium text-gray-800">
+                  <tr key={enrollment.id} className="hover:bg-brand-bg">
+                    <td className="px-5 py-4 font-medium text-foreground">
                       {enrollment.className}
                     </td>
 
                     <td className="px-5 py-4">
-                      <p className="text-gray-800">{enrollment.batchName}</p>
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="text-foreground">{enrollment.batchName}</p>
+                      <p className="mt-1 text-xs text-brand-muted">
                         {enrollment.batchCode}
                       </p>
                     </td>
 
-                    <td className="px-5 py-4 text-gray-600">
+                    <td className="px-5 py-4 text-brand-muted">
                       {formatDate(enrollment.admissionDate)}
                     </td>
 
-                    <td className="px-5 py-4 text-gray-600">
+                    <td className="px-5 py-4 text-brand-muted">
                       {formatDate(enrollment.exitDate)}
                     </td>
 
@@ -1374,13 +1374,13 @@ const StudentProfileDetails = () => {
                       {enrollment.batchId ? (
                         <button
                           onClick={() => openBatch(enrollment.batchId)}
-                          className="rounded-lg p-2 text-blue-600 hover:bg-blue-50"
+                          className="rounded-lg p-2 text-brand-primary hover:bg-brand-primary/10"
                           title="Open batch"
                         >
                           <ExternalLink size={17} />
                         </button>
                       ) : (
-                        <span className="text-gray-300">—</span>
+                        <span className="text-brand-muted/50">—</span>
                       )}
                     </td>
                   </tr>
@@ -1394,13 +1394,13 @@ const StudentProfileDetails = () => {
       {/* NOTES */}
 
       {studentData.notes && (
-        <div className="rounded-xl border bg-white p-5">
+        <div className="rounded-xl border bg-brand-card p-5">
           <div className="mb-3 flex items-center gap-2">
-            <FileText size={19} className="text-blue-600" />
-            <h2 className="font-semibold text-gray-900">Notes</h2>
+            <FileText size={19} className="text-brand-primary" />
+            <h2 className="font-semibold text-brand-dark">Notes</h2>
           </div>
 
-          <p className="whitespace-pre-wrap text-sm text-gray-600">
+          <p className="whitespace-pre-wrap text-sm text-brand-muted">
             {studentData.notes}
           </p>
         </div>
@@ -1422,7 +1422,7 @@ const StudentProfileDetails = () => {
 
       {proofPreviewOpen && selectedProofUrl && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/80 p-4"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-brand-dark/80 p-4"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget) {
               setProofPreviewOpen(false);
@@ -1437,7 +1437,7 @@ const StudentProfileDetails = () => {
                 setProofPreviewOpen(false);
                 setSelectedProofUrl("");
               }}
-              className="absolute -right-3 -top-3 z-10 rounded-full bg-white p-2 text-gray-700 shadow hover:bg-gray-100"
+              className="absolute -right-3 -top-3 z-10 rounded-full bg-brand-card p-2 text-foreground shadow hover:bg-brand-bg"
             >
               <X size={20} />
             </button>
@@ -1459,11 +1459,11 @@ const StudentProfileDetails = () => {
 // ============================================================
 
 const inputClass =
-  "w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-gray-100";
+  "w-full rounded-lg border border-brand-border px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 disabled:cursor-not-allowed disabled:bg-brand-bg";
 
 const FormField = ({ label, required = false, children }) => (
   <div className="space-y-1.5">
-    <label className="block text-sm font-medium text-gray-700">
+    <label className="block text-sm font-medium text-foreground">
       {label}
       {required && <span className="ml-1 text-red-500">*</span>}
     </label>
@@ -1472,11 +1472,11 @@ const FormField = ({ label, required = false, children }) => (
 );
 
 const InfoRow = ({ label, value, icon, capitalize = false }) => (
-  <div className="flex flex-col gap-1 border-b border-gray-100 pb-3 sm:flex-row sm:items-start sm:justify-between">
-    <span className="text-sm text-gray-500">{label}</span>
+  <div className="flex flex-col gap-1 border-b border-brand-border pb-3 sm:flex-row sm:items-start sm:justify-between">
+    <span className="text-sm text-brand-muted">{label}</span>
 
     <span
-      className={`flex items-center gap-2 text-sm font-medium text-gray-800 sm:max-w-[65%] sm:text-right ${
+      className={`flex items-center gap-2 text-sm font-medium text-foreground sm:max-w-[65%] sm:text-right ${
         capitalize ? "capitalize" : ""
       }`}
     >
@@ -1487,30 +1487,30 @@ const InfoRow = ({ label, value, icon, capitalize = false }) => (
 );
 
 const InfoBlock = ({ label, value }) => (
-  <div className="rounded-lg bg-gray-50 p-4">
-    <p className="text-xs text-gray-500">{label}</p>
-    <p className="mt-1 font-semibold text-gray-900">{value || "—"}</p>
+  <div className="rounded-lg bg-brand-bg p-4">
+    <p className="text-xs text-brand-muted">{label}</p>
+    <p className="mt-1 font-semibold text-brand-dark">{value || "—"}</p>
   </div>
 );
 
 const SummaryCard = ({ icon, label, value, color = "blue" }) => {
   const colorClasses = {
-    blue: "bg-blue-50 text-blue-600",
+    blue: "bg-brand-primary/10 text-brand-primary",
     green: "bg-green-50 text-green-600",
     purple: "bg-purple-50 text-purple-600",
     amber: "bg-amber-50 text-amber-600",
   };
 
   return (
-    <div className="rounded-xl border bg-white p-5">
+    <div className="rounded-xl border bg-brand-card p-5">
       <div className="flex min-w-0 items-center gap-3">
         <div className={`shrink-0 rounded-lg p-3 ${colorClasses[color]}`}>
           {icon}
         </div>
 
         <div className="min-w-0">
-          <p className="text-sm text-gray-500">{label}</p>
-          <p className="mt-1 break-words text-xl font-bold text-gray-900">
+          <p className="text-sm text-brand-muted">{label}</p>
+          <p className="mt-1 break-words text-xl font-bold text-brand-dark">
             {value}
           </p>
         </div>

@@ -1,27 +1,45 @@
+
 @import "tailwindcss";
 
+/* =========================================
+   BRAND VARIABLES
+========================================= */
+
 :root {
-  /* Brand Palette (HEX format works directly in v4 @theme) */
-  --brand-primary: #1d4ed8;       /* Deep Navy / Royal Blue */
-  --brand-accent: #e11d48;        /* Rose Red Accent */
-  --brand-dark: #020617;          /* Rich Slate Dark */
-  --brand-dark-hover: #0f172a;    /* Slate Dark Hover */
-  --brand-bg: #f8fafc;            /* Cool Light Background */
-  --brand-card: #ffffff;          /* Pure White Card */
-  --brand-border: #e2e8f0;        /* Slate Border */
-  --brand-muted: #64748b;         /* Muted Text */
+  --brand-primary: #1d4ed8;
+  --brand-accent: #e11d48;
+  --brand-dark: #020617;
+  --brand-dark-hover: #0f172a;
+  --brand-bg: #f8fafc;
+  --brand-card: #ffffff;
+  --brand-border: #e2e8f0;
+  --brand-muted: #64748b;
 
   --background: #ffffff;
   --foreground: #171717;
+
+  /* UI dimensions */
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+
+  --shadow: 0 1px 3px rgb(0 0 0 / 8%);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 8%);
+
+  --input-height: 42px;
 }
+
+/* =========================================
+   TAILWIND THEME
+========================================= */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 
-  /* Map LMS Brand Token utilities for Tailwind v4 */
   --color-brand-primary: var(--brand-primary);
   --color-brand-accent: var(--brand-accent);
   --color-brand-dark: var(--brand-dark);
@@ -32,15 +50,289 @@
   --color-brand-muted: var(--brand-muted);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =========================================
+   BASE
+========================================= */
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--brand-bg);
+    color: var(--foreground);
+    font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+/* =========================================
+   REUSABLE UI COMPONENTS
+========================================= */
+
+@layer components {
+  /* PAGE LAYOUT */
+  .page-container {
+    width: 100%;
+    padding: 24px;
+  }
+
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .page-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--brand-dark);
+  }
+
+  .page-description {
+    color: var(--brand-muted);
+    font-size: 0.875rem;
+    margin-top: 4px;
+  }
+
+  .section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--brand-dark);
+    margin-bottom: 12px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--brand-card);
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: var(--input-height);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    cursor: pointer;
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--brand-primary);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(0.9);
+  }
+
+  .btn-secondary {
+    background: var(--brand-card);
+    color: var(--brand-dark);
+    border-color: var(--brand-border);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--brand-bg);
+  }
+
+  .btn-danger {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: #b91c1c;
+  }
+
+  .btn-accent {
+    background: var(--brand-accent);
+    color: #ffffff;
+  }
+
+  /* FORM ELEMENTS */
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--brand-dark);
+  }
+
+  .input,
+  .select,
+  .textarea {
+    width: 100%;
+    min-height: var(--input-height);
+    padding: 9px 12px;
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-sm);
+    background: var(--brand-card);
+    color: var(--foreground);
+    font-size: 0.875rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .textarea {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgb(29 78 216 / 12%);
+  }
+
+  .input::placeholder,
+  .textarea::placeholder {
+    color: var(--brand-muted);
+  }
+
+  /* BADGES */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .badge-primary {
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+
+  .badge-success {
+    background: #dcfce7;
+    color: #15803d;
+  }
+
+  .badge-warning {
+    background: #fef3c7;
+    color: #b45309;
+  }
+
+  .badge-danger {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+
+  .badge-neutral {
+    background: #f1f5f9;
+    color: #475569;
+  }
+
+  /* TABLES */
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius);
+    background: var(--brand-card);
+  }
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+
+  .table th {
+    background: var(--brand-bg);
+    color: var(--brand-muted);
+    font-weight: 600;
+    padding: 12px 16px;
+    white-space: nowrap;
+  }
+
+  .table td {
+    padding: 12px 16px;
+    border-top: 1px solid var(--brand-border);
+    color: var(--foreground);
+  }
+
+  .table tbody tr:hover {
+    background: var(--brand-bg);
+  }
+
+  /* FEEDBACK / STATES */
+  .empty-state {
+    padding: 40px 20px;
+    text-align: center;
+    color: var(--brand-muted);
+  }
+
+  .error-message {
+    color: #dc2626;
+    font-size: 0.875rem;
+  }
+
+  .success-message {
+    color: #15803d;
+    font-size: 0.875rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .page-container {
+      padding: 16px;
+    }
+
+    .page-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .card {
+      padding: 16px;
+    }
+  }
 }

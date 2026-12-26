@@ -388,10 +388,10 @@ const Reports = () => {
 
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="text-2xl font-bold text-brand-dark">
             Financial Reports
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-brand-muted">
             Financial performance and reporting centre.
           </p>
         </div>
@@ -399,7 +399,7 @@ const Reports = () => {
         <button
           onClick={exportSummary}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-dark px-4 py-2.5 text-sm font-medium text-white hover:bg-brand-dark-hover disabled:opacity-50"
         >
           <Download size={17} />
           Export Summary
@@ -418,7 +418,7 @@ const Reports = () => {
       {/* Loading */}
 
       {loading && (
-        <div className="flex items-center gap-2 rounded-lg bg-blue-50 p-3 text-sm text-blue-700">
+        <div className="flex items-center gap-2 rounded-lg bg-brand-primary/10 p-3 text-sm text-brand-primary">
           <Loader2 size={17} className="animate-spin" />
           Loading financial data...
         </div>
@@ -426,7 +426,7 @@ const Reports = () => {
 
       {/* Tabs */}
 
-      <div className="flex gap-2 overflow-x-auto border-b border-gray-200">
+      <div className="flex gap-2 overflow-x-auto border-b border-brand-border">
         {[
           { id: "overview", label: "Overview", icon: BarChart3 },
           { id: "revenue", label: "Revenue", icon: TrendingUp },
@@ -442,8 +442,8 @@ const Reports = () => {
               onClick={() => setActiveTab(tab.id)}
               className={`flex shrink-0 items-center gap-2 border-b-2 px-4 py-3 text-sm font-medium transition ${
                 activeTab === tab.id
-                  ? "border-blue-600 text-blue-600"
-                  : "border-transparent text-gray-500 hover:text-gray-900"
+                  ? "border-brand-primary text-brand-primary"
+                  : "border-transparent text-brand-muted hover:text-brand-dark"
               }`}
             >
               <Icon size={16} />
@@ -491,12 +491,12 @@ const Reports = () => {
             />
           </div>
 
-          <section className="rounded-xl border border-gray-200 bg-white p-5">
+          <section className="card">
             <div className="mb-5">
-              <h2 className="font-semibold text-gray-900">
+              <h2 className="section-title mb-0">
                 Revenue vs Expenses
               </h2>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="page-description mt-1 text-xs">
                 Monthly financial comparison · Last 6 months
               </p>
             </div>
@@ -554,7 +554,7 @@ const Reports = () => {
                 exportRecords(revenueRecords, "learndesk-revenue.csv")
               }
               disabled={!revenueRecords.length}
-              className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium hover:bg-gray-50 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg border border-brand-border px-4 py-2 text-sm font-medium hover:bg-brand-bg disabled:opacity-50"
             >
               <Download size={16} />
               Export Revenue
@@ -599,7 +599,7 @@ const Reports = () => {
                 exportRecords(expenseRecords, "learndesk-expenses.csv")
               }
               disabled={!expenseRecords.length}
-              className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium hover:bg-gray-50 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg border border-brand-border px-4 py-2 text-sm font-medium hover:bg-brand-bg disabled:opacity-50"
             >
               <Download size={16} />
               Export Expenses
@@ -620,12 +620,12 @@ const Reports = () => {
       {/* Transactions */}
 
       {activeTab === "transactions" && (
-        <section className="space-y-4 rounded-xl border border-gray-200 bg-white p-5">
+        <section className="space-y-4 rounded-xl border border-brand-border bg-brand-card p-5">
           <div>
-            <h2 className="font-semibold text-gray-900">
+            <h2 className="font-semibold text-brand-dark">
               All Transactions
             </h2>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-brand-muted">
               Combined income and expense history.
             </p>
           </div>
@@ -634,20 +634,20 @@ const Reports = () => {
             <div className="relative">
               <Search
                 size={17}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
               />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search transactions..."
-                className="w-full rounded-lg border border-gray-200 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-blue-500"
+                className="w-full rounded-lg border border-brand-border py-2.5 pl-9 pr-3 text-sm outline-none focus:border-brand-primary"
               />
             </div>
 
             <select
               value={period}
               onChange={(e) => setPeriod(e.target.value)}
-              className="rounded-lg border border-gray-200 px-3 py-2.5 text-sm outline-none focus:border-blue-500"
+              className="rounded-lg border border-brand-border px-3 py-2.5 text-sm outline-none focus:border-brand-primary"
             >
               <option value="all">All Months</option>
               {getRecentMonths(12).reverse().map((month) => (
@@ -666,7 +666,7 @@ const Reports = () => {
                 exportRecords(filteredRecords, "learndesk-transactions.csv")
               }
               disabled={!filteredRecords.length}
-              className="inline-flex items-center gap-2 rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-800 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-brand-dark px-4 py-2 text-sm font-medium text-white hover:bg-brand-dark-hover disabled:opacity-50"
             >
               <Download size={16} />
               Export Filtered Transactions
@@ -680,10 +680,10 @@ const Reports = () => {
       {activeTab === "exports" && (
         <section className="space-y-4">
           <div>
-            <h2 className="font-semibold text-gray-900">
+            <h2 className="font-semibold text-brand-dark">
               Download Financial Reports
             </h2>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-brand-muted">
               Export your financial data for accounting and record keeping.
             </p>
           </div>
@@ -724,7 +724,7 @@ const Reports = () => {
             />
           </div>
 
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-brand-muted">
             Exports are CSV files compatible with Microsoft Excel and
             Google Sheets.
           </p>
@@ -740,21 +740,21 @@ const SummaryCard = ({ title, value, subtitle, icon: Icon, color }) => {
   const colors = {
     green: "bg-green-50 text-green-600",
     red: "bg-red-50 text-red-600",
-    blue: "bg-blue-50 text-blue-600",
+    blue: "bg-brand-primary/10 text-brand-primary",
     purple: "bg-purple-50 text-purple-600",
   };
 
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-5">
+    <div className="rounded-xl border border-brand-border bg-brand-card p-5">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-medium text-gray-500">{title}</p>
+        <p className="text-sm font-medium text-brand-muted">{title}</p>
         <div className={`rounded-lg p-2 ${colors[color]}`}>
           <Icon size={19} />
         </div>
       </div>
 
-      <p className="mt-3 text-2xl font-bold text-gray-900">{value}</p>
-      <p className="mt-1 text-xs text-gray-400">{subtitle}</p>
+      <p className="mt-3 text-2xl font-bold text-brand-dark">{value}</p>
+      <p className="mt-1 text-xs text-brand-muted">{subtitle}</p>
     </div>
   );
 };
@@ -769,7 +769,7 @@ const MonthlyChart = ({ data }) => {
 
   return (
     <div>
-      <div className="mb-4 flex flex-wrap gap-4 text-xs text-gray-500">
+      <div className="mb-4 flex flex-wrap gap-4 text-xs text-brand-muted">
         <span className="flex items-center gap-2">
           <span className="h-2.5 w-2.5 rounded-sm bg-green-500" />
           Revenue
@@ -780,7 +780,7 @@ const MonthlyChart = ({ data }) => {
         </span>
       </div>
 
-      <div className="flex h-64 items-end gap-3 border-b border-gray-200 pb-2 sm:gap-6">
+      <div className="flex h-64 items-end gap-3 border-b border-brand-border pb-2 sm:gap-6">
         {data.map((item) => (
           <div
             key={item.key}
@@ -810,7 +810,7 @@ const MonthlyChart = ({ data }) => {
               />
             </div>
 
-            <p className="mt-2 truncate text-center text-xs text-gray-500">
+            <p className="mt-2 truncate text-center text-xs text-brand-muted">
               {item.label}
             </p>
           </div>
@@ -819,8 +819,8 @@ const MonthlyChart = ({ data }) => {
 
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {data.map((item) => (
-          <div key={item.key} className="rounded-lg bg-gray-50 p-3">
-            <p className="text-xs text-gray-500">{item.label}</p>
+          <div key={item.key} className="rounded-lg bg-brand-bg p-3">
+            <p className="text-xs text-brand-muted">{item.label}</p>
             <p className="mt-1 text-sm font-semibold text-green-700">
               {formatCurrency(item.revenue)}
             </p>
@@ -843,11 +843,11 @@ const BreakdownCard = ({
   emptyMessage,
 }) => {
   return (
-    <section className="rounded-xl border border-gray-200 bg-white p-5">
-      <h2 className="mb-4 font-semibold text-gray-900">{title}</h2>
+    <section className="rounded-xl border border-brand-border bg-brand-card p-5">
+      <h2 className="mb-4 font-semibold text-brand-dark">{title}</h2>
 
       {data.length === 0 ? (
-        <p className="py-8 text-center text-sm text-gray-400">
+        <p className="py-8 text-center text-sm text-brand-muted">
           {emptyMessage}
         </p>
       ) : (
@@ -858,20 +858,20 @@ const BreakdownCard = ({
             return (
               <div key={label}>
                 <div className="mb-1 flex justify-between gap-3 text-sm">
-                  <span className="text-gray-600">{label}</span>
-                  <span className="font-medium text-gray-900">
+                  <span className="text-brand-muted">{label}</span>
+                  <span className="font-medium text-brand-dark">
                     {formatCurrency(amount)}
                   </span>
                 </div>
 
-                <div className="h-2 overflow-hidden rounded-full bg-gray-100">
+                <div className="h-2 overflow-hidden rounded-full bg-brand-bg">
                   <div
                     className="h-full rounded-full bg-blue-500"
                     style={{ width: `${percentage}%` }}
                   />
                 </div>
 
-                <p className="mt-1 text-right text-xs text-gray-400">
+                <p className="mt-1 text-right text-xs text-brand-muted">
                   {percentage.toFixed(1)}%
                 </p>
               </div>
@@ -887,15 +887,15 @@ const BreakdownCard = ({
 
 const RecordTable = ({ records, showDirection = false }) => {
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
+    <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-card">
       {records.length === 0 ? (
-        <div className="p-10 text-center text-sm text-gray-400">
+        <div className="p-10 text-center text-sm text-brand-muted">
           No records available.
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+            <thead className="bg-brand-bg text-xs uppercase text-brand-muted">
               <tr>
                 <th className="whitespace-nowrap px-5 py-3 font-medium">
                   Date
@@ -913,13 +913,13 @@ const RecordTable = ({ records, showDirection = false }) => {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-brand-border">
               {records.map((item, index) => (
                 <tr
                   key={item.id || `${item.type}-${index}`}
-                  className="hover:bg-gray-50"
+                  className="hover:bg-brand-bg"
                 >
-                  <td className="whitespace-nowrap px-5 py-4 text-gray-600">
+                  <td className="whitespace-nowrap px-5 py-4 text-brand-muted">
                     {formatDate(item.date)}
                   </td>
 
@@ -937,19 +937,19 @@ const RecordTable = ({ records, showDirection = false }) => {
                     </td>
                   )}
 
-                  <td className="whitespace-nowrap px-5 py-4 font-medium text-gray-900">
+                  <td className="whitespace-nowrap px-5 py-4 font-medium text-brand-dark">
                     {item.source}
                   </td>
 
-                  <td className="px-5 py-4 text-gray-600">
+                  <td className="px-5 py-4 text-brand-muted">
                     {item.category}
                   </td>
 
-                  <td className="max-w-xs truncate px-5 py-4 text-gray-500">
+                  <td className="max-w-xs truncate px-5 py-4 text-brand-muted">
                     {item.description || "—"}
                   </td>
 
-                  <td className="whitespace-nowrap px-5 py-4 text-gray-600">
+                  <td className="whitespace-nowrap px-5 py-4 text-brand-muted">
                     {item.method}
                   </td>
 
@@ -959,7 +959,7 @@ const RecordTable = ({ records, showDirection = false }) => {
                         ? "text-green-700"
                         : item.direction === "Expense"
                         ? "text-red-600"
-                        : "text-gray-900"
+                        : "text-brand-dark"
                     }`}
                   >
                     {item.direction === "Expense" ? "−" : ""}
@@ -978,16 +978,16 @@ const RecordTable = ({ records, showDirection = false }) => {
 /* -------------------- Export Card -------------------- */
 
 const ExportCard = ({ title, description, onClick, disabled }) => (
-  <div className="flex items-start justify-between gap-4 rounded-xl border border-gray-200 bg-white p-5">
+  <div className="flex items-start justify-between gap-4 rounded-xl border border-brand-border bg-brand-card p-5">
     <div className="flex gap-3">
       <div className="rounded-lg bg-green-50 p-3 text-green-700">
         <FileSpreadsheet size={22} />
       </div>
 
       <div>
-        <h3 className="font-semibold text-gray-900">{title}</h3>
-        <p className="mt-1 text-sm text-gray-500">{description}</p>
-        <p className="mt-2 text-xs text-gray-400">CSV · Excel compatible</p>
+        <h3 className="font-semibold text-brand-dark">{title}</h3>
+        <p className="mt-1 text-sm text-brand-muted">{description}</p>
+        <p className="mt-2 text-xs text-brand-muted">CSV · Excel compatible</p>
       </div>
     </div>
 
@@ -995,7 +995,7 @@ const ExportCard = ({ title, description, onClick, disabled }) => (
       onClick={onClick}
       disabled={disabled}
       title="Download report"
-      className="shrink-0 rounded-lg border border-gray-200 p-2 text-gray-600 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+      className="shrink-0 rounded-lg border border-brand-border p-2 text-brand-muted hover:bg-brand-bg disabled:cursor-not-allowed disabled:opacity-40"
     >
       <Download size={18} />
     </button>

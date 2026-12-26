@@ -164,7 +164,7 @@ const createEditForm = (data = {}) => {
 // ============================================================
 
 const inputClass =
-  "w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 disabled:cursor-not-allowed disabled:bg-gray-100";
+  "w-full rounded-lg border border-brand-border px-3 py-2.5 text-sm text-foreground outline-none transition focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 disabled:cursor-not-allowed disabled:bg-brand-bg";
 
 // ============================================================
 // REUSABLE FORM COMPONENTS
@@ -172,7 +172,7 @@ const inputClass =
 
 const FormField = ({ label, required = false, children }) => (
   <div className="space-y-1.5">
-    <label className="block text-sm font-medium text-gray-700">
+    <label className="block text-sm font-medium text-foreground">
       {label}
       {required && <span className="ml-1 text-red-500">*</span>}
     </label>
@@ -201,7 +201,7 @@ const TextInput = ({
 
 const EditSection = ({ title, children }) => (
   <div>
-    <h3 className="mb-3 border-b pb-2 text-sm font-semibold text-gray-800">
+    <h3 className="mb-3 border-b pb-2 text-sm font-semibold text-foreground">
       {title}
     </h3>
 
@@ -549,24 +549,24 @@ const StudentEditModal = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/50 p-3 sm:p-4"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           closeModal();
         }
       }}
     >
-      <div className="flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-xl">
+      <div className="flex max-h-[94vh] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-brand-card shadow-xl">
 
         {/* HEADER */}
 
         <div className="flex shrink-0 items-center justify-between border-b px-5 py-4">
           <div>
-            <h2 className="text-lg font-bold text-gray-900">
+            <h2 className="text-lg font-bold text-brand-dark">
               Edit Student Admission Information
             </h2>
 
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-brand-muted">
               Update the student's admission form details.
             </p>
           </div>
@@ -575,7 +575,7 @@ const StudentEditModal = ({
             type="button"
             onClick={closeModal}
             disabled={saving}
-            className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 disabled:opacity-50"
+            className="rounded-lg p-2 text-brand-muted hover:bg-brand-bg disabled:opacity-50"
           >
             <X size={20} />
           </button>
@@ -600,7 +600,7 @@ const StudentEditModal = ({
 
             <EditSection title="Student Photograph">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-                <div className="flex h-32 w-32 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-gray-100">
+                <div className="flex h-32 w-32 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-brand-border bg-brand-bg">
                   {displayedPhoto ? (
                     <img
                       src={displayedPhoto}
@@ -608,17 +608,17 @@ const StudentEditModal = ({
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <User size={48} className="text-gray-400" />
+                    <User size={48} className="text-brand-muted" />
                   )}
                 </div>
 
                 <div className="flex-1 space-y-3">
                   <div>
-                    <p className="text-sm font-medium text-gray-800">
+                    <p className="text-sm font-medium text-foreground">
                       Student Photo
                     </p>
 
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="mt-1 text-xs text-brand-muted">
                       Upload a clear passport-style photograph.
                       Maximum file size: 10 MB.
                     </p>
@@ -626,7 +626,7 @@ const StudentEditModal = ({
 
                   <div className="flex flex-wrap items-center gap-2">
                     <label
-                      className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 ${
+                      className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border border-brand-border px-3 py-2 text-sm font-medium text-foreground hover:bg-brand-bg ${
                         saving ? "pointer-events-none opacity-50" : ""
                       }`}
                     >
@@ -667,7 +667,7 @@ const StudentEditModal = ({
                     </p>
                   )}
 
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-brand-muted">
                     The existing photograph will remain unchanged unless
                     you select a replacement.
                   </p>
@@ -810,7 +810,7 @@ const StudentEditModal = ({
                   />
                 </FormField>
 
-                <p className="mt-1 text-xs text-gray-500">
+                <p className="mt-1 text-xs text-brand-muted">
                   Used for older student records that store the address
                   in a single field.
                 </p>
@@ -934,15 +934,15 @@ const StudentEditModal = ({
                         event.target.checked
                       )
                     }
-                    className="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600"
+                    className="mt-1 h-4 w-4 rounded border-brand-border text-brand-primary"
                   />
 
                   <span>
-                    <span className="block text-sm font-medium text-gray-800">
+                    <span className="block text-sm font-medium text-foreground">
                       Guardian Declaration Accepted
                     </span>
 
-                    <span className="mt-1 block text-xs text-gray-500">
+                    <span className="mt-1 block text-xs text-brand-muted">
                       Confirm that the guardian has accepted the admission
                       declaration.
                     </span>
@@ -975,7 +975,7 @@ const StudentEditModal = ({
 
             {/* DOCUMENT NOTICE */}
 
-            <div className="rounded-lg border border-blue-100 bg-blue-50 p-4 text-xs text-blue-800">
+            <div className="rounded-lg border border-brand-primary/25 bg-brand-primary/10 p-4 text-xs text-brand-primary">
               Uploaded admission documents are preserved when you save
               these changes. Document replacement is not handled by this
               edit form.
@@ -984,12 +984,12 @@ const StudentEditModal = ({
 
           {/* FOOTER */}
 
-          <div className="flex shrink-0 flex-col-reverse gap-2 border-t bg-gray-50 px-5 py-4 sm:flex-row sm:justify-end">
+          <div className="flex shrink-0 flex-col-reverse gap-2 border-t bg-brand-bg px-5 py-4 sm:flex-row sm:justify-end">
             <button
               type="button"
               onClick={closeModal}
               disabled={saving}
-              className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-white disabled:opacity-50"
+              className="rounded-lg border border-brand-border px-4 py-2.5 text-sm font-medium text-foreground hover:bg-brand-card disabled:opacity-50"
             >
               Cancel
             </button>
@@ -997,7 +997,7 @@ const StudentEditModal = ({
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-primary px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? (
                 <>

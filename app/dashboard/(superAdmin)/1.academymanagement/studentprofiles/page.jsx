@@ -308,15 +308,15 @@ const StudentProfiles = () => {
   // ============================================================
 
   return (
-    <div className="space-y-6 p-4 md:p-6">
+    <div className="page-container space-y-6">
       {/* HEADER */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="page-header mb-0">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">
+          <h1 className="page-title">
             Student Profiles
           </h1>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="page-description">
             Manage all students enrolled in your institute.
           </p>
         </div>
@@ -324,7 +324,7 @@ const StudentProfiles = () => {
         <button
           onClick={handleRefresh}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium hover:bg-gray-50 disabled:opacity-50"
+          className="btn btn-secondary"
         >
           <RefreshCw
             size={16}
@@ -336,7 +336,7 @@ const StudentProfiles = () => {
 
       {/* ERROR */}
       {error && (
-        <div className="flex items-center gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="error-message flex items-center gap-3 rounded-lg border border-red-200 bg-red-50 p-4">
           <AlertCircle size={18} />
           <span>
             Could not load student information. Check the browser
@@ -347,49 +347,49 @@ const StudentProfiles = () => {
 
       {/* SUMMARY */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border bg-white p-5">
+        <div className="card">
           <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-blue-50 p-3 text-blue-600">
+            <div className="rounded-lg bg-brand-primary/10 p-3 text-brand-primary">
               <Users size={22} />
             </div>
 
             <div>
-              <p className="text-sm text-gray-500">Total Students</p>
-              <p className="text-2xl font-bold text-gray-900">
+              <p className="text-sm text-brand-muted">Total Students</p>
+              <p className="text-2xl font-bold text-brand-dark">
                 {enrolledStudents.length}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border bg-white p-5">
+        <div className="card">
           <div className="flex items-center gap-3">
-            <div className="rounded-lg bg-green-50 p-3 text-green-600">
+            <div className="rounded-lg bg-emerald-50 p-3 text-emerald-600">
               <GraduationCap size={22} />
             </div>
 
             <div>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-brand-muted">
                 Currently Enrolled
               </p>
-              <p className="text-2xl font-bold text-gray-900">
+              <p className="text-2xl font-bold text-brand-dark">
                 {activeStudents}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="rounded-xl border bg-white p-5">
+        <div className="card">
           <div className="flex items-center gap-3">
             <div className="rounded-lg bg-purple-50 p-3 text-purple-600">
               <CalendarDays size={22} />
             </div>
 
             <div>
-              <p className="text-sm text-gray-500">
+              <p className="text-sm text-brand-muted">
                 Total Enrollment Records
               </p>
-              <p className="text-2xl font-bold text-gray-900">
+              <p className="text-2xl font-bold text-brand-dark">
                 {totalEnrollments}
               </p>
             </div>
@@ -402,7 +402,7 @@ const StudentProfiles = () => {
         <div className="relative flex-1">
           <Search
             size={18}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
           />
 
           <input
@@ -410,14 +410,14 @@ const StudentProfiles = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search student, ID, class, batch or guardian..."
-            className="w-full rounded-lg border border-gray-300 py-2.5 pl-10 pr-4 text-sm outline-none focus:border-blue-500"
+            className="input pl-10 pr-4"
           />
         </div>
 
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm outline-none focus:border-blue-500"
+          className="select sm:w-56"
         >
           <option value="all">All Students</option>
           <option value="active">Currently Enrolled</option>
@@ -426,14 +426,14 @@ const StudentProfiles = () => {
       </div>
 
       {/* STUDENT TABLE */}
-      <div className="overflow-hidden rounded-xl border bg-white">
-        <div className="flex items-center justify-between border-b px-5 py-4">
+      <div className="card overflow-hidden p-0">
+        <div className="card-header mb-0 border-b border-brand-border px-5 py-4">
           <div>
-            <h2 className="font-semibold text-gray-900">
+            <h2 className="section-title mb-0">
               Student List
             </h2>
 
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="page-description mt-1 text-xs">
               Showing {filteredStudents.length} of{" "}
               {enrolledStudents.length} students
             </p>
@@ -441,63 +441,63 @@ const StudentProfiles = () => {
         </div>
 
         {loading ? (
-          <div className="flex items-center justify-center gap-3 p-12 text-sm text-gray-500">
+          <div className="empty-state flex items-center justify-center gap-3 text-sm">
             <RefreshCw size={18} className="animate-spin" />
             Loading student records...
           </div>
         ) : filteredStudents.length === 0 ? (
-          <div className="p-12 text-center">
+          <div className="empty-state">
             <Users
               size={36}
-              className="mx-auto mb-3 text-gray-300"
+              className="mx-auto mb-3 text-brand-muted/50"
             />
 
-            <p className="font-medium text-gray-700">
+            <p className="font-medium text-foreground">
               No enrolled students found
             </p>
 
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-brand-muted">
               Students will appear here after they are enrolled
               into a batch.
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+          <div className="table-container rounded-none border-0">
+            <table className="table">
+              <thead className="text-xs uppercase">
                 <tr>
-                  <th className="px-5 py-3">Student</th>
-                  <th className="px-5 py-3">Student ID</th>
-                  <th className="px-5 py-3">Current Class / Batch</th>
-                  <th className="px-5 py-3">Guardian</th>
-                  <th className="px-5 py-3">Phone</th>
-                  <th className="px-5 py-3">Admission Date</th>
-                  <th className="px-5 py-3">Status</th>
-                  <th className="px-5 py-3 text-center">Actions</th>
+                  <th>Student</th>
+                  <th>Student ID</th>
+                  <th>Current Class / Batch</th>
+                  <th>Guardian</th>
+                  <th>Phone</th>
+                  <th>Admission Date</th>
+                  <th>Status</th>
+                  <th className="text-center">Actions</th>
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-brand-border">
                 {filteredStudents.map((student) => {
                   const isExpanded = expandedStudent === student.id;
                   const enrollment = student.currentEnrollment;
 
                   return (
                     <React.Fragment key={student.id}>
-                      <tr className="hover:bg-gray-50">
+                      <tr className="hover:bg-brand-bg">
                         {/* STUDENT */}
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-primary/10 text-brand-primary">
                               <User size={19} />
                             </div>
 
                             <div>
-                              <p className="font-medium text-gray-900">
+                              <p className="font-medium text-brand-dark">
                                 {student.name}
                               </p>
 
-                              <p className="text-xs capitalize text-gray-500">
+                              <p className="text-xs capitalize text-brand-muted">
                                 {student.gender}
                               </p>
                             </div>
@@ -505,7 +505,7 @@ const StudentProfiles = () => {
                         </td>
 
                         {/* STUDENT ID */}
-                        <td className="px-5 py-4 font-medium text-gray-700">
+                        <td className="px-5 py-4 font-medium text-foreground">
                           {student.studentCode}
                         </td>
 
@@ -513,39 +513,39 @@ const StudentProfiles = () => {
                         <td className="px-5 py-4">
                           {enrollment ? (
                             <div className="min-w-[150px]">
-                              <p className="font-semibold text-gray-800">
+                              <p className="font-semibold text-foreground">
                                 {enrollment.className}
                               </p>
 
-                              <p className="mt-1 text-xs text-gray-500">
+                              <p className="mt-1 text-xs text-brand-muted">
                                 {enrollment.batchName}
                               </p>
                             </div>
                           ) : (
-                            <span className="text-gray-400">
+                            <span className="text-brand-muted">
                               No batch assigned
                             </span>
                           )}
                         </td>
 
                         {/* GUARDIAN */}
-                        <td className="px-5 py-4 text-gray-600">
+                        <td className="px-5 py-4 text-brand-muted">
                           {student.guardianName}
                         </td>
 
                         {/* PHONE */}
-                        <td className="px-5 py-4 text-gray-600">
+                        <td className="px-5 py-4 text-brand-muted">
                           <div className="flex items-center gap-2">
                             <Phone
                               size={14}
-                              className="text-gray-400"
+                              className="text-brand-muted"
                             />
                             {student.guardianPhone}
                           </div>
                         </td>
 
                         {/* ADMISSION DATE */}
-                        <td className="px-5 py-4 text-gray-600">
+                        <td className="px-5 py-4 text-brand-muted">
                           {formatDate(enrollment?.admissionDate)}
                         </td>
 
@@ -556,7 +556,7 @@ const StudentProfiles = () => {
                               className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium capitalize ${
                                 student.hasActiveEnrollment
                                   ? "bg-green-50 text-green-700"
-                                  : "bg-gray-100 text-gray-600"
+                                  : "bg-brand-bg text-brand-muted"
                               }`}
                             >
                               {student.hasActiveEnrollment
@@ -564,7 +564,7 @@ const StudentProfiles = () => {
                                 : enrollment.status}
                             </span>
                           ) : (
-                            <span className="text-xs text-gray-400">
+                            <span className="text-xs text-brand-muted">
                               Unknown
                             </span>
                           )}
@@ -577,7 +577,7 @@ const StudentProfiles = () => {
                               onClick={() =>
                                 openStudentProfile(student.id)
                               }
-                              className="rounded-lg p-2 text-blue-600 hover:bg-blue-50"
+                              className="rounded-lg p-2 text-brand-primary hover:bg-brand-primary/10"
                               title="View student profile"
                             >
                               <UserRound size={18} />
@@ -588,7 +588,7 @@ const StudentProfiles = () => {
                                 onClick={() =>
                                   openBatch(enrollment.batchId)
                                 }
-                                className="rounded-lg p-2 text-gray-600 hover:bg-gray-100"
+                                className="rounded-lg p-2 text-brand-muted hover:bg-brand-bg"
                                 title="Manage current/latest batch"
                               >
                                 <ExternalLink size={18} />
@@ -599,7 +599,7 @@ const StudentProfiles = () => {
                               onClick={() =>
                                 toggleStudentDetails(student.id)
                               }
-                              className="rounded-lg p-2 text-gray-600 hover:bg-gray-100"
+                              className="rounded-lg p-2 text-brand-muted hover:bg-brand-bg"
                               title="Show more information"
                             >
                               <Eye size={18} />
@@ -610,15 +610,15 @@ const StudentProfiles = () => {
 
                       {/* EXPANDED DETAILS */}
                       {isExpanded && (
-                        <tr className="bg-gray-50">
+                        <tr className="bg-brand-bg">
                           <td colSpan={8} className="px-5 py-4">
                             <div className="grid gap-5 md:grid-cols-2">
                               <div>
-                                <h3 className="mb-3 text-sm font-semibold text-gray-800">
+                                <h3 className="mb-3 text-sm font-semibold text-foreground">
                                   Student Information
                                 </h3>
 
-                                <div className="space-y-2 text-sm text-gray-600">
+                                <div className="space-y-2 text-sm text-brand-muted">
                                   <p>
                                     <strong>Address:</strong>{" "}
                                     {student.address}
@@ -639,32 +639,32 @@ const StudentProfiles = () => {
                               </div>
 
                               <div>
-                                <h3 className="mb-3 text-sm font-semibold text-gray-800">
+                                <h3 className="mb-3 text-sm font-semibold text-foreground">
                                   Current / Latest Enrollment
                                 </h3>
 
                                 {enrollment ? (
-                                  <div className="rounded-lg border bg-white p-4">
-                                    <p className="font-semibold text-gray-900">
+                                  <div className="rounded-lg border bg-brand-card p-4">
+                                    <p className="font-semibold text-brand-dark">
                                       {enrollment.className}
                                     </p>
 
-                                    <p className="mt-1 text-sm text-gray-600">
+                                    <p className="mt-1 text-sm text-brand-muted">
                                       {enrollment.batchName}
                                     </p>
 
-                                    <p className="mt-2 text-xs text-gray-500">
+                                    <p className="mt-2 text-xs text-brand-muted">
                                       Batch Code: {enrollment.batchCode}
                                     </p>
 
-                                    <p className="mt-1 text-xs text-gray-500">
+                                    <p className="mt-1 text-xs text-brand-muted">
                                       Admission Date:{" "}
                                       {formatDate(
                                         enrollment.admissionDate
                                       )}
                                     </p>
 
-                                    <p className="mt-1 text-xs text-gray-500">
+                                    <p className="mt-1 text-xs text-brand-muted">
                                       Enrollment Status:{" "}
                                       <span className="capitalize">
                                         {enrollment.status}
@@ -676,14 +676,14 @@ const StudentProfiles = () => {
                                         onClick={() =>
                                           openBatch(enrollment.batchId)
                                         }
-                                        className="mt-3 rounded-lg border px-3 py-2 text-xs font-medium text-blue-700 hover:bg-blue-50"
+                                        className="mt-3 rounded-lg border px-3 py-2 text-xs font-medium text-brand-primary hover:bg-brand-primary/10"
                                       >
                                         Manage Batch
                                       </button>
                                     )}
                                   </div>
                                 ) : (
-                                  <p className="text-sm text-gray-500">
+                                  <p className="text-sm text-brand-muted">
                                     No enrollment record available.
                                   </p>
                                 )}

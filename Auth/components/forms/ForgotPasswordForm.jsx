@@ -66,16 +66,16 @@ const ForgotPasswordForm = () => {
   };
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+    <div className="card w-full max-w-md">
 
       {/* Header */}
 
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-zinc-900">
+        <h1 className="page-title">
           Reset password
         </h1>
 
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="page-description">
           Enter your email and we'll send you a
           password reset link.
         </p>
@@ -84,7 +84,7 @@ const ForgotPasswordForm = () => {
       {/* Error */}
 
       {error && (
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+        <div className="error-message mb-4 rounded-lg border border-red-200 bg-red-50 p-3">
           {error}
         </div>
       )}
@@ -92,7 +92,7 @@ const ForgotPasswordForm = () => {
       {/* Success */}
 
       {success && (
-        <div className="mb-4 rounded-lg border border-green-200 bg-green-50 p-3 text-sm text-green-700">
+        <div className="success-message mb-4 rounded-lg border border-emerald-200 bg-emerald-50 p-3">
           {success}
         </div>
       )}
@@ -103,10 +103,10 @@ const ForgotPasswordForm = () => {
         onSubmit={handleSubmit(onSubmit)}
         className="space-y-4"
       >
-        <div>
+        <div className="form-group">
           <label
             htmlFor="email"
-            className="mb-1.5 block text-sm font-medium text-zinc-700"
+            className="form-label"
           >
             Email
           </label>
@@ -119,15 +119,15 @@ const ForgotPasswordForm = () => {
             {...register("email", {
               required: "Email is required",
             })}
-            className={`w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2 ${
+            className={`input ${
               errors.email
-                ? "border-red-300 focus:border-red-500 focus:ring-red-100"
-                : "border-zinc-300 focus:border-blue-500 focus:ring-blue-100"
+                ? "border-red-300 focus:border-red-500"
+                : ""
             }`}
           />
 
           {errors.email && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className="error-message text-xs">
               {errors.email.message}
             </p>
           )}
@@ -136,7 +136,7 @@ const ForgotPasswordForm = () => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn btn-primary w-full"
         >
           {isSubmitting
             ? "Sending..."
@@ -149,7 +149,7 @@ const ForgotPasswordForm = () => {
       <div className="mt-5 text-center">
         <Link
           href="/login"
-          className="text-sm font-medium text-blue-600 hover:text-blue-700"
+          className="text-sm font-medium text-brand-primary hover:underline"
         >
           ← Back to login
         </Link>

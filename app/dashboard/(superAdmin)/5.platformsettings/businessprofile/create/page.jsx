@@ -51,27 +51,27 @@ const Create = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-4 sm:p-6">
+    <div className="min-h-screen bg-brand-bg p-4 sm:p-6">
       <div className="mx-auto max-w-5xl space-y-6">
         <div>
           <Link
             href={BASE_PATH}
-            className="mb-4 inline-flex items-center gap-2 text-xs font-medium text-gray-500 transition hover:text-gray-900"
+            className="mb-4 inline-flex items-center gap-2 text-xs font-medium text-brand-muted transition hover:text-brand-dark"
           >
             <ArrowLeft size={15} />
             Back to Institution Profile
           </Link>
 
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-gray-900 p-3 text-white">
+            <div className="rounded-xl bg-brand-dark p-3 text-white">
               <GraduationCap size={22} />
             </div>
 
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-gray-900">
+              <h1 className="text-xl font-bold tracking-tight text-brand-dark">
                 {isEditing ? "Edit Institution" : "Register Institution"}
               </h1>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-brand-muted">
                 {isEditing
                   ? "Update your institution's organizational profile on LearnDesk."
                   : "Create your institution's organizational profile on LearnDesk."}
@@ -80,9 +80,9 @@ const Create = () => {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+        <div className="rounded-2xl border border-brand-border bg-brand-card p-5 shadow-sm sm:p-8">
           {loading ? (
-            <div className="flex items-center gap-2 text-sm text-gray-500">
+            <div className="flex items-center gap-2 text-sm text-brand-muted">
               <Loader2 size={18} className="animate-spin" />
               Loading institution profile...
             </div>

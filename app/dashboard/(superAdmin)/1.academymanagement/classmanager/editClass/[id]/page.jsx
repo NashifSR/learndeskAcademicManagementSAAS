@@ -146,9 +146,9 @@ const EditClass = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-50">
-        <Loader2 className="h-6 w-6 animate-spin text-zinc-500" />
-        <span className="ml-2 text-xs text-zinc-500">
+      <div className="flex min-h-screen items-center justify-center bg-brand-bg">
+        <Loader2 className="h-6 w-6 animate-spin text-brand-muted" />
+        <span className="ml-2 text-xs text-brand-muted">
           Loading class information...
         </span>
       </div>
@@ -157,21 +157,21 @@ const EditClass = () => {
 
   if (error || !classAsset) {
     return (
-      <div className="min-h-screen bg-zinc-50 p-6">
-        <div className="mx-auto max-w-3xl rounded-xl border border-zinc-200 bg-white p-6">
+      <div className="min-h-screen bg-brand-bg p-6">
+        <div className="mx-auto max-w-3xl rounded-xl border border-brand-border bg-brand-card p-6">
           <div className="flex items-center gap-2 text-sm font-semibold text-red-700">
             <AlertCircle size={18} />
             {error ? "Could not load class." : "Class not found."}
           </div>
 
-          <p className="mt-2 text-xs text-zinc-500">
+          <p className="mt-2 text-xs text-brand-muted">
             {error?.message || "The requested class may have been deleted."}
           </p>
 
           <button
             type="button"
             onClick={() => router.back()}
-            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white"
+            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand-dark px-4 py-2 text-xs font-semibold text-white"
           >
             <ArrowLeft size={14} />
             Go Back
@@ -182,28 +182,28 @@ const EditClass = () => {
   }
 
   return (
-    <div className="mx-auto min-h-screen max-w-5xl space-y-6 bg-zinc-50 p-6">
-      <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+    <div className="mx-auto min-h-screen max-w-5xl space-y-6 bg-brand-bg p-6">
+      <div className="rounded-xl border border-brand-border bg-brand-card p-6 shadow-sm">
         <button
           type="button"
           onClick={() => router.back()}
-          className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-zinc-500 transition hover:text-zinc-950"
+          className="mb-4 inline-flex items-center gap-2 text-xs font-semibold text-brand-muted transition hover:text-brand-dark"
         >
           <ArrowLeft size={16} />
           Back
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-dark text-white">
             <School size={20} />
           </div>
 
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
+            <h1 className="text-xl font-bold tracking-tight text-brand-dark sm:text-2xl">
               Edit Class
             </h1>
 
-            <p className="mt-0.5 text-xs text-zinc-500">
+            <p className="mt-0.5 text-xs text-brand-muted">
               Update class details and fee structure for{" "}
               {classData.title || "this class"}.
             </p>
@@ -211,12 +211,12 @@ const EditClass = () => {
         </div>
       </div>
 
-      <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-1 text-sm font-bold text-zinc-900">
+      <div className="rounded-xl border border-brand-border bg-brand-card p-6 shadow-sm">
+        <h2 className="mb-1 text-sm font-bold text-brand-dark">
           Class Details & Fee Structure
         </h2>
 
-        <p className="mb-5 text-xs text-zinc-500">
+        <p className="mb-5 text-xs text-brand-muted">
           Make your changes and save the updated class information.
         </p>
 

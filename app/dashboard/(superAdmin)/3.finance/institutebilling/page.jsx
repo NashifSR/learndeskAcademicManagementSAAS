@@ -150,13 +150,13 @@ const getPeriodRange = (period) => {
 
 const EmptyState = ({ icon: Icon, title, description }) => (
   <div className="flex flex-col items-center justify-center py-10 text-center">
-    <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-100 text-slate-400">
+    <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-bg text-brand-muted">
       <Icon size={22} />
     </div>
 
-    <h4 className="text-sm font-semibold text-slate-700">{title}</h4>
+    <h4 className="text-sm font-semibold text-foreground">{title}</h4>
 
-    <p className="mt-1 max-w-xs text-xs leading-5 text-slate-400">
+    <p className="mt-1 max-w-xs text-xs leading-5 text-brand-muted">
       {description}
     </p>
   </div>
@@ -478,8 +478,8 @@ const InstituteBilling = () => {
       accent: "text-orange-600",
     },
     blue: {
-      icon: "bg-blue-50 text-blue-600",
-      accent: "text-blue-600",
+      icon: "bg-brand-primary/10 text-brand-primary",
+      accent: "text-brand-primary",
     },
     violet: {
       icon: "bg-violet-50 text-violet-600",
@@ -490,8 +490,8 @@ const InstituteBilling = () => {
       accent: "text-rose-600",
     },
     slate: {
-      icon: "bg-slate-100 text-slate-600",
-      accent: "text-slate-600",
+      icon: "bg-brand-bg text-brand-muted",
+      accent: "text-brand-muted",
     },
   };
 
@@ -547,36 +547,36 @@ const InstituteBilling = () => {
   // ----------------------------------------------------------
 
   return (
-    <div className="min-h-screen bg-slate-50/70 p-4 sm:p-6 lg:p-8">
+    <div className="page-container min-h-screen bg-brand-bg lg:p-8">
       <div className="mx-auto max-w-[1600px] space-y-6">
 
         {/* HEADER */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="page-header mb-0">
           <div>
-            <div className="mb-1 flex items-center gap-2 text-sm text-slate-500">
+            <div className="mb-1 flex items-center gap-2 text-sm text-brand-muted">
               <Wallet size={16} />
               Institute Management
               <ChevronRight size={14} />
               Financial Management
             </div>
 
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="page-title sm:text-3xl">
               Financial Dashboard
             </h1>
 
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="page-description">
               Monitor institutional collections, expenses and financial activity.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2">
-              <CalendarDays size={16} className="text-slate-500" />
+            <div className="flex items-center gap-2 rounded-lg border border-brand-border bg-brand-card px-3 min-h-[42px]">
+              <CalendarDays size={16} className="text-brand-muted" />
 
               <select
                 value={period}
                 onChange={(e) => setPeriod(e.target.value)}
-                className="bg-transparent text-sm font-medium text-slate-700 outline-none"
+                className="bg-transparent text-sm font-medium text-foreground outline-none"
               >
                 <option value="this_month">This month</option>
                 <option value="last_month">Last month</option>
@@ -590,7 +590,7 @@ const InstituteBilling = () => {
               type="button"
               onClick={refreshPayments}
               disabled={loading || !refreshPayments}
-              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:opacity-50"
+              className="btn btn-secondary"
             >
               <RefreshCw
                 size={16}
@@ -603,7 +603,7 @@ const InstituteBilling = () => {
               type="button"
               onClick={exportPayments}
               disabled={!periodPayments.length}
-              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn btn-primary"
             >
               <Download size={16} />
               Export Collections
@@ -613,7 +613,7 @@ const InstituteBilling = () => {
 
         {/* ERROR */}
         {paymentsError && (
-          <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          <div className="error-message rounded-xl border border-red-200 bg-red-50 p-4">
             Unable to load payment records. Please refresh or check your connection.
           </div>
         )}
@@ -627,23 +627,23 @@ const InstituteBilling = () => {
             return (
               <div
                 key={card.title}
-                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"
+                className="rounded-2xl border border-brand-border bg-brand-card p-5 shadow-sm"
               >
                 <div className="flex items-start justify-between">
                   <div>
-                    <p className="text-sm font-medium text-slate-500">
+                    <p className="text-sm font-medium text-brand-muted">
                       {card.title}
                     </p>
 
-                    <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900">
+                    <h2 className="mt-3 text-2xl font-bold tracking-tight text-brand-dark">
                       {loading ? (
-                        <span className="text-slate-300">Loading...</span>
+                        <span className="text-brand-muted/50">Loading...</span>
                       ) : (
                         formatCurrency(card.value)
                       )}
                     </h2>
 
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-brand-muted">
                       {card.description}
                     </p>
                   </div>
@@ -661,26 +661,26 @@ const InstituteBilling = () => {
         <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
 
           {/* COLLECTIONS CHART */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm xl:col-span-2">
+          <div className="rounded-2xl border border-brand-border bg-brand-card p-5 shadow-sm xl:col-span-2">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="font-semibold text-slate-900">
+                <h3 className="font-semibold text-brand-dark">
                   Student Collections
                 </h3>
 
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-brand-muted">
                   Recorded fee payments over time
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-slate-500">
+              <div className="flex items-center gap-2 text-xs text-brand-muted">
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
                 Collections
               </div>
             </div>
 
             {loading ? (
-              <div className="flex h-64 items-center justify-center text-slate-400">
+              <div className="flex h-64 items-center justify-center text-brand-muted">
                 <Loader2 className="animate-spin" size={24} />
               </div>
             ) : periodPayments.length > 0 ? (
@@ -696,7 +696,7 @@ const InstituteBilling = () => {
                       key={`${item.label}-${index}`}
                       className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2"
                     >
-                      <span className="text-[10px] font-medium text-slate-500">
+                      <span className="text-[10px] font-medium text-brand-muted">
                         {item.amount > 0
                           ? formatCurrency(item.amount)
                           : ""}
@@ -710,7 +710,7 @@ const InstituteBilling = () => {
                         />
                       </div>
 
-                      <span className="text-[10px] text-slate-500">
+                      <span className="text-[10px] text-brand-muted">
                         {item.label}
                       </span>
                     </div>
@@ -727,48 +727,48 @@ const InstituteBilling = () => {
           </div>
 
           {/* FINANCIAL HEALTH */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <h3 className="font-semibold text-slate-900">
+          <div className="rounded-2xl border border-brand-border bg-brand-card p-5 shadow-sm">
+            <h3 className="font-semibold text-brand-dark">
               Financial Health
             </h3>
 
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-brand-muted">
               Overview of institutional finances
             </p>
 
             <div className="mt-5 space-y-4">
-              <div className="rounded-xl bg-slate-50 p-4">
-                <div className="flex items-center gap-2 text-sm font-medium text-slate-700">
+              <div className="rounded-xl bg-brand-bg p-4">
+                <div className="flex items-center gap-2 text-sm font-medium text-foreground">
                   <CircleAlert size={17} className="text-amber-500" />
                   Outstanding Collections
                 </div>
 
-                <p className="mt-2 text-2xl font-bold text-slate-900">
+                <p className="mt-2 text-2xl font-bold text-brand-dark">
                   —
                 </p>
 
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-brand-muted">
                   Requires assigned student fees and adjustments
                 </p>
               </div>
 
-              <div className="rounded-xl bg-slate-50 p-4">
-                <div className="flex items-center gap-2 text-sm font-medium text-slate-700">
-                  <Users size={17} className="text-blue-500" />
+              <div className="rounded-xl bg-brand-bg p-4">
+                <div className="flex items-center gap-2 text-sm font-medium text-foreground">
+                  <Users size={17} className="text-brand-primary" />
                   Students With Outstanding Dues
                 </div>
 
-                <p className="mt-2 text-2xl font-bold text-slate-900">
+                <p className="mt-2 text-2xl font-bold text-brand-dark">
                   —
                 </p>
 
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-brand-muted">
                   Not yet calculated from fee assignments
                 </p>
               </div>
 
-              <div className="rounded-xl border border-dashed border-slate-200 p-4 text-center">
-                <p className="text-xs leading-5 text-slate-500">
+              <div className="rounded-xl border border-dashed border-brand-border p-4 text-center">
+                <p className="text-xs leading-5 text-brand-muted">
                   Collection rate and outstanding balances will be calculated
                   after fee assignments are connected.
                 </p>
@@ -781,14 +781,14 @@ const InstituteBilling = () => {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
 
           {/* PAYMENT METHOD BREAKDOWN */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-brand-border bg-brand-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-semibold text-slate-900">
+                <h3 className="font-semibold text-brand-dark">
                   Collection Breakdown
                 </h3>
 
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-brand-muted">
                   Collections grouped by payment method
                 </p>
               </div>
@@ -810,21 +810,21 @@ const InstituteBilling = () => {
                     <div key={item.name}>
                       <div className="mb-1 flex items-center justify-between gap-3">
                         <div>
-                          <p className="text-sm font-medium text-slate-700">
+                          <p className="text-sm font-medium text-foreground">
                             {item.name}
                           </p>
 
-                          <p className="text-xs text-slate-400">
+                          <p className="text-xs text-brand-muted">
                             {item.count} payment(s)
                           </p>
                         </div>
 
-                        <p className="text-sm font-semibold text-slate-900">
+                        <p className="text-sm font-semibold text-brand-dark">
                           {formatCurrency(item.amount)}
                         </p>
                       </div>
 
-                      <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-2 overflow-hidden rounded-full bg-brand-bg">
                         <div
                           className="h-full rounded-full bg-emerald-500"
                           style={{ width: `${percentage}%` }}
@@ -844,14 +844,14 @@ const InstituteBilling = () => {
           </div>
 
           {/* EXPENSE BREAKDOWN */}
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-brand-border bg-brand-card p-5 shadow-sm">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="font-semibold text-slate-900">
+                <h3 className="font-semibold text-brand-dark">
                   Expense Breakdown
                 </h3>
 
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-brand-muted">
                   Institutional spending by category
                 </p>
               </div>
@@ -872,11 +872,11 @@ const InstituteBilling = () => {
         {/* MANAGEMENT MODULES */}
         <div>
           <div className="mb-4">
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-brand-dark">
               Financial Management
             </h3>
 
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-brand-muted">
               Manage all financial operations of your institution.
             </p>
           </div>
@@ -889,7 +889,7 @@ const InstituteBilling = () => {
               return (
                 <div
                   key={section.title}
-                  className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md"
+                  className="group rounded-2xl border border-brand-border bg-brand-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand-border hover:shadow-md"
                 >
                   <div className="flex items-start justify-between">
                     <div className={`rounded-xl p-3 ${colors.icon}`}>
@@ -898,15 +898,15 @@ const InstituteBilling = () => {
 
                     <ChevronRight
                       size={18}
-                      className="text-slate-300 transition group-hover:translate-x-1 group-hover:text-slate-600"
+                      className="text-brand-muted/50 transition group-hover:translate-x-1 group-hover:text-brand-muted"
                     />
                   </div>
 
-                  <h4 className="mt-4 font-semibold text-slate-900">
+                  <h4 className="mt-4 font-semibold text-brand-dark">
                     {section.title}
                   </h4>
 
-                  <p className="mt-1 text-sm leading-6 text-slate-500">
+                  <p className="mt-1 text-sm leading-6 text-brand-muted">
                     {section.description}
                   </p>
                 </div>
@@ -916,14 +916,14 @@ const InstituteBilling = () => {
         </div>
 
         {/* RECENT TRANSACTIONS */}
-        <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-5">
+        <div className="rounded-2xl border border-brand-border bg-brand-card shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-brand-border p-5">
             <div>
-              <h3 className="font-semibold text-slate-900">
+              <h3 className="font-semibold text-brand-dark">
                 Recent Student Payments
               </h3>
 
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-brand-muted">
                 Payments recorded from student profiles
               </p>
             </div>
@@ -934,13 +934,13 @@ const InstituteBilling = () => {
           </div>
 
           {loading ? (
-            <div className="flex items-center justify-center py-12 text-slate-400">
+            <div className="flex items-center justify-center py-12 text-brand-muted">
               <Loader2 className="animate-spin" size={24} />
             </div>
           ) : financialData.transactions.length > 0 ? (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[750px] text-left">
-                <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <thead className="bg-brand-bg text-xs uppercase tracking-wide text-brand-muted">
                   <tr>
                     <th className="px-5 py-3 font-medium">Student</th>
                     <th className="px-5 py-3 font-medium">Date</th>
@@ -951,7 +951,7 @@ const InstituteBilling = () => {
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-slate-100">
+                <tbody className="divide-y divide-brand-border">
                   {financialData.transactions.slice(0, 20).map((payment) => {
                     const proofUrl =
                       typeof payment.proof === "string"
@@ -964,29 +964,29 @@ const InstituteBilling = () => {
                     return (
                       <tr
                         key={payment.id}
-                        className="transition hover:bg-slate-50"
+                        className="transition hover:bg-brand-bg"
                       >
                         <td className="px-5 py-4">
-                          <p className="text-sm font-semibold text-slate-800">
+                          <p className="text-sm font-semibold text-foreground">
                             {payment.studentName}
                           </p>
 
-                          <p className="mt-0.5 text-xs text-slate-400">
+                          <p className="mt-0.5 text-xs text-brand-muted">
                             {payment.studentId || "No student ID"}
                           </p>
                         </td>
 
-                        <td className="px-5 py-4 text-sm text-slate-600">
+                        <td className="px-5 py-4 text-sm text-brand-muted">
                           {formatDate(payment.paymentDate)}
                         </td>
 
                         <td className="px-5 py-4">
-                          <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                          <span className="rounded-lg bg-brand-bg px-2.5 py-1 text-xs font-medium text-brand-muted">
                             {formatPaymentMethod(payment.paymentMethod)}
                           </span>
                         </td>
 
-                        <td className="max-w-[200px] truncate px-5 py-4 text-sm text-slate-500">
+                        <td className="max-w-[200px] truncate px-5 py-4 text-sm text-brand-muted">
                           {payment.note || "—"}
                         </td>
 
@@ -1000,13 +1000,13 @@ const InstituteBilling = () => {
                               href={proofUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-800"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-brand-primary hover:text-brand-primary/80"
                             >
                               View
                               <ExternalLink size={13} />
                             </a>
                           ) : (
-                            <span className="text-xs text-slate-300">
+                            <span className="text-xs text-brand-muted/50">
                               —
                             </span>
                           )}
@@ -1018,7 +1018,7 @@ const InstituteBilling = () => {
               </table>
 
               {financialData.transactions.length > 20 && (
-                <div className="border-t border-slate-100 px-5 py-3 text-center text-xs text-slate-400">
+                <div className="border-t border-brand-border px-5 py-3 text-center text-xs text-brand-muted">
                   Showing the latest 20 of {financialData.transactions.length} payments.
                   Export the collection report to view all payments in this period.
                 </div>

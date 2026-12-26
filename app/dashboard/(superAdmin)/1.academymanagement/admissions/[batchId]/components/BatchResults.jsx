@@ -466,9 +466,9 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center rounded-xl border border-zinc-200 bg-white p-10">
-        <Loader2 className="mr-2 h-5 w-5 animate-spin text-zinc-500" />
-        <span className="text-sm text-zinc-500">
+      <div className="flex items-center justify-center rounded-xl border border-brand-border bg-brand-card p-10">
+        <Loader2 className="mr-2 h-5 w-5 animate-spin text-brand-muted" />
+        <span className="text-sm text-brand-muted">
           Loading batch results...
         </span>
       </div>
@@ -484,22 +484,22 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
   }
 
   return (
-    <div className="space-y-5 rounded-xl border border-zinc-200 bg-white p-5">
+    <div className="space-y-5 rounded-xl border border-brand-border bg-brand-card p-5">
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <div className="flex items-center gap-2">
-            <ClipboardList className="h-5 w-5 text-zinc-600" />
-            <h2 className="text-lg font-semibold text-zinc-800">
+            <ClipboardList className="h-5 w-5 text-brand-muted" />
+            <h2 className="text-lg font-semibold text-foreground">
               Results
             </h2>
           </div>
 
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-brand-muted">
             Manage assessments and student marks for {batchName}.
           </p>
 
-          <p className="mt-1 text-xs text-zinc-400">
+          <p className="mt-1 text-xs text-brand-muted">
             {enrolledStudents.length} enrolled students · {assessments.length} assessments
           </p>
         </div>
@@ -509,7 +509,7 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
             type="button"
             onClick={handleSaveAllMarks}
             disabled={savingAllMarks || pendingMarkChanges.length === 0}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-dark px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {savingAllMarks ? (
               <Loader2 size={16} className="animate-spin" />
@@ -528,7 +528,7 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
               setMessage("");
               setShowAddAssessment(true);
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100"
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-brand-border bg-brand-card px-4 py-2.5 text-sm font-medium text-foreground transition hover:bg-brand-bg"
           >
             <Plus size={16} />
             Add Assessment
@@ -553,17 +553,17 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
       {showAddAssessment && (
         <form
           onSubmit={handleAddAssessment}
-          className="rounded-xl border border-zinc-200 bg-zinc-50 p-4"
+          className="rounded-xl border border-brand-border bg-brand-bg p-4"
         >
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-semibold text-zinc-800">
+            <h3 className="font-semibold text-foreground">
               New Assessment
             </h3>
 
             <button
               type="button"
               onClick={() => setShowAddAssessment(false)}
-              className="rounded-lg p-1 text-zinc-500 hover:bg-zinc-200"
+              className="rounded-lg p-1 text-brand-muted hover:bg-brand-border"
             >
               <X size={18} />
             </button>
@@ -571,7 +571,7 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-600">
+              <label className="mb-1 block text-xs font-medium text-brand-muted">
                 Assessment Name *
               </label>
               <input
@@ -585,12 +585,12 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
                   }))
                 }
                 placeholder="e.g. Class Test 1"
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-500"
+                className="w-full rounded-lg border border-brand-border bg-brand-card px-3 py-2 text-sm outline-none focus:border-brand-primary"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-600">
+              <label className="mb-1 block text-xs font-medium text-brand-muted">
                 Full Marks *
               </label>
               <input
@@ -606,12 +606,12 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
                   }))
                 }
                 placeholder="20"
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-500"
+                className="w-full rounded-lg border border-brand-border bg-brand-card px-3 py-2 text-sm outline-none focus:border-brand-primary"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-600">
+              <label className="mb-1 block text-xs font-medium text-brand-muted">
                 Date
               </label>
               <input
@@ -623,12 +623,12 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
                     date: e.target.value,
                   }))
                 }
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-500"
+                className="w-full rounded-lg border border-brand-border bg-brand-card px-3 py-2 text-sm outline-none focus:border-brand-primary"
               />
             </div>
 
             <div>
-              <label className="mb-1 block text-xs font-medium text-zinc-600">
+              <label className="mb-1 block text-xs font-medium text-brand-muted">
                 Category
               </label>
               <select
@@ -639,7 +639,7 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
                     category: e.target.value,
                   }))
                 }
-                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm outline-none focus:border-zinc-500"
+                className="w-full rounded-lg border border-brand-border bg-brand-card px-3 py-2 text-sm outline-none focus:border-brand-primary"
               >
                 <option>Class Test</option>
                 <option>Quiz</option>
@@ -657,7 +657,7 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
             <button
               type="button"
               onClick={() => setShowAddAssessment(false)}
-              className="rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm text-zinc-700 hover:bg-zinc-100"
+              className="rounded-lg border border-brand-border bg-brand-card px-4 py-2 text-sm text-foreground hover:bg-brand-bg"
             >
               Cancel
             </button>
@@ -665,7 +665,7 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
             <button
               type="submit"
               disabled={savingAssessment}
-              className="inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-brand-dark px-4 py-2 text-sm font-medium text-white hover:bg-zinc-700 disabled:opacity-50"
             >
               {savingAssessment && (
                 <Loader2 size={15} className="animate-spin" />
@@ -678,30 +678,30 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
 
       {/* Results Table */}
       {enrolledStudents.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-zinc-300 py-10 text-center">
-          <p className="text-sm font-medium text-zinc-700">
+        <div className="rounded-lg border border-dashed border-brand-border py-10 text-center">
+          <p className="text-sm font-medium text-foreground">
             No enrolled students found.
           </p>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-brand-muted">
             Students with active enrollments in this batch will appear here.
           </p>
         </div>
       ) : assessments.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-zinc-300 py-10 text-center">
-          <ClipboardList className="mx-auto mb-2 h-8 w-8 text-zinc-400" />
-          <p className="text-sm font-medium text-zinc-700">
+        <div className="rounded-lg border border-dashed border-brand-border py-10 text-center">
+          <ClipboardList className="mx-auto mb-2 h-8 w-8 text-brand-muted" />
+          <p className="text-sm font-medium text-foreground">
             No assessments created yet.
           </p>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-brand-muted">
             Create your first assessment to start entering marks.
           </p>
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-lg border border-zinc-200">
+        <div className="overflow-x-auto rounded-lg border border-brand-border">
           <table className="w-full min-w-max text-left text-sm">
-            <thead className="bg-zinc-50">
+            <thead className="bg-brand-bg">
               <tr>
-                <th className="sticky left-0 z-10 min-w-[220px] border-b border-r border-zinc-200 bg-zinc-50 px-4 py-3 font-semibold text-zinc-700">
+                <th className="sticky left-0 z-10 min-w-[220px] border-b border-r border-brand-border bg-brand-bg px-4 py-3 font-semibold text-foreground">
                   Student
                 </th>
 
@@ -711,23 +711,23 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
                   return (
                     <th
                       key={assessment.id}
-                      className="min-w-[160px] border-b border-r border-zinc-200 px-3 py-3 align-top"
+                      className="min-w-[160px] border-b border-r border-brand-border px-3 py-3 align-top"
                     >
-                      <div className="font-semibold text-zinc-800">
+                      <div className="font-semibold text-foreground">
                         {assessment.name}
                       </div>
 
-                      <div className="mt-1 text-xs font-normal text-zinc-500">
+                      <div className="mt-1 text-xs font-normal text-brand-muted">
                         {assessment.category} · {assessment.fullMarks} marks
                       </div>
 
                       {assessment.date && (
-                        <div className="mt-1 text-xs font-normal text-zinc-400">
+                        <div className="mt-1 text-xs font-normal text-brand-muted">
                           {assessment.date}
                         </div>
                       )}
 
-                      <div className="mt-2 text-xs font-medium text-zinc-600">
+                      <div className="mt-2 text-xs font-medium text-brand-muted">
                         {progress.marked}/{enrolledStudents.length} marked
                       </div>
 
@@ -740,7 +740,7 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
                   );
                 })}
 
-                <th className="min-w-[110px] border-b border-zinc-200 bg-zinc-100 px-4 py-3 text-right font-semibold text-zinc-800">
+                <th className="min-w-[110px] border-b border-brand-border bg-brand-bg px-4 py-3 text-right font-semibold text-foreground">
                   Total
                 </th>
               </tr>
@@ -759,15 +759,15 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
                 return (
                   <tr
                     key={studentId}
-                    className="border-b border-zinc-100 last:border-0 hover:bg-zinc-50"
+                    className="border-b border-brand-border last:border-0 hover:bg-brand-bg"
                   >
-                    <td className="sticky left-0 z-10 border-r border-zinc-200 bg-white px-4 py-3">
-                      <div className="font-medium text-zinc-800">
+                    <td className="sticky left-0 z-10 border-r border-brand-border bg-brand-card px-4 py-3">
+                      <div className="font-medium text-foreground">
                         {getStudentName(student)}
                       </div>
 
                       {getStudentCode(student) && (
-                        <div className="mt-0.5 text-xs text-zinc-500">
+                        <div className="mt-0.5 text-xs text-brand-muted">
                           {getStudentCode(student)}
                         </div>
                       )}
@@ -784,7 +784,7 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
                       return (
                         <td
                           key={assessmentId}
-                          className="border-r border-zinc-100 px-3 py-2"
+                          className="border-r border-brand-border px-3 py-2"
                         >
                           <input
                             type="number"
@@ -799,12 +799,12 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
                                 [key]: e.target.value,
                               }))
                             }
-                            className="w-24 rounded-md border border-zinc-200 px-2 py-1.5 text-sm outline-none focus:border-zinc-500 disabled:bg-zinc-100"
+                            className="w-24 rounded-md border border-brand-border px-2 py-1.5 text-sm outline-none focus:border-brand-primary disabled:bg-brand-bg"
                             placeholder="—"
                           />
 
                           {markEntry?.recordedAt && (
-                            <div className="mt-1 text-[10px] text-zinc-400">
+                            <div className="mt-1 text-[10px] text-brand-muted">
                               Saved:{" "}
                               {new Date(
                                 markEntry.recordedAt
@@ -816,12 +816,12 @@ const BatchResults = ({ batch, onUpdateBatch }) => {
                       );
                     })}
 
-                    <td className="bg-zinc-50 px-4 py-3 text-right">
-                      <div className="font-semibold tabular-nums text-zinc-800">
+                    <td className="bg-brand-bg px-4 py-3 text-right">
+                      <div className="font-semibold tabular-nums text-foreground">
                         {total} / {totalFullMarks}
                       </div>
 
-                      <div className="mt-0.5 text-xs text-zinc-500">
+                      <div className="mt-0.5 text-xs text-brand-muted">
                         {percentage}%
                       </div>
                     </td>

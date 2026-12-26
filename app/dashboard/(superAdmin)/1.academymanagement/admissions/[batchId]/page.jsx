@@ -108,7 +108,7 @@ const getStatusStyle = (status) => {
     case "open":
       return "bg-green-50 text-green-700";
     case "promoted":
-      return "bg-blue-50 text-blue-700";
+      return "bg-brand-primary/10 text-brand-primary";
     case "completed":
       return "bg-purple-50 text-purple-700";
     case "withdrawn":
@@ -119,7 +119,7 @@ const getStatusStyle = (status) => {
     case "transferred":
       return "bg-amber-50 text-amber-700";
     default:
-      return "bg-zinc-100 text-zinc-600";
+      return "bg-brand-bg text-brand-muted";
   }
 };
 
@@ -872,24 +872,24 @@ const ManageBatch = () => {
 
   if (batchLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-50">
-        <Loader2 className="h-6 w-6 animate-spin text-zinc-500" />
+      <div className="flex min-h-screen items-center justify-center bg-brand-bg">
+        <Loader2 className="h-6 w-6 animate-spin text-brand-muted" />
       </div>
     );
   }
 
   if (batchError || !batch) {
     return (
-      <div className="min-h-screen bg-zinc-50 p-6">
+      <div className="min-h-screen bg-brand-bg p-6">
         <button
           onClick={() => router.back()}
-          className="mb-5 flex items-center gap-2 text-sm text-zinc-600"
+          className="mb-5 flex items-center gap-2 text-sm text-brand-muted"
         >
           <ArrowLeft size={16} />
           Back
         </button>
 
-        <div className="rounded-xl border border-red-200 bg-white p-6 text-sm text-red-600">
+        <div className="rounded-xl border border-red-200 bg-brand-card p-6 text-sm text-red-600">
           {batchError?.message || "Batch not found."}
         </div>
       </div>
@@ -901,7 +901,7 @@ const ManageBatch = () => {
   // ============================================================
 
   return (
-    <main className="min-h-screen bg-zinc-50 p-6">
+    <main className="min-h-screen bg-brand-bg p-6">
       <div className="mx-auto max-w-7xl space-y-6">
         {/* BATCH OVERVIEW */}
 
@@ -948,18 +948,18 @@ const ManageBatch = () => {
         <div className="space-y-5">
           {/* TABS */}
 
-          <div className="flex items-center gap-6 border-b border-zinc-200">
+          <div className="flex items-center gap-6 border-b border-brand-border">
             <button
               type="button"
               onClick={() => setActiveTab("students")}
               className={`border-b-2 px-1 pb-3 text-sm font-medium transition-colors ${
                 activeTab === "students"
-                  ? "border-zinc-900 text-zinc-900"
-                  : "border-transparent text-zinc-500 hover:text-zinc-800"
+                  ? "border-brand-dark text-brand-dark"
+                  : "border-transparent text-brand-muted hover:text-foreground"
               }`}
             >
               Students
-              <span className="ml-2 rounded-full bg-zinc-100 px-2 py-0.5 text-xs">
+              <span className="ml-2 rounded-full bg-brand-bg px-2 py-0.5 text-xs">
                 {enrollmentStats.active}
               </span>
             </button>
@@ -969,8 +969,8 @@ const ManageBatch = () => {
               onClick={() => setActiveTab("attendance")}
               className={`border-b-2 px-1 pb-3 text-sm font-medium transition-colors ${
                 activeTab === "attendance"
-                  ? "border-zinc-900 text-zinc-900"
-                  : "border-transparent text-zinc-500 hover:text-zinc-800"
+                  ? "border-brand-dark text-brand-dark"
+                  : "border-transparent text-brand-muted hover:text-foreground"
               }`}
             >
               Attendance
@@ -981,8 +981,8 @@ const ManageBatch = () => {
               onClick={() => setActiveTab("results")}
               className={`border-b-2 px-1 pb-3 text-sm font-medium transition-colors ${
                 activeTab === "results"
-                  ? "border-zinc-900 text-zinc-900"
-                  : "border-transparent text-zinc-500 hover:text-zinc-800"
+                  ? "border-brand-dark text-brand-dark"
+                  : "border-transparent text-brand-muted hover:text-foreground"
               }`}
             >
               Results

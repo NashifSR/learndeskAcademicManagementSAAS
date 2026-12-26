@@ -1,0 +1,38 @@
+
+{
+  "app": {
+    "name": "LearnDesk"
+  },
+  "navigation": {
+    "dashboard": "ড্যাশবোর্ড",
+    "students": "শিক্ষার্থী",
+    "admissions": "ভর্তি",
+    "classes": "ক্লাস",
+    "batches": "ব্যাচ",
+    "attendance": "উপস্থিতি",
+    "staff": "কর্মকর্তা ও কর্মচারী",
+    "settings": "সেটিংস",
+    "logout": "লগআউট"
+  },
+  "common": {
+    "save": "সংরক্ষণ",
+    "cancel": "বাতিল",
+    "edit": "সম্পাদনা",
+    "delete": "মুছে ফেলুন",
+    "search": "অনুসন্ধান",
+    "loading": "লোড হচ্ছে...",
+    "noData": "কোনো তথ্য পাওয়া যায়নি",
+    "actions": "কার্যক্রম",
+    "status": "অবস্থা",
+    "back": "ফিরে যান",
+    "next": "পরবর্তী",
+    "previous": "পূর্ববর্তী"
+  },
+  "auth": {
+    "login": "লগইন",
+    "email": "ইমেইল ঠিকানা",
+    "password": "পাসওয়ার্ড",
+    "forgotPassword": "পাসওয়ার্ড ভুলে গেছেন?",
+    "createAccount": "নতুন অ্যাকাউন্ট তৈরি করুন"
+  }
+}

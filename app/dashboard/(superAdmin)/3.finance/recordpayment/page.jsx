@@ -94,7 +94,7 @@ const getReceiptUrl = (value) => {
 const getPaymentData = (asset) => asset?.data || {};
 
 const inputClass =
-  "w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition focus:border-gray-900 focus:ring-1 focus:ring-gray-900";
+  "w-full rounded-lg border border-brand-border bg-brand-card px-3 py-2.5 text-sm text-brand-dark outline-none transition focus:border-brand-dark focus:ring-1 focus:ring-brand-dark";
 
 const RecordPayment = () => {
   const {
@@ -301,21 +301,21 @@ const RecordPayment = () => {
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 p-4 sm:p-6">
+    <main className="page-container min-h-screen bg-brand-bg">
       <div className="mx-auto max-w-7xl space-y-6">
 
         {/* HEADER */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="page-header mb-0">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-gray-900 p-3 text-white">
+            <div className="rounded-xl bg-brand-dark p-3 text-white">
               <Receipt size={22} />
             </div>
 
             <div>
-              <h1 className="text-xl font-bold text-gray-900">
+              <h1 className="page-title">
                 Pay Bills
               </h1>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="page-description">
                 Record and manage your institution's outgoing payments.
               </p>
             </div>
@@ -327,7 +327,7 @@ const RecordPayment = () => {
               setShowForm((value) => !value);
               setSubmitError("");
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-gray-800"
+            className="btn btn-primary"
           >
             {showForm ? <X size={16} /> : <Plus size={16} />}
             {showForm ? "Close Form" : "Record Payment"}
@@ -336,7 +336,7 @@ const RecordPayment = () => {
 
         {/* NOTIFICATIONS */}
         {success && (
-          <div className="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 p-3 text-xs text-green-700">
+          <div className="success-message flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs">
             <CheckCircle2 size={16} />
             {success}
             <button
@@ -351,52 +351,52 @@ const RecordPayment = () => {
         )}
 
         {submitError && (
-          <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+          <div className="error-message flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs">
             <AlertCircle size={16} />
             {submitError}
           </div>
         )}
 
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+          <div className="error-message rounded-lg border border-red-200 bg-red-50 p-3 text-xs">
             Unable to load payment records.
           </div>
         )}
 
         {/* SUMMARY */}
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div className="card">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-gray-500">
+              <p className="text-xs font-medium text-brand-muted">
                 Total Recorded Payments
               </p>
-              <Receipt size={18} className="text-gray-400" />
+              <Receipt size={18} className="text-brand-muted" />
             </div>
-            <p className="mt-3 text-2xl font-bold text-gray-900">
+            <p className="mt-3 text-2xl font-bold text-brand-dark">
               {assets.length}
             </p>
           </div>
 
-          <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div className="card">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-gray-500">
+              <p className="text-xs font-medium text-brand-muted">
                 Paid This Month
               </p>
-              <CalendarDays size={18} className="text-gray-400" />
+              <CalendarDays size={18} className="text-brand-muted" />
             </div>
-            <p className="mt-3 text-2xl font-bold text-gray-900">
+            <p className="mt-3 text-2xl font-bold text-brand-dark">
               {formatAmount(currentMonthTotal)}
             </p>
           </div>
 
-          <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div className="card">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-medium text-gray-500">
+              <p className="text-xs font-medium text-brand-muted">
                 Total Recorded Amount
               </p>
-              <Wallet size={18} className="text-gray-400" />
+              <Wallet size={18} className="text-brand-muted" />
             </div>
-            <p className="mt-3 text-2xl font-bold text-gray-900">
+            <p className="mt-3 text-2xl font-bold text-brand-dark">
               {formatAmount(totalPaid)}
             </p>
           </div>
@@ -404,12 +404,12 @@ const RecordPayment = () => {
 
         {/* PAYMENT FORM */}
         {showForm && (
-          <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
+          <section className="card sm:p-7">
             <div className="mb-6">
-              <h2 className="text-base font-bold text-gray-900">
+              <h2 className="text-base font-bold text-brand-dark">
                 Record a Paid Bill
               </h2>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-brand-muted">
                 Enter the payment details and attach proof of payment if available.
               </p>
             </div>
@@ -418,7 +418,7 @@ const RecordPayment = () => {
               <div className="grid gap-5 sm:grid-cols-2">
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-700">
+                  <label className="text-xs font-semibold text-foreground">
                     Recipient / Payee *
                   </label>
                   <input
@@ -433,7 +433,7 @@ const RecordPayment = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-700">
+                  <label className="text-xs font-semibold text-foreground">
                     Expense Category *
                   </label>
                   <select
@@ -454,7 +454,7 @@ const RecordPayment = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-700">
+                  <label className="text-xs font-semibold text-foreground">
                     Amount (BDT) *
                   </label>
                   <input
@@ -472,7 +472,7 @@ const RecordPayment = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-700">
+                  <label className="text-xs font-semibold text-foreground">
                     Payment Date *
                   </label>
                   <input
@@ -487,7 +487,7 @@ const RecordPayment = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-700">
+                  <label className="text-xs font-semibold text-foreground">
                     Payment Method *
                   </label>
                   <select
@@ -503,13 +503,13 @@ const RecordPayment = () => {
                       </option>
                     ))}
                   </select>
-                  <p className="text-[11px] text-gray-400">
+                  <p className="text-[11px] text-brand-muted">
                     Select how the payment was made. This does not initiate a gateway transaction.
                   </p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-700">
+                  <label className="text-xs font-semibold text-foreground">
                     Transaction ID / Reference
                   </label>
                   <input
@@ -523,7 +523,7 @@ const RecordPayment = () => {
                 </div>
 
                 <div className="space-y-1.5 sm:col-span-2">
-                  <label className="text-xs font-semibold text-gray-700">
+                  <label className="text-xs font-semibold text-foreground">
                     Description / Payment Details
                   </label>
                   <textarea
@@ -539,28 +539,28 @@ const RecordPayment = () => {
 
                 {/* RECEIPT UPLOAD */}
                 <div className="space-y-2 sm:col-span-2">
-                  <label className="text-xs font-semibold text-gray-700">
+                  <label className="text-xs font-semibold text-foreground">
                     Receipt / Payment Proof
                   </label>
 
-                  <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-gray-300 bg-gray-50 p-6 text-center transition hover:bg-gray-100">
+                  <label className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-brand-border bg-brand-bg p-6 text-center transition hover:bg-brand-bg">
                     {receipt ? (
                       <>
                         <ImageIcon size={25} className="text-green-600" />
-                        <span className="mt-2 text-xs font-semibold text-gray-800">
+                        <span className="mt-2 text-xs font-semibold text-foreground">
                           {receipt.name}
                         </span>
-                        <span className="mt-1 text-[11px] text-gray-500">
+                        <span className="mt-1 text-[11px] text-brand-muted">
                           Click to replace image
                         </span>
                       </>
                     ) : (
                       <>
-                        <Upload size={25} className="text-gray-400" />
-                        <span className="mt-2 text-xs font-semibold text-gray-700">
+                        <Upload size={25} className="text-brand-muted" />
+                        <span className="mt-2 text-xs font-semibold text-foreground">
                           Upload receipt photo
                         </span>
-                        <span className="mt-1 text-[11px] text-gray-400">
+                        <span className="mt-1 text-[11px] text-brand-muted">
                           JPG, PNG or other image formats
                         </span>
                       </>
@@ -591,7 +591,7 @@ const RecordPayment = () => {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 border-t border-gray-100 pt-5">
+              <div className="flex justify-end gap-3 border-t border-brand-border pt-5">
                 <button
                   type="button"
                   disabled={saving}
@@ -599,7 +599,7 @@ const RecordPayment = () => {
                     resetForm();
                     setShowForm(false);
                   }}
-                  className="rounded-lg border border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+                  className="rounded-lg border border-brand-border px-4 py-2.5 text-xs font-semibold text-brand-muted hover:bg-brand-bg disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -607,7 +607,7 @@ const RecordPayment = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex items-center gap-2 rounded-lg bg-gray-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-gray-800 disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-lg bg-brand-dark px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand-dark-hover disabled:opacity-50"
                 >
                   {saving && (
                     <Loader2 size={15} className="animate-spin" />
@@ -620,13 +620,13 @@ const RecordPayment = () => {
         )}
 
         {/* PAYMENT HISTORY */}
-        <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-          <div className="border-b border-gray-100 p-5">
+        <section className="overflow-hidden rounded-xl border border-brand-border bg-brand-card shadow-sm">
+          <div className="border-b border-brand-border p-5">
             <div className="mb-4">
-              <h2 className="text-base font-bold text-gray-900">
+              <h2 className="text-base font-bold text-brand-dark">
                 Payment History
               </h2>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-brand-muted">
                 All recorded outgoing payments.
               </p>
             </div>
@@ -635,7 +635,7 @@ const RecordPayment = () => {
               <div className="relative flex-1">
                 <Search
                   size={16}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
                 />
                 <input
                   value={search}
@@ -661,17 +661,17 @@ const RecordPayment = () => {
           </div>
 
           {loading ? (
-            <div className="flex items-center justify-center gap-2 p-12 text-sm text-gray-500">
+            <div className="flex items-center justify-center gap-2 p-12 text-sm text-brand-muted">
               <Loader2 size={18} className="animate-spin" />
               Loading payment records...
             </div>
           ) : filteredAssets.length === 0 ? (
             <div className="p-12 text-center">
-              <Receipt size={35} className="mx-auto text-gray-300" />
-              <h3 className="mt-3 text-sm font-semibold text-gray-800">
+              <Receipt size={35} className="mx-auto text-brand-muted/50" />
+              <h3 className="mt-3 text-sm font-semibold text-foreground">
                 No payment records found
               </h3>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-brand-muted">
                 {assets.length
                   ? "Try changing your search or category filter."
                   : "Your recorded payments will appear here."}
@@ -682,7 +682,7 @@ const RecordPayment = () => {
               {/* DESKTOP TABLE */}
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-gray-50 text-gray-500">
+                  <thead className="bg-brand-bg text-brand-muted">
                     <tr>
                       <th className="px-5 py-3 font-semibold">Date</th>
                       <th className="px-5 py-3 font-semibold">Recipient</th>
@@ -694,7 +694,7 @@ const RecordPayment = () => {
                     </tr>
                   </thead>
 
-                  <tbody className="divide-y divide-gray-100">
+                  <tbody className="divide-y divide-brand-border">
                     {filteredAssets.map((asset) => {
                       const data = getPaymentData(asset);
                       const receiptUrl = getReceiptUrl(data.receipt);
@@ -702,34 +702,34 @@ const RecordPayment = () => {
                       return (
                         <tr
                           key={asset.id || asset._id}
-                          className="transition hover:bg-gray-50"
+                          className="transition hover:bg-brand-bg"
                         >
-                          <td className="whitespace-nowrap px-5 py-4 text-gray-500">
+                          <td className="whitespace-nowrap px-5 py-4 text-brand-muted">
                             {formatDate(data.paymentDate)}
                           </td>
 
                           <td className="px-5 py-4">
-                            <p className="font-semibold text-gray-900">
+                            <p className="font-semibold text-brand-dark">
                               {data.recipient || "—"}
                             </p>
                             {data.description && (
-                              <p className="mt-1 max-w-xs truncate text-[11px] text-gray-400">
+                              <p className="mt-1 max-w-xs truncate text-[11px] text-brand-muted">
                                 {data.description}
                               </p>
                             )}
                           </td>
 
-                          <td className="px-5 py-4 text-gray-600">
+                          <td className="px-5 py-4 text-brand-muted">
                             {data.category || "—"}
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-4 text-gray-600">
+                          <td className="whitespace-nowrap px-5 py-4 text-brand-muted">
                             {METHODS.find((m) => m.value === data.method)?.label ||
                               data.method ||
                               "—"}
                           </td>
 
-                          <td className="whitespace-nowrap px-5 py-4 text-right font-bold text-gray-900">
+                          <td className="whitespace-nowrap px-5 py-4 text-right font-bold text-brand-dark">
                             {formatAmount(data.amount)}
                           </td>
 
@@ -739,14 +739,14 @@ const RecordPayment = () => {
                                 href={receiptUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center gap-1 text-blue-600 hover:text-blue-800"
+                                className="inline-flex items-center gap-1 text-brand-primary hover:text-brand-primary/80"
                               >
                                 <ImageIcon size={15} />
                                 View
                                 <ExternalLink size={11} />
                               </a>
                             ) : (
-                              <span className="text-gray-300">—</span>
+                              <span className="text-brand-muted/50">—</span>
                             )}
                           </td>
 
@@ -754,7 +754,7 @@ const RecordPayment = () => {
                             <button
                               type="button"
                               onClick={() => handleDelete(asset)}
-                              className="rounded-md p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-600"
+                              className="rounded-md p-2 text-brand-muted transition hover:bg-red-50 hover:text-red-600"
                               title="Delete record"
                             >
                               <Trash2 size={15} />
@@ -768,7 +768,7 @@ const RecordPayment = () => {
               </div>
 
               {/* MOBILE CARDS */}
-              <div className="divide-y divide-gray-100 md:hidden">
+              <div className="divide-y divide-brand-border md:hidden">
                 {filteredAssets.map((asset) => {
                   const data = getPaymentData(asset);
                   const receiptUrl = getReceiptUrl(data.receipt);
@@ -780,20 +780,20 @@ const RecordPayment = () => {
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <p className="text-sm font-bold text-gray-900">
+                          <p className="text-sm font-bold text-brand-dark">
                             {data.recipient || "—"}
                           </p>
-                          <p className="mt-1 text-[11px] text-gray-500">
+                          <p className="mt-1 text-[11px] text-brand-muted">
                             {data.category} · {formatDate(data.paymentDate)}
                           </p>
                         </div>
 
-                        <p className="whitespace-nowrap text-sm font-bold text-gray-900">
+                        <p className="whitespace-nowrap text-sm font-bold text-brand-dark">
                           {formatAmount(data.amount)}
                         </p>
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-gray-500">
+                      <div className="flex items-center justify-between text-xs text-brand-muted">
                         <span>
                           {METHODS.find((m) => m.value === data.method)?.label ||
                             data.method}
@@ -805,7 +805,7 @@ const RecordPayment = () => {
                               href={receiptUrl}
                               target="_blank"
                               rel="noreferrer"
-                              className="flex items-center gap-1 text-blue-600"
+                              className="flex items-center gap-1 text-brand-primary"
                             >
                               <ImageIcon size={14} />
                               Receipt
@@ -824,7 +824,7 @@ const RecordPayment = () => {
                       </div>
 
                       {data.description && (
-                        <p className="text-xs text-gray-500">
+                        <p className="text-xs text-brand-muted">
                           {data.description}
                         </p>
                       )}
@@ -835,7 +835,7 @@ const RecordPayment = () => {
             </>
           )}
 
-          <div className="border-t border-gray-100 bg-gray-50 px-5 py-3 text-[11px] text-gray-500">
+          <div className="border-t border-brand-border bg-brand-bg px-5 py-3 text-[11px] text-brand-muted">
             Showing {filteredAssets.length} of {assets.length} records
           </div>
         </section>

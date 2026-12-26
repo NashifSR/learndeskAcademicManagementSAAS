@@ -46,44 +46,44 @@ export default function PurchasesPage() {
   if (authLoading || loading) {
     return (
       <main className="mx-auto max-w-5xl p-6">
-        <p className="text-sm text-zinc-500">Loading purchases...</p>
+        <p className="text-sm text-brand-muted">Loading purchases...</p>
       </main>
     );
   }
 
   return (
-    <main className="mx-auto max-w-5xl p-6">
+    <main className="page-container mx-auto max-w-5xl">
       {/* Header */}
       <div className="mb-6">
         <button
           type="button"
           onClick={() => router.push("/dashboard")}
-          className="mb-4 flex items-center gap-2 text-xs font-medium text-zinc-500 hover:text-zinc-900"
+          className="mb-4 flex items-center gap-2 text-xs font-medium text-brand-muted hover:text-brand-dark"
         >
           <ArrowLeft size={14} />
           Back to Dashboard
         </button>
-        <h1 className="text-xl font-bold text-zinc-950">Purchase History</h1>
-        <p className="mt-0.5 text-xs text-zinc-500">
+        <h1 className="page-title text-xl">Purchase History</h1>
+        <p className="page-description text-xs">
           View your completed purchases and payment details.
         </p>
       </div>
 
       {/* Error Message */}
       {error && (
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+        <div className="error-message mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-xs">
           {error}
         </div>
       )}
 
       {/* Empty State */}
       {!error && purchases.length === 0 && (
-        <div className="rounded-xl border border-zinc-200 bg-white p-8 text-center shadow-sm">
-          <ShoppingBag size={32} className="mx-auto text-zinc-300" />
-          <h2 className="mt-3 text-sm font-semibold text-zinc-900">
+        <div className="card empty-state">
+          <ShoppingBag size={32} className="mx-auto text-brand-muted/50" />
+          <h2 className="mt-3 text-sm font-semibold text-brand-dark">
             No purchases yet
           </h2>
-          <p className="mt-1 text-xs text-zinc-500">
+          <p className="mt-1 text-xs text-brand-muted">
             Your completed purchases will appear here.
           </p>
         </div>
@@ -91,63 +91,58 @@ export default function PurchasesPage() {
 
       {/* Compact Purchases Table */}
       {!error && purchases.length > 0 && (
-        <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-zinc-200 bg-zinc-50/75 text-zinc-500">
-                <tr>
-                  <th className="px-4 py-3 font-medium">Transaction ID</th>
-                  <th className="px-4 py-3 font-medium">Items</th>
-                  <th className="px-4 py-3 font-medium">Date</th>
-                  <th className="px-4 py-3 font-right text-right font-medium">
-                    Total
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-zinc-100 text-zinc-700">
-                {purchases.map((purchase) => (
-                  <tr
-                    key={purchase.tran_id}
-                    className="transition-colors hover:bg-zinc-50/50"
-                  >
-                    <td className="whitespace-nowrap px-4 py-3.5 font-mono text-[11px] font-medium text-zinc-900">
-                      {purchase.tran_id}
-                    </td>
-                    <td className="px-4 py-3.5">
-                      <div className="flex flex-col gap-0.5">
-                        {purchase.items?.map((item, idx) => (
-                          <span
-                            key={`${item.itemId}-${idx}`}
-                            className="font-medium text-zinc-800"
-                          >
-                            {item.name}{" "}
-                            <span className="font-normal text-zinc-400">
-                              (×{item.quantity})
-                            </span>
+        <div className="table-container shadow-sm">
+          <table className="table text-xs">
+            <thead>
+              <tr>
+                <th>Transaction ID</th>
+                <th>Items</th>
+                <th>Date</th>
+                <th className="text-right">
+                  Total
+                </th>
+              </tr>
+            </thead>
+            <tbody className="text-foreground">
+              {purchases.map((purchase) => (
+                <tr key={purchase.tran_id}>
+                  <td className="whitespace-nowrap font-mono text-[11px] font-medium text-brand-dark">
+                    {purchase.tran_id}
+                  </td>
+                  <td>
+                    <div className="flex flex-col gap-0.5">
+                      {purchase.items?.map((item, idx) => (
+                        <span
+                          key={`${item.itemId}-${idx}`}
+                          className="font-medium text-foreground"
+                        >
+                          {item.name}{" "}
+                          <span className="font-normal text-brand-muted">
+                            (×{item.quantity})
                           </span>
-                        ))}
-                      </div>
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-3.5 text-zinc-500">
-                      {purchase.purchasedAt
-                        ? new Date(purchase.purchasedAt).toLocaleDateString(
-                            undefined,
-                            {
-                              year: "numeric",
-                              month: "short",
-                              day: "numeric",
-                            }
-                          )
-                        : "—"}
-                    </td>
-                    <td className="whitespace-nowrap px-4 py-3.5 text-right font-semibold text-zinc-900">
-                      {purchase.amount} {purchase.currency}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                        </span>
+                      ))}
+                    </div>
+                  </td>
+                  <td className="whitespace-nowrap text-brand-muted">
+                    {purchase.purchasedAt
+                      ? new Date(purchase.purchasedAt).toLocaleDateString(
+                          undefined,
+                          {
+                            year: "numeric",
+                            month: "short",
+                            day: "numeric",
+                          }
+                        )
+                      : "—"}
+                  </td>
+                  <td className="whitespace-nowrap text-right font-semibold text-brand-dark">
+                    {purchase.amount} {purchase.currency}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </main>

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -19,6 +20,7 @@ import {
 
 import useAuth from "@/Auth/hooks/useAuth";
 import CartDrawer from "./CartDrawer";
+import LanguageToggle from "./LanguageToggle";
 
 const navItems = [
   { label: "Home", href: "/", icon: HomeIcon },
@@ -37,7 +39,6 @@ export default function Navbar() {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [cartItems, setCartItems] = useState([]);
 
-  // Sync cart from localStorage safely
   useEffect(() => {
     const syncCart = () => {
       try {
@@ -51,6 +52,7 @@ export default function Navbar() {
 
     syncCart();
     window.addEventListener("cartUpdated", syncCart);
+
     return () => window.removeEventListener("cartUpdated", syncCart);
   }, []);
 
@@ -65,14 +67,17 @@ export default function Navbar() {
     }
   };
 
-  const displayName = user?.displayName || user?.email?.split("@")[0] || "User";
+  const displayName =
+    user?.displayName || user?.email?.split("@")[0] || "User";
+
   const hasCartItems = cartItems.length > 0;
 
   return (
     <>
       <nav className="sticky top-0 z-50 border-b border-brand-border bg-brand-card/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Left: Mobile Menu Trigger + Brand Logo */}
+
+          {/* LEFT: BRAND */}
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -87,24 +92,26 @@ export default function Navbar() {
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-dark text-sm font-bold text-white shadow-sm">
                 LD
               </div>
+
               <span className="text-lg font-bold tracking-tight text-brand-dark">
                 LearnDesk <span className="text-brand-primary">LMS</span>
               </span>
             </Link>
           </div>
 
-          {/* Center: Desktop Nav Links */}
+          {/* CENTER: DESKTOP NAVIGATION */}
           <div className="hidden items-center gap-1 md:flex">
             {navItems.map(({ label, href, icon: Icon }) => {
               const isActive =
                 href === "/" ? pathname === "/" : pathname.startsWith(href);
+
               return (
                 <Link
                   key={href}
                   href={href}
                   className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
                     isActive
-                      ? "bg-brand-primary/10 text-brand-primary font-semibold"
+                      ? "bg-brand-primary/10 font-semibold text-brand-primary"
                       : "text-brand-muted hover:bg-brand-bg hover:text-brand-dark"
                   }`}
                 >
@@ -115,16 +122,22 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Right: Cart & Auth */}
-          <div className="flex items-center gap-3">
-            {/* Enrollment Cart Button */}
+          {/* RIGHT: LANGUAGE, CART & AUTH */}
+          <div className="flex items-center gap-2 sm:gap-3">
+
+            <LanguageToggle />
+
+            {/* ENROLLMENT CART */}
             <button
               type="button"
               onClick={() => setIsCartOpen(true)}
+              aria-label="Open enrollment cart"
               className="relative flex items-center gap-2 rounded-xl border border-brand-border bg-brand-bg px-3.5 py-2 text-sm font-medium text-brand-dark shadow-sm transition hover:border-brand-muted/40 hover:bg-brand-card"
             >
               <ShoppingCart size={17} className="text-brand-muted" />
+
               <span className="hidden sm:inline">Enrollments</span>
+
               {hasCartItems && (
                 <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-accent px-1 text-[10px] font-bold text-white">
                   {cartItems.length}
@@ -132,7 +145,7 @@ export default function Navbar() {
               )}
             </button>
 
-            {/* Auth Dropdown or Sign In */}
+            {/* AUTH */}
             {user ? (
               <div className="relative">
                 <button
@@ -143,6 +156,7 @@ export default function Navbar() {
                   <div className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-primary/15 text-xs font-bold uppercase text-brand-primary sm:hidden">
                     {displayName.charAt(0)}
                   </div>
+
                   <div className="hidden text-left sm:block">
                     <p className="max-w-32 truncate text-sm font-semibold text-brand-dark">
                       {displayName}
@@ -151,6 +165,7 @@ export default function Navbar() {
                       {user.email}
                     </p>
                   </div>
+
                   <ChevronDown
                     size={16}
                     className={`hidden text-brand-muted transition sm:block ${
@@ -159,7 +174,6 @@ export default function Navbar() {
                   />
                 </button>
 
-                {/* Dropdown Menu */}
                 {isMenuOpen && (
                   <>
                     <button
@@ -168,6 +182,7 @@ export default function Navbar() {
                       className="fixed inset-0 z-40 cursor-default"
                       onClick={() => setIsMenuOpen(false)}
                     />
+
                     <div className="absolute right-0 top-12 z-50 w-60 overflow-hidden rounded-2xl border border-brand-border bg-brand-card shadow-xl">
                       <div className="border-b border-brand-border bg-brand-bg/50 px-4 py-3">
                         <p className="truncate text-sm font-semibold text-brand-dark">
@@ -187,6 +202,7 @@ export default function Navbar() {
                           <LayoutDashboard size={16} />
                           My Learning Dashboard
                         </Link>
+
                         <Link
                           href="/dashboard/profile"
                           onClick={() => setIsMenuOpen(false)}
@@ -217,19 +233,20 @@ export default function Navbar() {
                 className="flex items-center gap-2 rounded-xl bg-brand-dark px-4 py-2 text-sm font-semibold text-white shadow-md transition hover:bg-brand-primary"
               >
                 <LogIn size={16} />
-                Sign in
+                <span className="hidden sm:inline">Sign in</span>
               </Link>
             )}
           </div>
         </div>
 
-        {/* Mobile Nav Drawer */}
+        {/* MOBILE NAVIGATION */}
         {isMobileNavOpen && (
           <div className="border-t border-brand-border bg-brand-card px-4 py-3 md:hidden">
             <div className="flex flex-col gap-1">
               {navItems.map(({ label, href, icon: Icon }) => {
                 const isActive =
                   href === "/" ? pathname === "/" : pathname.startsWith(href);
+
                 return (
                   <Link
                     key={href}
@@ -237,7 +254,7 @@ export default function Navbar() {
                     onClick={() => setIsMobileNavOpen(false)}
                     className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
                       isActive
-                        ? "bg-brand-primary/10 text-brand-primary font-semibold"
+                        ? "bg-brand-primary/10 font-semibold text-brand-primary"
                         : "text-brand-muted hover:bg-brand-bg hover:text-brand-dark"
                     }`}
                   >

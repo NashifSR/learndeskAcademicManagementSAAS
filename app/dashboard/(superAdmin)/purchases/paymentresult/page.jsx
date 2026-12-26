@@ -6,7 +6,7 @@ export default function Page() {
     <Suspense 
       fallback={
         <div className="flex h-[80vh] w-full items-center justify-center">
-          <p className="text-sm font-medium text-zinc-500">Loading payment result...</p>
+          <p className="text-sm font-medium text-brand-muted">Loading payment result...</p>
         </div>
       }
     >

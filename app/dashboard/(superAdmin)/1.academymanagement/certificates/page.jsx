@@ -242,21 +242,21 @@ const Certificates = () => {
   // ------------------------------------------------------------
 
   return (
-    <div className="mx-auto min-h-screen max-w-7xl space-y-6 bg-zinc-50 p-4 sm:p-6">
+    <div className="page-container mx-auto min-h-screen max-w-7xl space-y-6 bg-brand-bg">
 
       {/* HEADER */}
-      <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="card page-header mb-0">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-900 text-white">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-dark text-white">
             <Award size={20} />
           </div>
 
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
+            <h1 className="page-title">
               Certificates
             </h1>
 
-            <p className="mt-0.5 text-xs text-zinc-500">
+            <p className="page-description">
               Generate and print certificates for enrolled students.
             </p>
           </div>
@@ -266,7 +266,7 @@ const Certificates = () => {
           type="button"
           onClick={handleRefresh}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 disabled:opacity-50"
+          className="btn btn-secondary"
         >
           <RefreshCw
             size={14}
@@ -278,7 +278,7 @@ const Certificates = () => {
 
       {/* ERROR */}
       {error && (
-        <div className="flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700">
+        <div className="error-message flex items-center gap-2.5 rounded-xl border border-red-200 bg-red-50 p-4 text-xs">
           <AlertCircle size={16} />
           <span>
             {error?.message || "Failed to load records."}
@@ -287,11 +287,11 @@ const Certificates = () => {
       )}
 
       {/* SEARCH */}
-      <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
+      <div className="card p-4">
         <div className="relative">
           <Search
             size={15}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
           />
 
           <input
@@ -299,79 +299,79 @@ const Certificates = () => {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search student name, ID, class, or batch..."
-            className="w-full rounded-lg border border-zinc-200 py-2.5 pl-9 pr-3 text-xs outline-none focus:border-zinc-400"
+            className="input pl-9 pr-3"
           />
         </div>
       </div>
 
       {/* STUDENT LIST */}
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
+      <div className="card overflow-hidden p-0">
 
-        <div className="border-b border-zinc-100 px-5 py-4">
-          <h2 className="text-sm font-bold text-zinc-900">
+        <div className="border-b border-brand-border px-5 py-4">
+          <h2 className="section-title mb-0 text-sm font-bold">
             Students
           </h2>
 
-          <p className="mt-0.5 text-[11px] text-zinc-500">
+          <p className="page-description mt-0.5 text-[11px]">
             Showing {filteredRows.length} of {studentRows.length} enrolled students
           </p>
         </div>
 
         {loading && studentRows.length === 0 ? (
-          <div className="flex items-center justify-center gap-2 p-12 text-xs text-zinc-500">
+          <div className="empty-state flex items-center justify-center gap-2 text-xs">
             <RefreshCw size={15} className="animate-spin" />
             Loading students...
           </div>
         ) : filteredRows.length === 0 ? (
-          <div className="p-12 text-center">
-            <User size={28} className="mx-auto mb-2 text-zinc-300" />
+          <div className="empty-state">
+            <User size={28} className="mx-auto mb-2 text-brand-muted/50" />
 
-            <p className="text-sm font-semibold text-zinc-800">
+            <p className="text-sm font-semibold text-foreground">
               No students found
             </p>
 
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-brand-muted">
               Try adjusting your search.
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] text-left">
+          <div className="table-container rounded-none border-0">
+            <table className="table min-w-[760px]">
 
-              <thead className="bg-zinc-50 text-[10px] font-bold uppercase tracking-wider text-zinc-500">
-                <tr className="border-b border-zinc-200">
-                  <th className="px-4 py-3">Student</th>
-                  <th className="px-4 py-3">Class / Batch</th>
-                  <th className="px-4 py-3">Enrollment</th>
-                  <th className="px-4 py-3 text-right">Action</th>
+              <thead className="text-[10px] uppercase tracking-wider">
+                <tr>
+                  <th>Student</th>
+                  <th>Class / Batch</th>
+                  <th>Enrollment</th>
+                  <th className="text-right">Action</th>
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-zinc-100 text-xs">
+              <tbody className="divide-y divide-brand-border text-xs">
                 {filteredRows.map((row) => (
-                  <tr key={row.key} className="hover:bg-zinc-50/70">
+                  <tr key={row.key} className="hover:bg-brand-bg/70">
                     <td className="px-4 py-3.5">
-                      <p className="font-semibold text-zinc-900">
+                      <p className="font-semibold text-brand-dark">
                         {row.studentName}
                       </p>
 
-                      <p className="text-[11px] text-zinc-400">
+                      <p className="text-[11px] text-brand-muted">
                         {row.studentCode}
                       </p>
                     </td>
 
-                    <td className="px-4 py-3.5 text-zinc-700">
+                    <td className="px-4 py-3.5 text-foreground">
                       <p className="font-medium">
                         {row.className}
                       </p>
 
-                      <p className="text-[11px] text-zinc-400">
+                      <p className="text-[11px] text-brand-muted">
                         {row.batchName}
                       </p>
                     </td>
 
                     <td className="px-4 py-3.5">
-                      <span className="inline-flex rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-medium capitalize text-zinc-700">
+                      <span className="inline-flex rounded-full bg-brand-bg px-2.5 py-0.5 text-[11px] font-medium capitalize text-foreground">
                         {row.enrollmentStatus}
                       </span>
                     </td>
@@ -380,7 +380,7 @@ const Certificates = () => {
                       <button
                         type="button"
                         onClick={() => setSelectedStudent(row)}
-                        className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-zinc-800"
+                        className="inline-flex items-center gap-1.5 rounded-lg bg-brand-dark px-3 py-1.5 text-[11px] font-semibold text-white hover:bg-brand-dark-hover"
                       >
                         <Eye size={13} />
                         Get Certificate
@@ -397,18 +397,18 @@ const Certificates = () => {
 
       {/* CERTIFICATE MODAL */}
       {selectedStudent && (
-        <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 sm:p-6">
+        <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/60 p-3 sm:p-6">
 
-          <div className="flex max-h-[95vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl">
+          <div className="flex max-h-[95vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl bg-brand-card shadow-2xl">
 
             {/* MODAL HEADER */}
-            <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-3">
+            <div className="flex items-center justify-between border-b border-brand-border px-5 py-3">
               <div>
-                <h2 className="text-sm font-bold text-zinc-900">
+                <h2 className="text-sm font-bold text-brand-dark">
                   Certificate Preview
                 </h2>
 
-                <p className="text-[11px] text-zinc-500">
+                <p className="text-[11px] text-brand-muted">
                   {selectedStudent.studentName}
                 </p>
               </div>
@@ -417,7 +417,7 @@ const Certificates = () => {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-2 rounded-lg bg-zinc-950 px-3.5 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
+                  className="inline-flex items-center gap-2 rounded-lg bg-brand-dark px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-dark-hover"
                 >
                   <Printer size={14} />
                   Print / Save PDF
@@ -426,7 +426,7 @@ const Certificates = () => {
                 <button
                   type="button"
                   onClick={() => setSelectedStudent(null)}
-                  className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
+                  className="rounded-lg p-2 text-brand-muted hover:bg-brand-bg hover:text-brand-dark"
                   aria-label="Close certificate preview"
                 >
                   <X size={18} />
@@ -435,11 +435,11 @@ const Certificates = () => {
             </div>
 
             {/* CERTIFICATE PREVIEW */}
-            <div className="overflow-auto bg-zinc-100 p-4 sm:p-8">
+            <div className="overflow-auto bg-brand-bg p-4 sm:p-8">
 
-              <div className="certificate-print-area mx-auto aspect-[1.414/1] w-full max-w-[1050px] bg-white p-3 shadow-lg sm:p-5">
+              <div className="certificate-print-area mx-auto aspect-[1.414/1] w-full max-w-[1050px] bg-brand-card p-3 shadow-lg sm:p-5">
 
-                <div className="flex h-full flex-col items-center justify-between border-[5px] border-double border-amber-700 p-5 text-center text-zinc-900 sm:p-10">
+                <div className="flex h-full flex-col items-center justify-between border-[5px] border-double border-amber-700 p-5 text-center text-brand-dark sm:p-10">
 
                   {/* INSTITUTION HEADER */}
                   <div className="w-full">
@@ -456,19 +456,19 @@ const Certificates = () => {
                       </div>
                     )}
 
-                    <h2 className="mt-3 text-sm font-bold uppercase tracking-[0.2em] text-zinc-800 sm:text-lg">
+                    <h2 className="mt-3 text-sm font-bold uppercase tracking-[0.2em] text-foreground sm:text-lg">
                       {institutionName}
                     </h2>
 
                     {institution.headquartersAddress && (
-                      <p className="mx-auto mt-1 max-w-xl text-[10px] text-zinc-500 sm:text-xs">
+                      <p className="mx-auto mt-1 max-w-xl text-[10px] text-brand-muted sm:text-xs">
                         {institution.headquartersAddress}
                       </p>
                     )}
 
                     {(institution.eiinNumber ||
                       institution.registrationNumber) && (
-                      <p className="mt-1 text-[9px] text-zinc-500 sm:text-[10px]">
+                      <p className="mt-1 text-[9px] text-brand-muted sm:text-[10px]">
                         {institution.eiinNumber
                           ? `EIIN: ${institution.eiinNumber}`
                           : `Registration: ${institution.registrationNumber}`}
@@ -484,35 +484,35 @@ const Certificates = () => {
                       Certificate
                     </p>
 
-                    <h1 className="font-serif text-3xl font-bold text-zinc-900 sm:text-5xl">
+                    <h1 className="font-serif text-3xl font-bold text-brand-dark sm:text-5xl">
                       Certificate of Achievement
                     </h1>
 
-                    <p className="mt-4 text-sm italic text-zinc-500 sm:text-base">
+                    <p className="mt-4 text-sm italic text-brand-muted sm:text-base">
                       This certificate is proudly presented to
                     </p>
 
-                    <h2 className="mt-3 border-b-2 border-amber-700 px-5 pb-2 font-serif text-2xl font-bold text-zinc-900 sm:text-4xl">
+                    <h2 className="mt-3 border-b-2 border-amber-700 px-5 pb-2 font-serif text-2xl font-bold text-brand-dark sm:text-4xl">
                       {selectedStudent.studentName}
                     </h2>
                   </div>
 
                   {/* COURSE DETAILS */}
                   <div className="max-w-2xl space-y-3">
-                    <p className="text-xs leading-relaxed text-zinc-600 sm:text-base">
+                    <p className="text-xs leading-relaxed text-brand-muted sm:text-base">
                       In recognition of participation in the following
                       training program:
                     </p>
 
-                    <h3 className="text-lg font-bold text-zinc-900 sm:text-2xl">
+                    <h3 className="text-lg font-bold text-brand-dark sm:text-2xl">
                       {selectedStudent.className}
                     </h3>
 
-                    <p className="text-xs text-zinc-600 sm:text-sm">
+                    <p className="text-xs text-brand-muted sm:text-sm">
                       Batch: {selectedStudent.batchName}
                     </p>
 
-                    <p className="text-[10px] text-zinc-500 sm:text-xs">
+                    <p className="text-[10px] text-brand-muted sm:text-xs">
                       Student ID: {selectedStudent.studentCode}
                     </p>
                   </div>
@@ -525,9 +525,9 @@ const Certificates = () => {
                         {formatDate(new Date())}
                       </p>
 
-                      <div className="w-32 border-t border-zinc-500 sm:w-44" />
+                      <div className="w-32 border-t border-brand-muted/50 sm:w-44" />
 
-                      <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                      <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-brand-muted">
                         Date
                       </p>
                     </div>
@@ -535,9 +535,9 @@ const Certificates = () => {
                     <div className="text-center">
                       <div className="mb-2 h-6" />
 
-                      <div className="w-32 border-t border-zinc-500 sm:w-44" />
+                      <div className="w-32 border-t border-brand-muted/50 sm:w-44" />
 
-                      <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                      <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-brand-muted">
                         Authorized Signature
                       </p>
                     </div>

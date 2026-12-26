@@ -283,7 +283,7 @@ const getStatusClasses = (status) => {
   const classes = {
     active: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
     on_leave: "bg-amber-50 text-amber-700 ring-amber-600/20",
-    inactive: "bg-zinc-100 text-zinc-600 ring-zinc-500/20",
+    inactive: "bg-brand-bg text-brand-muted ring-brand-primary/20",
     terminated: "bg-red-50 text-red-700 ring-red-600/20",
   };
 
@@ -303,17 +303,17 @@ const getInitials = (name) =>
 // ============================================================
 
 const StatCard = ({ title, value, description, icon: Icon }) => (
-  <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
+  <div className="rounded-xl border border-brand-border bg-brand-card p-4 shadow-sm">
     <div className="flex items-start justify-between gap-3">
       <div>
-        <p className="text-xs font-medium text-zinc-500">{title}</p>
-        <p className="mt-2 text-2xl font-bold tracking-tight text-zinc-950">
+        <p className="text-xs font-medium text-brand-muted">{title}</p>
+        <p className="mt-2 text-2xl font-bold tracking-tight text-brand-dark">
           {value}
         </p>
-        <p className="mt-1 text-[11px] text-zinc-400">{description}</p>
+        <p className="mt-1 text-[11px] text-brand-muted">{description}</p>
       </div>
 
-      <div className="rounded-lg bg-zinc-100 p-2.5 text-zinc-700">
+      <div className="rounded-lg bg-brand-bg p-2.5 text-foreground">
         <Icon size={19} />
       </div>
     </div>
@@ -342,18 +342,18 @@ const StaffProfileModal = ({ staff, onClose, onEdit }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/40 p-3 backdrop-blur-[2px]"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-200 bg-white px-5 py-4">
+      <div className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-brand-card shadow-2xl">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-brand-border bg-brand-card px-5 py-4">
           <div>
-            <h2 className="text-base font-bold text-zinc-950">
+            <h2 className="text-base font-bold text-brand-dark">
               Staff Profile
             </h2>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-brand-muted">
               Employee information and employment details
             </p>
           </div>
@@ -361,14 +361,14 @@ const StaffProfileModal = ({ staff, onClose, onEdit }) => {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100"
+            className="rounded-lg p-2 text-brand-muted hover:bg-brand-bg"
           >
             <X size={18} />
           </button>
         </div>
 
         <div className="p-5">
-          <div className="flex flex-col gap-4 border-b border-zinc-100 pb-5 sm:flex-row sm:items-center">
+          <div className="flex flex-col gap-4 border-b border-brand-border pb-5 sm:flex-row sm:items-center">
             {data.photo ? (
               <img
                 src={
@@ -377,20 +377,20 @@ const StaffProfileModal = ({ staff, onClose, onEdit }) => {
                     : data.photo?.secure_url || data.photo?.url
                 }
                 alt={data.fullName}
-                className="h-20 w-20 rounded-2xl border border-zinc-200 object-cover"
+                className="h-20 w-20 rounded-2xl border border-brand-border object-cover"
               />
             ) : (
-              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-zinc-100 text-xl font-bold text-zinc-500">
+              <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-brand-bg text-xl font-bold text-brand-muted">
                 {getInitials(data.fullName)}
               </div>
             )}
 
             <div className="min-w-0 flex-1">
-              <h3 className="text-xl font-bold text-zinc-950">
+              <h3 className="text-xl font-bold text-brand-dark">
                 {data.fullName || "Unnamed staff member"}
               </h3>
 
-              <p className="mt-1 text-sm text-zinc-500">
+              <p className="mt-1 text-sm text-brand-muted">
                 {data.designation || "No designation"}
                 {data.department ? ` · ${data.department}` : ""}
               </p>
@@ -399,7 +399,7 @@ const StaffProfileModal = ({ staff, onClose, onEdit }) => {
                 <StatusBadge status={data.employmentStatus} />
 
                 {data.employeeCode && (
-                  <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-medium text-zinc-600">
+                  <span className="rounded-full bg-brand-bg px-2.5 py-1 text-[11px] font-medium text-brand-muted">
                     {data.employeeCode}
                   </span>
                 )}
@@ -409,7 +409,7 @@ const StaffProfileModal = ({ staff, onClose, onEdit }) => {
             <button
               type="button"
               onClick={() => onEdit(staff)}
-              className="flex items-center justify-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800"
+              className="flex items-center justify-center gap-2 rounded-lg bg-brand-dark px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-dark-hover"
             >
               <Edit3 size={14} />
               Edit Profile
@@ -491,11 +491,11 @@ const StaffProfileModal = ({ staff, onClose, onEdit }) => {
           </div>
 
           {data.notes && (
-            <div className="mt-5 rounded-xl border border-zinc-200 p-4">
-              <h4 className="text-xs font-bold text-zinc-800">
+            <div className="mt-5 rounded-xl border border-brand-border p-4">
+              <h4 className="text-xs font-bold text-foreground">
                 Additional Notes
               </h4>
-              <p className="mt-2 whitespace-pre-wrap text-sm text-zinc-600">
+              <p className="mt-2 whitespace-pre-wrap text-sm text-brand-muted">
                 {data.notes}
               </p>
             </div>
@@ -507,9 +507,9 @@ const StaffProfileModal = ({ staff, onClose, onEdit }) => {
 };
 
 const ProfileSection = ({ title, icon: Icon, children }) => (
-  <section className="rounded-xl border border-zinc-200 p-4">
-    <h4 className="mb-3 flex items-center gap-2 text-xs font-bold text-zinc-800">
-      <Icon size={15} className="text-zinc-500" />
+  <section className="rounded-xl border border-brand-border p-4">
+    <h4 className="mb-3 flex items-center gap-2 text-xs font-bold text-foreground">
+      <Icon size={15} className="text-brand-muted" />
       {title}
     </h4>
 
@@ -519,12 +519,12 @@ const ProfileSection = ({ title, icon: Icon, children }) => (
 
 const ProfileItem = ({ label, value, strong = false }) => (
   <div className="flex items-start justify-between gap-3 text-xs">
-    <span className="shrink-0 text-zinc-500">{label}</span>
+    <span className="shrink-0 text-brand-muted">{label}</span>
     <span
       className={`text-right capitalize ${
         strong
-          ? "font-bold text-zinc-950"
-          : "font-medium text-zinc-800"
+          ? "font-bold text-brand-dark"
+          : "font-medium text-foreground"
       }`}
     >
       {value || "—"}
@@ -591,18 +591,18 @@ const StaffFormModal = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-3 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/40 p-3 backdrop-blur-[2px]"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-zinc-200 bg-white px-5 py-4">
+      <div className="max-h-[94vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-brand-card shadow-2xl">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-brand-border bg-brand-card px-5 py-4">
           <div>
-            <h2 className="text-base font-bold text-zinc-950">
+            <h2 className="text-base font-bold text-brand-dark">
               {isEditing ? "Update Staff Member" : "Add Staff Member"}
             </h2>
-            <p className="mt-0.5 text-xs text-zinc-500">
+            <p className="mt-0.5 text-xs text-brand-muted">
               {isEditing
                 ? "Update employee information and employment details."
                 : "Create a staff record for your institution."}
@@ -612,7 +612,7 @@ const StaffFormModal = ({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100"
+            className="rounded-lg p-2 text-brand-muted hover:bg-brand-bg"
           >
             <X size={18} />
           </button>
@@ -777,7 +777,7 @@ const StaffManagement = () => {
   if (authLoading) {
     return (
       <div className="flex min-h-[300px] items-center justify-center">
-        <Loader2 className="animate-spin text-zinc-500" size={24} />
+        <Loader2 className="animate-spin text-brand-muted" size={24} />
       </div>
     );
   }
@@ -787,21 +787,21 @@ const StaffManagement = () => {
   // ----------------------------------------------------------
 
   return (
-    <div className="w-full min-w-0 space-y-5 px-4 py-5 pb-10 sm:px-5 lg:px-6">
+    <div className="page-container w-full min-w-0 space-y-5 pb-10">
       {/* HEADER */}
 
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div className="page-header mb-0">
         <div>
           <div className="flex items-center gap-2">
-            <div className="rounded-lg bg-zinc-900 p-2 text-white">
+            <div className="rounded-lg bg-brand-dark p-2 text-white">
               <Users size={19} />
             </div>
 
             <div>
-              <h1 className="text-xl font-bold tracking-tight text-zinc-950">
+              <h1 className="page-title">
                 Staff Management
               </h1>
-              <p className="text-xs text-zinc-500">
+              <p className="page-description">
                 Manage employees, roles, employment and salary information.
               </p>
             </div>
@@ -813,7 +813,7 @@ const StaffManagement = () => {
             type="button"
             onClick={handleRefresh}
             disabled={loading}
-            className="flex items-center gap-2 rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 disabled:opacity-50"
+            className="btn btn-secondary"
           >
             <RefreshCw
               size={14}
@@ -825,7 +825,7 @@ const StaffManagement = () => {
           <button
             type="button"
             onClick={openCreateForm}
-            className="flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-zinc-800"
+            className="btn btn-primary"
           >
             <Plus size={15} />
             Add Staff
@@ -836,7 +836,7 @@ const StaffManagement = () => {
       {/* ERROR */}
 
       {error && (
-        <div className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+        <div className="error-message flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-xs">
           <AlertCircle size={16} className="mt-0.5 shrink-0" />
           <span>
             Unable to load staff records. Please refresh and try again.
@@ -878,12 +878,12 @@ const StaffManagement = () => {
 
       {/* FILTERS */}
 
-      <div className="rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
+      <div className="rounded-xl border border-brand-border bg-brand-card p-4 shadow-sm">
         <div className="flex flex-col gap-3 lg:flex-row">
           <div className="relative flex-1">
             <Search
               size={16}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
             />
 
             <input
@@ -891,7 +891,7 @@ const StaffManagement = () => {
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
               placeholder="Search by name, employee ID, phone, designation..."
-              className="w-full rounded-lg border border-zinc-300 bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-zinc-900"
+              className="w-full rounded-lg border border-brand-border bg-brand-card py-2.5 pl-9 pr-3 text-sm outline-none focus:border-brand-dark"
             />
           </div>
 
@@ -899,13 +899,13 @@ const StaffManagement = () => {
             <div className="relative">
               <Filter
                 size={14}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
+                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
               />
 
               <select
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value)}
-                className="w-full min-w-[150px] rounded-lg border border-zinc-300 bg-white py-2.5 pl-8 pr-3 text-xs font-medium text-zinc-700 outline-none focus:border-zinc-900"
+                className="w-full min-w-[150px] rounded-lg border border-brand-border bg-brand-card py-2.5 pl-8 pr-3 text-xs font-medium text-foreground outline-none focus:border-brand-dark"
               >
                 <option value="all">All Statuses</option>
                 <option value="active">Active</option>
@@ -920,7 +920,7 @@ const StaffManagement = () => {
               onChange={(event) =>
                 setDepartmentFilter(event.target.value)
               }
-              className="min-w-[160px] rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-xs font-medium text-zinc-700 outline-none focus:border-zinc-900"
+              className="min-w-[160px] rounded-lg border border-brand-border bg-brand-card px-3 py-2.5 text-xs font-medium text-foreground outline-none focus:border-brand-dark"
             >
               <option value="all">All Departments</option>
               {departments.map((department) => (
@@ -932,7 +932,7 @@ const StaffManagement = () => {
           </div>
         </div>
 
-        <div className="mt-3 flex items-center justify-between text-[11px] text-zinc-500">
+        <div className="mt-3 flex items-center justify-between text-[11px] text-brand-muted">
           <span>
             Showing {filteredStaff.length} of {staffMembers.length} staff members
           </span>
@@ -947,7 +947,7 @@ const StaffManagement = () => {
                 setStatusFilter("all");
                 setDepartmentFilter("all");
               }}
-              className="font-semibold text-zinc-800 hover:underline"
+              className="font-semibold text-foreground hover:underline"
             >
               Clear filters
             </button>
@@ -957,40 +957,40 @@ const StaffManagement = () => {
 
       {/* STAFF TABLE */}
 
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-zinc-200 px-4 py-3">
+      <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-card shadow-sm">
+        <div className="flex items-center justify-between border-b border-brand-border px-4 py-3">
           <div>
-            <h2 className="text-sm font-bold text-zinc-900">
+            <h2 className="text-sm font-bold text-brand-dark">
               Staff Directory
             </h2>
-            <p className="mt-0.5 text-[11px] text-zinc-500">
+            <p className="mt-0.5 text-[11px] text-brand-muted">
               Employee records and current employment status
             </p>
           </div>
 
-          <span className="rounded-full bg-zinc-100 px-2.5 py-1 text-[10px] font-semibold text-zinc-600">
+          <span className="rounded-full bg-brand-bg px-2.5 py-1 text-[10px] font-semibold text-brand-muted">
             {filteredStaff.length} records
           </span>
         </div>
 
         {loading && staffMembers.length === 0 ? (
-          <div className="flex min-h-[220px] items-center justify-center gap-2 text-sm text-zinc-500">
+          <div className="flex min-h-[220px] items-center justify-center gap-2 text-sm text-brand-muted">
             <Loader2 size={18} className="animate-spin" />
             Loading staff records...
           </div>
         ) : filteredStaff.length === 0 ? (
           <div className="flex min-h-[250px] flex-col items-center justify-center px-5 text-center">
-            <div className="rounded-2xl bg-zinc-100 p-4 text-zinc-400">
+            <div className="rounded-2xl bg-brand-bg p-4 text-brand-muted">
               <Users size={27} />
             </div>
 
-            <h3 className="mt-4 text-sm font-bold text-zinc-800">
+            <h3 className="mt-4 text-sm font-bold text-foreground">
               {staffMembers.length === 0
                 ? "No staff members yet"
                 : "No matching staff members"}
             </h3>
 
-            <p className="mt-1 max-w-sm text-xs leading-relaxed text-zinc-500">
+            <p className="mt-1 max-w-sm text-xs leading-relaxed text-brand-muted">
               {staffMembers.length === 0
                 ? "Add your first staff member to start building your staff directory."
                 : "Try changing your search term or filters."}
@@ -1000,7 +1000,7 @@ const StaffManagement = () => {
               <button
                 type="button"
                 onClick={openCreateForm}
-                className="mt-4 flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-zinc-800"
+                className="mt-4 flex items-center gap-2 rounded-lg bg-brand-dark px-4 py-2.5 text-xs font-semibold text-white hover:bg-brand-dark-hover"
               >
                 <Plus size={14} />
                 Add First Staff Member
@@ -1010,8 +1010,8 @@ const StaffManagement = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[850px] text-left">
-              <thead className="bg-zinc-50">
-                <tr className="border-b border-zinc-200 text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+              <thead className="bg-brand-bg">
+                <tr className="border-b border-brand-border text-[10px] font-semibold uppercase tracking-wider text-brand-muted">
                   <th className="px-4 py-3">Staff Member</th>
                   <th className="px-4 py-3">Designation</th>
                   <th className="px-4 py-3">Contact</th>
@@ -1022,14 +1022,14 @@ const StaffManagement = () => {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-zinc-100">
+              <tbody className="divide-y divide-brand-border">
                 {filteredStaff.map((staff) => {
                   const data = staff.data || {};
 
                   return (
                     <tr
                       key={getId(staff)}
-                      className="transition hover:bg-zinc-50/80"
+                      className="transition hover:bg-brand-bg/80"
                     >
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
@@ -1041,19 +1041,19 @@ const StaffManagement = () => {
                                   : data.photo?.secure_url || data.photo?.url
                               }
                               alt=""
-                              className="h-9 w-9 rounded-full border border-zinc-200 object-cover"
+                              className="h-9 w-9 rounded-full border border-brand-border object-cover"
                             />
                           ) : (
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-zinc-100 text-xs font-bold text-zinc-600">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-bg text-xs font-bold text-brand-muted">
                               {getInitials(data.fullName)}
                             </div>
                           )}
 
                           <div className="min-w-0">
-                            <p className="truncate text-xs font-bold text-zinc-900">
+                            <p className="truncate text-xs font-bold text-brand-dark">
                               {data.fullName || "Unnamed staff"}
                             </p>
-                            <p className="mt-0.5 text-[10px] text-zinc-500">
+                            <p className="mt-0.5 text-[10px] text-brand-muted">
                               {data.employeeCode || "No employee ID"}
                             </p>
                           </div>
@@ -1061,36 +1061,36 @@ const StaffManagement = () => {
                       </td>
 
                       <td className="px-4 py-3">
-                        <p className="text-xs font-medium text-zinc-800">
+                        <p className="text-xs font-medium text-foreground">
                           {data.designation || "—"}
                         </p>
-                        <p className="mt-0.5 text-[10px] text-zinc-500">
+                        <p className="mt-0.5 text-[10px] text-brand-muted">
                           {data.department || "No department"}
                         </p>
                       </td>
 
                       <td className="px-4 py-3">
-                        <p className="flex items-center gap-1.5 text-xs text-zinc-700">
-                          <Phone size={11} className="text-zinc-400" />
+                        <p className="flex items-center gap-1.5 text-xs text-foreground">
+                          <Phone size={11} className="text-brand-muted" />
                           {data.phone || "—"}
                         </p>
                         {data.email && (
-                          <p className="mt-1 flex items-center gap-1.5 text-[10px] text-zinc-500">
-                            <Mail size={11} className="text-zinc-400" />
+                          <p className="mt-1 flex items-center gap-1.5 text-[10px] text-brand-muted">
+                            <Mail size={11} className="text-brand-muted" />
                             {data.email}
                           </p>
                         )}
                       </td>
 
-                      <td className="px-4 py-3 text-xs text-zinc-600">
+                      <td className="px-4 py-3 text-xs text-brand-muted">
                         {formatDate(data.joiningDate)}
                       </td>
 
                       <td className="px-4 py-3">
-                        <p className="text-xs font-semibold text-zinc-900">
+                        <p className="text-xs font-semibold text-brand-dark">
                           {formatMoney(getNetSalary(staff))}
                         </p>
-                        <p className="mt-0.5 text-[10px] text-zinc-500">
+                        <p className="mt-0.5 text-[10px] text-brand-muted">
                           Net monthly
                         </p>
                       </td>
@@ -1105,7 +1105,7 @@ const StaffManagement = () => {
                             type="button"
                             title="View profile"
                             onClick={() => setViewingStaff(staff)}
-                            className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
+                            className="rounded-lg p-2 text-brand-muted hover:bg-brand-bg hover:text-brand-dark"
                           >
                             <Eye size={15} />
                           </button>
@@ -1114,7 +1114,7 @@ const StaffManagement = () => {
                             type="button"
                             title="Edit staff"
                             onClick={() => openEditForm(staff)}
-                            className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
+                            className="rounded-lg p-2 text-brand-muted hover:bg-brand-bg hover:text-brand-dark"
                           >
                             <Edit3 size={15} />
                           </button>

@@ -19,7 +19,7 @@ const ATTENDANCE_STATUSES = [
   { value: "present", label: "Present", color: "bg-green-100 text-green-700" },
   { value: "absent", label: "Absent", color: "bg-red-100 text-red-700" },
   { value: "late", label: "Late", color: "bg-amber-100 text-amber-700" },
-  { value: "excused", label: "Excused", color: "bg-blue-100 text-blue-700" },
+  { value: "excused", label: "Excused", color: "bg-brand-primary/15 text-brand-primary" },
 ];
 
 const getLocalDate = () => {
@@ -315,8 +315,8 @@ const BatchAttendance = ({
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center rounded-xl border border-zinc-200 bg-white p-12">
-        <Loader2 className="h-6 w-6 animate-spin text-zinc-500" />
+      <div className="flex items-center justify-center rounded-xl border border-brand-border bg-brand-card p-12">
+        <Loader2 className="h-6 w-6 animate-spin text-brand-muted" />
       </div>
     );
   }
@@ -327,10 +327,10 @@ const BatchAttendance = ({
 
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h2 className="text-lg font-semibold text-zinc-900">
+          <h2 className="text-lg font-semibold text-brand-dark">
             Attendance
           </h2>
-          <p className="mt-1 text-sm text-zinc-500">
+          <p className="mt-1 text-sm text-brand-muted">
             Record and manage attendance for this batch.
           </p>
         </div>
@@ -339,13 +339,13 @@ const BatchAttendance = ({
           <div className="relative">
             <CalendarDays
               size={16}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
             />
             <input
               type="date"
               value={selectedDate}
               onChange={(event) => setSelectedDate(event.target.value)}
-              className="rounded-lg border border-zinc-200 bg-white py-2 pl-9 pr-3 text-sm outline-none focus:border-zinc-400"
+              className="rounded-lg border border-brand-border bg-brand-card py-2 pl-9 pr-3 text-sm outline-none focus:border-brand-muted/50"
             />
           </div>
 
@@ -353,7 +353,7 @@ const BatchAttendance = ({
             type="button"
             onClick={markAllPresent}
             disabled={!enrolledStudents.length}
-            className="rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-50 disabled:opacity-50"
+            className="rounded-lg border border-brand-border bg-brand-card px-3 py-2 text-sm font-medium text-foreground hover:bg-brand-bg disabled:opacity-50"
           >
             Mark all present
           </button>
@@ -362,7 +362,7 @@ const BatchAttendance = ({
             type="button"
             onClick={handleSave}
             disabled={isSaving || !enrolledStudents.length}
-            className="flex items-center gap-2 rounded-lg bg-zinc-900 px-4 py-2 text-sm font-medium text-white hover:bg-zinc-800 disabled:opacity-50"
+            className="flex items-center gap-2 rounded-lg bg-brand-dark px-4 py-2 text-sm font-medium text-white hover:bg-brand-dark-hover disabled:opacity-50"
           >
             {isSaving ? (
               <Loader2 size={15} className="animate-spin" />
@@ -398,8 +398,8 @@ const BatchAttendance = ({
             label: "Total students",
             value: stats.total,
             icon: Users,
-            color: "text-zinc-700",
-            bg: "bg-zinc-100",
+            color: "text-foreground",
+            bg: "bg-brand-bg",
           },
           {
             label: "Present",
@@ -426,8 +426,8 @@ const BatchAttendance = ({
             label: "Unmarked",
             value: stats.unmarked,
             icon: AlertCircle,
-            color: "text-blue-700",
-            bg: "bg-blue-50",
+            color: "text-brand-primary",
+            bg: "bg-brand-primary/10",
           },
         ].map((item) => {
           const Icon = item.icon;
@@ -435,16 +435,16 @@ const BatchAttendance = ({
           return (
             <div
               key={item.label}
-              className="rounded-xl border border-zinc-200 bg-white p-4"
+              className="rounded-xl border border-brand-border bg-brand-card p-4"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs text-zinc-500">{item.label}</span>
+                <span className="text-xs text-brand-muted">{item.label}</span>
                 <span className={`rounded-lg p-2 ${item.bg}`}>
                   <Icon size={16} className={item.color} />
                 </span>
               </div>
 
-              <p className="mt-3 text-2xl font-semibold text-zinc-900">
+              <p className="mt-3 text-2xl font-semibold text-brand-dark">
                 {item.value}
               </p>
             </div>
@@ -454,13 +454,13 @@ const BatchAttendance = ({
 
       {/* STUDENT LIST */}
 
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
-        <div className="flex flex-col justify-between gap-3 border-b border-zinc-200 p-4 sm:flex-row sm:items-center">
+      <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-card">
+        <div className="flex flex-col justify-between gap-3 border-b border-brand-border p-4 sm:flex-row sm:items-center">
           <div>
-            <h3 className="font-semibold text-zinc-900">
+            <h3 className="font-semibold text-brand-dark">
               Student attendance
             </h3>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-brand-muted">
               {selectedDate} · {stats.total} enrolled students
             </p>
           </div>
@@ -468,36 +468,36 @@ const BatchAttendance = ({
           <div className="relative w-full sm:max-w-xs">
             <Search
               size={16}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
             />
             <input
               type="text"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search students..."
-              className="w-full rounded-lg border border-zinc-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-zinc-400"
+              className="w-full rounded-lg border border-brand-border py-2 pl-9 pr-3 text-sm outline-none focus:border-brand-muted/50"
             />
           </div>
         </div>
 
         {enrolledStudents.length === 0 ? (
           <div className="p-10 text-center">
-            <Users className="mx-auto h-8 w-8 text-zinc-300" />
-            <p className="mt-3 text-sm font-medium text-zinc-700">
+            <Users className="mx-auto h-8 w-8 text-brand-muted/50" />
+            <p className="mt-3 text-sm font-medium text-foreground">
               No enrolled students
             </p>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-brand-muted">
               Enroll students in this batch before recording attendance.
             </p>
           </div>
         ) : filteredStudents.length === 0 ? (
-          <div className="p-8 text-center text-sm text-zinc-500">
+          <div className="p-8 text-center text-sm text-brand-muted">
             No students match your search.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="bg-zinc-50 text-xs text-zinc-500">
+              <thead className="bg-brand-bg text-xs text-brand-muted">
                 <tr>
                   <th className="px-4 py-3 font-medium">Student</th>
                   <th className="px-4 py-3 font-medium">Student ID</th>
@@ -505,19 +505,19 @@ const BatchAttendance = ({
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-zinc-100">
+              <tbody className="divide-y divide-brand-border">
                 {filteredStudents.map(({ id, name, code }) => {
                   const status = attendance[id];
 
                   return (
-                    <tr key={id} className="hover:bg-zinc-50">
+                    <tr key={id} className="hover:bg-brand-bg">
                       <td className="px-4 py-3">
-                        <span className="font-medium text-zinc-800">
+                        <span className="font-medium text-foreground">
                           {name}
                         </span>
                       </td>
 
-                      <td className="px-4 py-3 text-xs text-zinc-500">
+                      <td className="px-4 py-3 text-xs text-brand-muted">
                         {code}
                       </td>
 
@@ -533,7 +533,7 @@ const BatchAttendance = ({
                               className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                                 status === option.value
                                   ? option.color + " ring-1 ring-current"
-                                  : "bg-zinc-100 text-zinc-500 hover:bg-zinc-200"
+                                  : "bg-brand-bg text-brand-muted hover:bg-brand-border"
                               }`}
                             >
                               {option.label}
@@ -552,7 +552,7 @@ const BatchAttendance = ({
         {/* FOOTER */}
 
         {enrolledStudents.length > 0 && (
-          <div className="flex flex-col justify-between gap-2 border-t border-zinc-200 bg-zinc-50 px-4 py-3 text-xs text-zinc-500 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-2 border-t border-brand-border bg-brand-bg px-4 py-3 text-xs text-brand-muted sm:flex-row sm:items-center">
             <span>
               {stats.total - stats.unmarked} of {stats.total} students marked
             </span>

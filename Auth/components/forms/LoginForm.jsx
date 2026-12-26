@@ -40,14 +40,14 @@ const LoginForm = () => {
   };
 
   return (
-    <div className="w-full max-w-md rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+    <div className="card w-full max-w-md">
 
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-zinc-900">
+        <h1 className="page-title">
           Sign in
         </h1>
 
-        <p className="mt-1 text-sm text-zinc-500">
+        <p className="page-description">
           Enter your credentials to continue.
         </p>
       </div>
@@ -60,17 +60,17 @@ const LoginForm = () => {
         {/* Server Error */}
 
         {serverError && (
-          <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          <div className="error-message rounded-lg border border-red-200 bg-red-50 px-3 py-2">
             {serverError}
           </div>
         )}
 
         {/* Email */}
 
-        <div>
+        <div className="form-group">
           <label
             htmlFor="email"
-            className="mb-1 block text-sm font-medium text-zinc-700"
+            className="form-label"
           >
             Email
           </label>
@@ -82,11 +82,11 @@ const LoginForm = () => {
             {...register("email", {
               required: "Email is required",
             })}
-            className="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="input"
           />
 
           {errors.email && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className="error-message text-xs">
               {errors.email.message}
             </p>
           )}
@@ -94,10 +94,10 @@ const LoginForm = () => {
 
         {/* Password */}
 
-        <div>
+        <div className="form-group">
           <label
             htmlFor="password"
-            className="mb-1 block text-sm font-medium text-zinc-700"
+            className="form-label"
           >
             Password
           </label>
@@ -109,11 +109,11 @@ const LoginForm = () => {
             {...register("password", {
               required: "Password is required",
             })}
-            className="w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="input"
           />
 
           {errors.password && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className="error-message text-xs">
               {errors.password.message}
             </p>
           )}
@@ -124,7 +124,7 @@ const LoginForm = () => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-lg bg-zinc-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn btn-primary w-full"
         >
           {isSubmitting
             ? "Signing in..."

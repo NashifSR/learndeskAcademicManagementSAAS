@@ -67,14 +67,14 @@ const getStatusDetails = (status) => {
     case "CANCELLED":
       return {
         label: "Cancelled",
-        className: "bg-gray-100 text-gray-600",
+        className: "bg-brand-bg text-brand-muted",
         icon: XCircle,
       };
 
     case "EXPIRED":
       return {
         label: "Expired",
-        className: "bg-gray-100 text-gray-600",
+        className: "bg-brand-bg text-brand-muted",
         icon: XCircle,
       };
 
@@ -89,7 +89,7 @@ const getStatusDetails = (status) => {
     default:
       return {
         label: status || "Unknown",
-        className: "bg-gray-100 text-gray-600",
+        className: "bg-brand-bg text-brand-muted",
         icon: AlertCircle,
       };
   }
@@ -134,10 +134,10 @@ const PaymentHistory = () => {
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-900">
+          <h1 className="text-2xl font-semibold text-brand-dark">
             Payment History
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-brand-muted">
             View your transactions and payment status.
           </p>
         </div>
@@ -146,7 +146,7 @@ const PaymentHistory = () => {
           type="button"
           onClick={loadPayments}
           disabled={historyLoading}
-          className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="btn btn-secondary"
         >
           <RefreshCw
             size={16}
@@ -158,32 +158,32 @@ const PaymentHistory = () => {
 
       {/* Summary */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-gray-200 bg-white p-5">
+        <div className="card">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-gray-500">Total Transactions</p>
-            <Receipt className="text-gray-400" size={20} />
+            <p className="text-sm text-brand-muted">Total Transactions</p>
+            <Receipt className="text-brand-muted" size={20} />
           </div>
-          <p className="mt-3 text-2xl font-semibold text-gray-900">
+          <p className="mt-3 text-2xl font-semibold text-brand-dark">
             {payments.length}
           </p>
         </div>
 
-        <div className="rounded-xl border border-gray-200 bg-white p-5">
+        <div className="card">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-gray-500">Successful Payments</p>
-            <CheckCircle2 className="text-green-600" size={20} />
+            <p className="text-sm text-brand-muted">Successful Payments</p>
+            <CheckCircle2 className="text-emerald-600" size={20} />
           </div>
-          <p className="mt-3 text-2xl font-semibold text-gray-900">
+          <p className="mt-3 text-2xl font-semibold text-brand-dark">
             {successfulPayments.length}
           </p>
         </div>
 
-        <div className="rounded-xl border border-gray-200 bg-white p-5">
+        <div className="card">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-gray-500">Total Paid</p>
-            <CreditCard className="text-gray-400" size={20} />
+            <p className="text-sm text-brand-muted">Total Paid</p>
+            <CreditCard className="text-brand-muted" size={20} />
           </div>
-          <p className="mt-3 text-2xl font-semibold text-gray-900">
+          <p className="mt-3 text-2xl font-semibold text-brand-dark">
             {formatAmount(totalPaid)}
           </p>
         </div>
@@ -191,57 +191,57 @@ const PaymentHistory = () => {
 
       {/* Error */}
       {(loadError || historyError) && (
-        <div className="flex items-center gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="error-message flex items-center gap-3 rounded-lg border border-red-200 bg-red-50 p-4">
           <AlertCircle size={18} />
           <span>{loadError || historyError}</span>
         </div>
       )}
 
       {/* Payment Table */}
-      <div className="overflow-hidden rounded-xl border border-gray-200 bg-white">
-        <div className="border-b border-gray-200 px-5 py-4">
-          <h2 className="font-semibold text-gray-900">
+      <div className="card overflow-hidden p-0">
+        <div className="border-b border-brand-border px-5 py-4">
+          <h2 className="section-title mb-0">
             Transactions
           </h2>
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="page-description mt-1 text-xs">
             Your most recent payments appear first.
           </p>
         </div>
 
         {historyLoading && payments.length === 0 ? (
-          <div className="flex flex-col items-center justify-center gap-3 py-16 text-gray-500">
+          <div className="empty-state flex flex-col items-center justify-center gap-3 py-16">
             <Loader2 size={28} className="animate-spin" />
             <p className="text-sm">Loading payment history...</p>
           </div>
         ) : payments.length === 0 ? (
-          <div className="flex flex-col items-center justify-center px-5 py-16 text-center">
-            <div className="mb-3 rounded-full bg-gray-100 p-4">
-              <Receipt size={28} className="text-gray-400" />
+          <div className="empty-state flex flex-col items-center justify-center px-5 py-16">
+            <div className="mb-3 rounded-full bg-brand-bg p-4">
+              <Receipt size={28} className="text-brand-muted" />
             </div>
-            <h3 className="font-medium text-gray-900">
+            <h3 className="font-medium text-brand-dark">
               No transactions found
             </h3>
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-brand-muted">
               Your payment transactions will appear here.
             </p>
           </div>
         ) : (
           <>
             {/* Desktop table */}
-            <div className="hidden overflow-x-auto md:block">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+            <div className="table-container hidden rounded-none border-0 md:block">
+              <table className="table">
+                <thead className="text-xs uppercase tracking-wide">
                   <tr>
-                    <th className="px-5 py-3 font-medium">Transaction</th>
-                    <th className="px-5 py-3 font-medium">Purpose</th>
-                    <th className="px-5 py-3 font-medium">Date</th>
-                    <th className="px-5 py-3 font-medium">Gateway</th>
-                    <th className="px-5 py-3 font-medium">Amount</th>
-                    <th className="px-5 py-3 font-medium">Status</th>
+                    <th>Transaction</th>
+                    <th>Purpose</th>
+                    <th>Date</th>
+                    <th>Gateway</th>
+                    <th>Amount</th>
+                    <th>Status</th>
                   </tr>
                 </thead>
 
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-brand-border">
                   {payments.map((payment) => {
                     const status = getStatusDetails(payment.status);
                     const StatusIcon = status.icon;
@@ -249,30 +249,30 @@ const PaymentHistory = () => {
                     return (
                       <tr
                         key={payment.tran_id}
-                        className="transition hover:bg-gray-50"
+                        className="transition hover:bg-brand-bg"
                       >
                         <td className="px-5 py-4">
-                          <p className="font-medium text-gray-900">
+                          <p className="font-medium text-brand-dark">
                             {payment.tran_id}
                           </p>
-                          <p className="mt-1 text-xs text-gray-400">
+                          <p className="mt-1 text-xs text-brand-muted">
                             {payment.projectId}
                           </p>
                         </td>
 
-                        <td className="px-5 py-4 text-gray-700">
+                        <td className="px-5 py-4 text-foreground">
                           {payment.description || payment.purpose || "—"}
                         </td>
 
-                        <td className="px-5 py-4 text-gray-600">
+                        <td className="px-5 py-4 text-brand-muted">
                           {formatDate(payment.createdAt)}
                         </td>
 
-                        <td className="px-5 py-4 capitalize text-gray-600">
+                        <td className="px-5 py-4 capitalize text-brand-muted">
                           {payment.gateway || "—"}
                         </td>
 
-                        <td className="px-5 py-4 font-medium text-gray-900">
+                        <td className="px-5 py-4 font-medium text-brand-dark">
                           {formatAmount(payment.amount, payment.currency)}
                         </td>
 
@@ -292,7 +292,7 @@ const PaymentHistory = () => {
             </div>
 
             {/* Mobile cards */}
-            <div className="divide-y divide-gray-100 md:hidden">
+            <div className="divide-y divide-brand-border md:hidden">
               {payments.map((payment) => {
                 const status = getStatusDetails(payment.status);
                 const StatusIcon = status.icon;
@@ -301,10 +301,10 @@ const PaymentHistory = () => {
                   <div key={payment.tran_id} className="space-y-3 p-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="break-all text-sm font-medium text-gray-900">
+                        <p className="break-all text-sm font-medium text-brand-dark">
                           {payment.tran_id}
                         </p>
-                        <p className="mt-1 text-xs text-gray-500">
+                        <p className="mt-1 text-xs text-brand-muted">
                           {payment.description || payment.purpose || "Payment"}
                         </p>
                       </div>
@@ -318,13 +318,13 @@ const PaymentHistory = () => {
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <p className="text-xs text-gray-500">Amount</p>
-                      <p className="font-semibold text-gray-900">
+                      <p className="text-xs text-brand-muted">Amount</p>
+                      <p className="font-semibold text-brand-dark">
                         {formatAmount(payment.amount, payment.currency)}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between text-xs text-gray-500">
+                    <div className="flex items-center justify-between text-xs text-brand-muted">
                       <span className="capitalize">
                         {payment.gateway || "—"}
                       </span>

@@ -36,8 +36,7 @@ const formatDate = (date) => {
   });
 };
 
-const inputClass =
-  "w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-gray-900 outline-none transition focus:border-gray-900 focus:ring-1 focus:ring-gray-900";
+const inputClass = "input";
 
 const Notices = () => {
   const {
@@ -174,21 +173,21 @@ const Notices = () => {
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 p-4 sm:p-6">
+    <main className="page-container min-h-screen bg-brand-bg">
       <div className="mx-auto max-w-6xl space-y-6">
 
         {/* HEADER */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="page-header mb-0">
           <div className="flex items-center gap-3">
-            <div className="rounded-xl bg-gray-900 p-3 text-white">
+            <div className="rounded-xl bg-brand-dark p-3 text-white">
               <Megaphone size={22} />
             </div>
 
             <div>
-              <h1 className="text-xl font-bold text-gray-900">
+              <h1 className="page-title">
                 Notices
               </h1>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="page-description">
                 Create and manage institute announcements.
               </p>
             </div>
@@ -200,7 +199,7 @@ const Notices = () => {
               setShowForm((value) => !value);
               setSubmitError("");
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-gray-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-gray-800"
+            className="btn btn-primary"
           >
             {showForm ? <X size={16} /> : <Plus size={16} />}
             {showForm ? "Close Form" : "Create Notice"}
@@ -209,7 +208,7 @@ const Notices = () => {
 
         {/* NOTIFICATIONS */}
         {success && (
-          <div className="flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 p-3 text-xs text-green-700">
+          <div className="success-message flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-xs">
             <CheckCircle2 size={16} />
             {success}
             <button
@@ -224,31 +223,31 @@ const Notices = () => {
         )}
 
         {submitError && (
-          <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+          <div className="error-message flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-xs">
             <AlertCircle size={16} />
             {submitError}
           </div>
         )}
 
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-xs text-red-700">
+          <div className="error-message rounded-lg border border-red-200 bg-red-50 p-3 text-xs">
             Unable to load notices.
           </div>
         )}
 
         {/* CREATE NOTICE */}
         {showForm && (
-          <section className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
-            <h2 className="mb-1 text-base font-bold text-gray-900">
+          <section className="card sm:p-7">
+            <h2 className="section-title mb-1">
               Create Notice
             </h2>
-            <p className="mb-6 text-xs text-gray-500">
+            <p className="page-description mb-6 text-xs">
               Write an announcement for your institution.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">
+                <label className="text-xs font-semibold text-foreground">
                   Notice Title *
                 </label>
                 <input
@@ -261,7 +260,7 @@ const Notices = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-700">
+                <label className="text-xs font-semibold text-foreground">
                   Notice Content *
                 </label>
                 <textarea
@@ -276,7 +275,7 @@ const Notices = () => {
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-700">
+                  <label className="text-xs font-semibold text-foreground">
                     Publication Date
                   </label>
                   <input
@@ -290,20 +289,20 @@ const Notices = () => {
                   />
                 </div>
 
-                <label className="flex cursor-pointer items-center gap-2 self-center text-xs font-medium text-gray-700">
+                <label className="flex cursor-pointer items-center gap-2 self-center text-xs font-medium text-foreground">
                   <input
                     type="checkbox"
                     checked={form.pinned}
                     onChange={(e) =>
                       updateForm("pinned", e.target.checked)
                     }
-                    className="h-4 w-4 rounded border-gray-300"
+                    className="h-4 w-4 rounded border-brand-border"
                   />
                   Pin this notice
                 </label>
               </div>
 
-              <div className="flex justify-end gap-3 border-t border-gray-100 pt-5">
+              <div className="flex justify-end gap-3 border-t border-brand-border pt-5">
                 <button
                   type="button"
                   disabled={saving}
@@ -311,7 +310,7 @@ const Notices = () => {
                     resetForm();
                     setShowForm(false);
                   }}
-                  className="rounded-lg border border-gray-200 px-4 py-2.5 text-xs font-semibold text-gray-600 hover:bg-gray-50 disabled:opacity-50"
+                  className="rounded-lg border border-brand-border px-4 py-2.5 text-xs font-semibold text-brand-muted hover:bg-brand-bg disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -319,7 +318,7 @@ const Notices = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex items-center gap-2 rounded-lg bg-gray-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-gray-800 disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-lg bg-brand-dark px-5 py-2.5 text-xs font-semibold text-white hover:bg-brand-dark-hover disabled:opacity-50"
                 >
                   {saving && (
                     <Loader2 size={15} className="animate-spin" />
@@ -332,13 +331,13 @@ const Notices = () => {
         )}
 
         {/* NOTICE HISTORY */}
-        <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-          <div className="flex flex-col justify-between gap-4 border-b border-gray-100 p-5 sm:flex-row sm:items-center">
+        <section className="overflow-hidden rounded-xl border border-brand-border bg-brand-card shadow-sm">
+          <div className="flex flex-col justify-between gap-4 border-b border-brand-border p-5 sm:flex-row sm:items-center">
             <div>
-              <h2 className="text-base font-bold text-gray-900">
+              <h2 className="text-base font-bold text-brand-dark">
                 Published Notices
               </h2>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-brand-muted">
                 All institute announcements.
               </p>
             </div>
@@ -346,7 +345,7 @@ const Notices = () => {
             <div className="relative sm:w-72">
               <Search
                 size={16}
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
               />
               <input
                 value={search}
@@ -358,35 +357,35 @@ const Notices = () => {
           </div>
 
           {loading ? (
-            <div className="flex items-center justify-center gap-2 p-12 text-sm text-gray-500">
+            <div className="flex items-center justify-center gap-2 p-12 text-sm text-brand-muted">
               <Loader2 size={18} className="animate-spin" />
               Loading notices...
             </div>
           ) : filteredNotices.length === 0 ? (
             <div className="p-12 text-center">
-              <Megaphone size={35} className="mx-auto text-gray-300" />
-              <h3 className="mt-3 text-sm font-semibold text-gray-800">
+              <Megaphone size={35} className="mx-auto text-brand-muted/50" />
+              <h3 className="mt-3 text-sm font-semibold text-foreground">
                 No notices found
               </h3>
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-brand-muted">
                 {assets.length
                   ? "Try a different search."
                   : "Create your first institute announcement."}
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-gray-100">
+            <div className="divide-y divide-brand-border">
               {filteredNotices.map((notice) => {
                 const data = notice.data || {};
 
                 return (
                   <div
                     key={notice.id || notice._id}
-                    className="flex items-start justify-between gap-4 p-5 transition hover:bg-gray-50"
+                    className="flex items-start justify-between gap-4 p-5 transition hover:bg-brand-bg"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <h3 className="text-sm font-semibold text-gray-900">
+                        <h3 className="text-sm font-semibold text-brand-dark">
                           {data.title || "Untitled notice"}
                         </h3>
 
@@ -398,11 +397,11 @@ const Notices = () => {
                         )}
                       </div>
 
-                      <p className="mt-2 line-clamp-2 whitespace-pre-line text-xs leading-5 text-gray-500">
+                      <p className="mt-2 line-clamp-2 whitespace-pre-line text-xs leading-5 text-brand-muted">
                         {data.content}
                       </p>
 
-                      <p className="mt-3 flex items-center gap-1 text-[11px] text-gray-400">
+                      <p className="mt-3 flex items-center gap-1 text-[11px] text-brand-muted">
                         <CalendarDays size={12} />
                         {formatDate(data.publishDate)}
                       </p>
@@ -413,7 +412,7 @@ const Notices = () => {
                         type="button"
                         onClick={() => setSelectedNotice(notice)}
                         title="View notice"
-                        className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-900"
+                        className="rounded-lg p-2 text-brand-muted hover:bg-brand-bg hover:text-brand-dark"
                       >
                         <Eye size={16} />
                       </button>
@@ -422,7 +421,7 @@ const Notices = () => {
                         type="button"
                         onClick={() => handleDelete(notice)}
                         title="Delete notice"
-                        className="rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-600"
+                        className="rounded-lg p-2 text-brand-muted hover:bg-red-50 hover:text-red-600"
                       >
                         <Trash2 size={16} />
                       </button>
@@ -433,7 +432,7 @@ const Notices = () => {
             </div>
           )}
 
-          <div className="border-t border-gray-100 bg-gray-50 px-5 py-3 text-[11px] text-gray-500">
+          <div className="border-t border-brand-border bg-brand-bg px-5 py-3 text-[11px] text-brand-muted">
             Showing {filteredNotices.length} of {assets.length} notices
           </div>
         </section>
@@ -441,14 +440,14 @@ const Notices = () => {
 
       {/* NOTICE DETAILS */}
       {selectedNotice && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-xl rounded-xl bg-white p-6 shadow-xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-brand-dark/40 p-4">
+          <div className="w-full max-w-xl rounded-xl bg-brand-card p-6 shadow-xl">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 className="text-lg font-bold text-gray-900">
+                <h2 className="text-lg font-bold text-brand-dark">
                   {selectedNotice.data?.title}
                 </h2>
-                <p className="mt-2 flex items-center gap-1 text-xs text-gray-400">
+                <p className="mt-2 flex items-center gap-1 text-xs text-brand-muted">
                   <CalendarDays size={13} />
                   {formatDate(selectedNotice.data?.publishDate)}
                 </p>
@@ -457,13 +456,13 @@ const Notices = () => {
               <button
                 type="button"
                 onClick={() => setSelectedNotice(null)}
-                className="rounded-lg p-2 text-gray-400 hover:bg-gray-100"
+                className="rounded-lg p-2 text-brand-muted hover:bg-brand-bg"
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div className="mt-5 max-h-[60vh] overflow-y-auto whitespace-pre-wrap text-sm leading-7 text-gray-700">
+            <div className="mt-5 max-h-[60vh] overflow-y-auto whitespace-pre-wrap text-sm leading-7 text-foreground">
               {selectedNotice.data?.content}
             </div>
           </div>

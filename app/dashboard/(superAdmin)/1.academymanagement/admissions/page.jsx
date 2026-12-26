@@ -169,13 +169,13 @@ const getStatusStyle = (status) => {
       return "bg-emerald-50 text-emerald-700 ring-emerald-200";
 
     case "open":
-      return "bg-blue-50 text-blue-700 ring-blue-200";
+      return "bg-brand-primary/10 text-brand-primary ring-brand-primary/20";
 
     case "completed":
       return "bg-violet-50 text-violet-700 ring-violet-200";
 
     case "closed":
-      return "bg-zinc-100 text-zinc-600 ring-zinc-200";
+      return "bg-brand-bg text-brand-muted ring-brand-border";
 
     default:
       return "bg-amber-50 text-amber-700 ring-amber-200";
@@ -227,7 +227,7 @@ const uniqueCaseInsensitiveStrings = (values) => {
 
 const FilterSelect = ({ id, label, value, onChange, options }) => (
   <div className="min-w-0 space-y-1.5">
-    <label htmlFor={id} className="text-[11px] font-semibold text-zinc-500">
+    <label htmlFor={id} className="text-[11px] font-semibold text-brand-muted">
       {label}
     </label>
 
@@ -235,7 +235,7 @@ const FilterSelect = ({ id, label, value, onChange, options }) => (
       id={id}
       value={value}
       onChange={(event) => onChange(event.target.value)}
-      className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-xs font-medium text-zinc-700 outline-none transition focus:border-zinc-400 focus:ring-2 focus:ring-zinc-100"
+      className="w-full rounded-lg border border-brand-border bg-brand-card px-3 py-2.5 text-xs font-medium text-foreground outline-none transition focus:border-brand-muted/50 focus:ring-2 focus:ring-brand-border"
     >
       {options.map((option) => (
         <option key={option.value} value={option.value}>
@@ -247,23 +247,23 @@ const FilterSelect = ({ id, label, value, onChange, options }) => (
 );
 
 const StatCard = ({ label, value, icon: Icon, description }) => (
-  <div className="rounded-xl border border-zinc-200 bg-white p-4">
+  <div className="rounded-xl border border-brand-border bg-brand-card p-4">
     <div className="flex items-center justify-between">
-      <p className="text-xs font-medium text-zinc-500">
+      <p className="text-xs font-medium text-brand-muted">
         {label}
       </p>
 
-      <div className="rounded-lg bg-zinc-100 p-2 text-zinc-600">
+      <div className="rounded-lg bg-brand-bg p-2 text-brand-muted">
         <Icon size={16} />
       </div>
     </div>
 
-    <p className="mt-3 text-2xl font-bold tracking-tight text-zinc-950">
+    <p className="mt-3 text-2xl font-bold tracking-tight text-brand-dark">
       {value}
     </p>
 
     {description && (
-      <p className="mt-1 text-[11px] text-zinc-400">
+      <p className="mt-1 text-[11px] text-brand-muted">
         {description}
       </p>
     )}
@@ -664,22 +664,22 @@ const Admissions = () => {
   // ----------------------------------------------------------
 
   return (
-    <div className="mx-auto min-h-screen max-w-7xl space-y-6 bg-zinc-50 p-4 sm:p-6">
+    <div className="page-container mx-auto min-h-screen max-w-7xl space-y-6 bg-brand-bg">
 
       {/* HEADER */}
 
-      <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="card page-header mb-0">
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-white">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-dark text-white">
             <Layers size={20} />
           </div>
 
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
+            <h1 className="page-title">
               Class Admission
             </h1>
 
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="page-description">
               Manage batches, assigned teachers and enrolled students.
             </p>
           </div>
@@ -690,7 +690,7 @@ const Admissions = () => {
             type="button"
             onClick={handleRefreshAll}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-xs font-semibold text-zinc-600 transition hover:bg-zinc-50 disabled:opacity-50"
+            className="btn btn-secondary"
           >
             <RefreshCw
               size={14}
@@ -701,7 +701,7 @@ const Admissions = () => {
 
           <Link
             href={CREATE_BATCH_PATH}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-950 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-zinc-800"
+            className="btn btn-primary"
           >
             <Plus size={15} />
             Create New Batch
@@ -712,7 +712,7 @@ const Admissions = () => {
       {/* ERROR */}
 
       {combinedError && (
-        <div className="flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700">
+        <div className="error-message flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4">
           <AlertCircle
             size={18}
             className="mt-0.5 shrink-0"
@@ -767,16 +767,16 @@ const Admissions = () => {
 
       {/* FILTER PANEL */}
 
-      <div className="space-y-4 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm">
+      <div className="card space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Filter size={16} className="text-zinc-500" />
+            <Filter size={16} className="text-brand-muted" />
 
-            <h2 className="text-sm font-bold text-zinc-900">
+            <h2 className="section-title mb-0 text-sm font-bold">
               Filters
             </h2>
 
-            <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[10px] font-semibold text-zinc-500">
+            <span className="badge badge-neutral text-[10px]">
               {filteredBatches.length} results
             </span>
           </div>
@@ -785,7 +785,7 @@ const Admissions = () => {
             <button
               type="button"
               onClick={clearFilters}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 transition hover:text-red-600"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-muted transition hover:text-red-600"
             >
               <X size={13} />
               Clear filters
@@ -798,7 +798,7 @@ const Admissions = () => {
         <div className="relative">
           <Search
             size={16}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
           />
 
           <input
@@ -808,7 +808,7 @@ const Admissions = () => {
               setSearch(event.target.value)
             }
             placeholder="Search batch name, code, class or teacher..."
-            className="w-full rounded-lg border border-zinc-200 bg-white py-2.5 pl-9 pr-3 text-xs outline-none transition placeholder:text-zinc-400 focus:border-zinc-400 focus:ring-2 focus:ring-zinc-100"
+            className="w-full rounded-lg border border-brand-border bg-brand-card py-2.5 pl-9 pr-3 text-xs outline-none transition placeholder:text-brand-muted focus:border-brand-muted/50 focus:ring-2 focus:ring-brand-border"
           />
         </div>
 
@@ -926,21 +926,21 @@ const Admissions = () => {
 
       {/* BATCH TABLE */}
 
-      <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 px-5 py-4">
+      <div className="overflow-hidden rounded-xl border border-brand-border bg-brand-card shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-brand-border px-5 py-4">
           <div>
-            <h2 className="text-sm font-bold text-zinc-900">
+            <h2 className="text-sm font-bold text-brand-dark">
               Class Batches
             </h2>
 
-            <p className="mt-1 text-[11px] text-zinc-500">
+            <p className="mt-1 text-[11px] text-brand-muted">
               Showing {filteredBatches.length} of {batches.length} loaded batches
             </p>
           </div>
         </div>
 
         {loading && batches.length === 0 ? (
-          <div className="flex items-center justify-center gap-2 p-12 text-xs text-zinc-500">
+          <div className="flex items-center justify-center gap-2 p-12 text-xs text-brand-muted">
             <RefreshCw
               size={16}
               className="animate-spin"
@@ -949,15 +949,15 @@ const Admissions = () => {
           </div>
         ) : filteredBatches.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-5 py-14 text-center">
-            <div className="mb-3 rounded-xl bg-zinc-100 p-3 text-zinc-500">
+            <div className="mb-3 rounded-xl bg-brand-bg p-3 text-brand-muted">
               <Layers size={24} />
             </div>
 
-            <h3 className="text-sm font-bold text-zinc-800">
+            <h3 className="text-sm font-bold text-foreground">
               No batches found
             </h3>
 
-            <p className="mt-1 max-w-sm text-xs text-zinc-500">
+            <p className="mt-1 max-w-sm text-xs text-brand-muted">
               {batches.length === 0
                 ? "You haven't created any batches yet."
                 : "Try changing your filters or search terms."}
@@ -967,14 +967,14 @@ const Admissions = () => {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-4 rounded-lg border border-zinc-200 px-3 py-2 text-xs font-semibold text-zinc-700 hover:bg-zinc-50"
+                className="mt-4 rounded-lg border border-brand-border px-3 py-2 text-xs font-semibold text-foreground hover:bg-brand-bg"
               >
                 Clear filters
               </button>
             ) : (
               <Link
                 href={CREATE_BATCH_PATH}
-                className="mt-4 inline-flex items-center rounded-lg bg-zinc-950 px-4 py-2 text-xs font-semibold text-white hover:bg-zinc-800"
+                className="mt-4 inline-flex items-center rounded-lg bg-brand-dark px-4 py-2 text-xs font-semibold text-white hover:bg-brand-dark-hover"
               >
                 Create your first batch
               </Link>
@@ -983,8 +983,8 @@ const Admissions = () => {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1050px] text-left">
-              <thead className="bg-zinc-50">
-                <tr className="border-b border-zinc-200">
+              <thead className="bg-brand-bg">
+                <tr className="border-b border-brand-border">
                   {[
                     "Batch",
                     "Class",
@@ -998,7 +998,7 @@ const Admissions = () => {
                   ].map((heading) => (
                     <th
                       key={heading}
-                      className="whitespace-nowrap px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-zinc-500"
+                      className="whitespace-nowrap px-4 py-3 text-[10px] font-bold uppercase tracking-wider text-brand-muted"
                     >
                       {heading}
                     </th>
@@ -1006,21 +1006,21 @@ const Admissions = () => {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-zinc-100">
+              <tbody className="divide-y divide-brand-border">
                 {filteredBatches.map((batch) => {
                   const item = batch._view;
 
                   return (
                     <tr
                       key={item.id}
-                      className="transition hover:bg-zinc-50/70"
+                      className="transition hover:bg-brand-bg/70"
                     >
                       <td className="px-4 py-4">
-                        <p className="text-xs font-bold text-zinc-900">
+                        <p className="text-xs font-bold text-brand-dark">
                           {item.batchName}
                         </p>
 
-                        <p className="mt-1 text-[10px] text-zinc-400">
+                        <p className="mt-1 text-[10px] text-brand-muted">
                           {item.batchCode}
                         </p>
                       </td>
@@ -1029,17 +1029,17 @@ const Admissions = () => {
                         <div className="flex items-center gap-2">
                           <GraduationCap
                             size={15}
-                            className="text-zinc-400"
+                            className="text-brand-muted"
                           />
 
-                          <span className="text-xs font-medium text-zinc-700">
+                          <span className="text-xs font-medium text-foreground">
                             {item.className}
                           </span>
                         </div>
                       </td>
 
                       <td className="px-4 py-4">
-                        <span className="text-xs text-zinc-700">
+                        <span className="text-xs text-foreground">
                           {item.year}
                         </span>
                       </td>
@@ -1048,14 +1048,14 @@ const Admissions = () => {
                         <div className="flex items-center gap-2">
                           <User
                             size={14}
-                            className="text-zinc-400"
+                            className="text-brand-muted"
                           />
 
                           <span
                             className={`text-xs ${
                               item.teacher === "Not assigned"
-                                ? "italic text-zinc-400"
-                                : "font-medium text-zinc-700"
+                                ? "italic text-brand-muted"
+                                : "font-medium text-foreground"
                             }`}
                           >
                             {item.teacher}
@@ -1067,11 +1067,11 @@ const Admissions = () => {
                         <div className="flex items-center gap-2">
                           <Users
                             size={14}
-                            className="text-zinc-400"
+                            className="text-brand-muted"
                           />
 
                           <div>
-                            <p className="text-xs font-semibold text-zinc-800">
+                            <p className="text-xs font-semibold text-foreground">
                               {item.enrolled}
                               {item.capacity !== null
                                 ? ` / ${item.capacity}`
@@ -1079,7 +1079,7 @@ const Admissions = () => {
                             </p>
 
                             {item.capacity !== null && (
-                              <p className={`mt-0.5 text-[10px] ${item.isFull ? "font-medium text-amber-600" : "text-zinc-400"}`}>
+                              <p className={`mt-0.5 text-[10px] ${item.isFull ? "font-medium text-amber-600" : "text-brand-muted"}`}>
                                 {item.isFull ? "Full" : `${item.available} seats left`}
                               </p>
                             )}
@@ -1091,12 +1091,12 @@ const Admissions = () => {
                         <div className="flex items-center gap-2">
                           <Clock
                             size={14}
-                            className="shrink-0 text-zinc-400"
+                            className="shrink-0 text-brand-muted"
                           />
 
                           <span
                             title={item.schedule}
-                            className="max-w-[150px] truncate text-xs text-zinc-600"
+                            className="max-w-[150px] truncate text-xs text-brand-muted"
                           >
                             {item.schedule}
                           </span>
@@ -1107,10 +1107,10 @@ const Admissions = () => {
                         <div className="flex items-center gap-2">
                           <CalendarDays
                             size={14}
-                            className="text-zinc-400"
+                            className="text-brand-muted"
                           />
 
-                          <span className="whitespace-nowrap text-xs text-zinc-600">
+                          <span className="whitespace-nowrap text-xs text-brand-muted">
                             {getDateLabel(item.startDate)}
                           </span>
                         </div>
@@ -1130,13 +1130,13 @@ const Admissions = () => {
                         {item.realId ? (
                           <Link
                             href={`${MANAGE_BATCH_BASE_PATH}/${encodeURIComponent(item.realId)}`}
-                            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-950 px-3 py-2 text-[10px] font-semibold text-white transition hover:bg-zinc-700"
+                            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-brand-dark px-3 py-2 text-[10px] font-semibold text-white transition hover:bg-zinc-700"
                           >
                             Manage Students
                             <ChevronRight size={13} />
                           </Link>
                         ) : (
-                          <span className="inline-flex items-center rounded-lg bg-zinc-100 px-3 py-2 text-[10px] font-semibold text-zinc-400">
+                          <span className="inline-flex items-center rounded-lg bg-brand-bg px-3 py-2 text-[10px] font-semibold text-brand-muted">
                             Unavailable
                           </span>
                         )}
@@ -1152,7 +1152,7 @@ const Admissions = () => {
 
       {/* FOOTNOTE */}
 
-      <p className="text-[10px] text-zinc-400">
+      <p className="text-[10px] text-brand-muted">
         Filters and statistics are calculated from the records currently loaded.
         Enrollment totals exclude historical enrollment statuses such as promoted,
         transferred, completed and withdrawn.

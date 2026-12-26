@@ -106,7 +106,7 @@ const Items = () => {
     if (loading) {
 
         return (
-            <div>
+            <div className="page-container empty-state">
                 Loading...
             </div>
         );
@@ -117,8 +117,10 @@ const Items = () => {
     if (error) {
 
         return (
-            <div>
-                Failed to load packages.
+            <div className="page-container">
+                <div className="card error-message">
+                    Failed to load packages.
+                </div>
             </div>
         );
 
@@ -127,18 +129,18 @@ const Items = () => {
 
     return (
 
-        <div className="mx-auto max-w-6xl p-6">
+        <div className="page-container mx-auto max-w-6xl">
 
-            <div className="mb-8">
+            <div className="page-header">
+                <div>
+                    <h1 className="page-title">
+                        Packages
+                    </h1>
 
-                <h1 className="text-2xl font-bold text-zinc-950">
-                    Packages
-                </h1>
-
-                <p className="mt-1 text-sm text-zinc-500">
-                    Choose a package that fits your needs.
-                </p>
-
+                    <p className="page-description">
+                        Choose a package that fits your needs.
+                    </p>
+                </div>
             </div>
 
 
@@ -169,20 +171,20 @@ const Items = () => {
 
                         <div
                             key={item._id}
-                            className="flex flex-col rounded-xl border border-zinc-200 bg-white p-6 shadow-sm"
+                            className="card flex flex-col"
                         >
 
                             <div className="flex-1">
 
-                                <h2 className="text-lg font-semibold text-zinc-950">
+                                <h2 className="text-lg font-semibold text-brand-dark">
                                     {name}
                                 </h2>
 
-                                <p className="mt-2 text-sm leading-6 text-zinc-500">
+                                <p className="mt-2 text-sm leading-6 text-brand-muted">
                                     {description}
                                 </p>
 
-                                <p className="mt-5 text-2xl font-bold text-zinc-950">
+                                <p className="mt-5 text-2xl font-bold text-brand-dark">
                                     BDT {amount.toFixed(2)}
                                 </p>
 
@@ -196,10 +198,10 @@ const Items = () => {
                                         item
                                     )
                                 }
-                                className={`mt-6 flex w-full items-center justify-center gap-2 rounded-lg py-3 text-sm font-semibold text-white transition-all duration-200 ${
+                                className={`btn mt-6 w-full transition-all duration-200 ${
                                     isAdded
-                                        ? "scale-[0.98] bg-green-600"
-                                        : "bg-zinc-950 hover:bg-zinc-800"
+                                        ? "scale-[0.98] bg-emerald-600 text-white"
+                                        : "btn-primary"
                                 }`}
                             >
 

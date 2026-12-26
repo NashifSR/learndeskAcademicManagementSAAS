@@ -6,7 +6,10 @@ import { useRouter } from "next/navigation";
 
 import UniversalDataCollectionTemplate from "@/API/ui/UniversalDataCollectionTemplate";
 import useAssets from "@/API/useAssets";
-import { PROGRAMME_LEVELS } from "./programmeConfig";
+import {
+  PROGRAMME_LEVELS,
+  getProgrammeSubjects,
+} from "./programmeConfig";
 import { FEE_FORM_FIELDS, FEE_INITIAL_DATA } from "./feeConfig";
 
 import {
@@ -30,6 +33,33 @@ const getProfileData = (profile) => {
 
   return profile;
 };
+
+const SUBJECT_FORM_FIELDS = [
+  {
+    name: "name",
+    label: "Subject Name",
+    type: "text",
+    required: true,
+    placeholder: "e.g. Bangla",
+  },
+  {
+    name: "code",
+    label: "Subject Code",
+    type: "text",
+    required: true,
+    placeholder: "e.g. BAN",
+  },
+  {
+    name: "type",
+    label: "Subject Type",
+    type: "select",
+    required: true,
+    options: [
+      { label: "Compulsory", value: "compulsory" },
+      { label: "Optional", value: "optional" },
+    ],
+  },
+];
 
 const CLASS_FORM_FIELDS = [
   {
@@ -106,6 +136,16 @@ const CLASS_FORM_FIELDS = [
     rows: 3,
   },
   {
+    name: "subjects",
+    label: "Subjects",
+    type: "repeater",
+    required: false,
+    fullWidth: true,
+    itemLabel: "Subject",
+    addLabel: "Add Subject",
+    fields: SUBJECT_FORM_FIELDS,
+  },
+  {
     name: "fees",
     label: "Fee Structure",
     type: "repeater",
@@ -156,6 +196,9 @@ const CreateClass = () => {
       defaultCapacity: 40,
       status: "active",
       description: "",
+      subjects: gradeDetails
+        ? getProgrammeSubjects("general", gradeDetails.value)
+        : [],
       fees: [{ ...FEE_INITIAL_DATA }],
     }),
     [gradeDetails, profileData.defaultMedium],
@@ -163,9 +206,9 @@ const CreateClass = () => {
 
   if (profileLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-zinc-50">
-        <Loader2 className="h-6 w-6 animate-spin text-zinc-500" />
-        <span className="ml-2 text-xs text-zinc-500">
+      <div className="flex min-h-screen items-center justify-center bg-brand-bg">
+        <Loader2 className="h-6 w-6 animate-spin text-brand-muted" />
+        <span className="ml-2 text-xs text-brand-muted">
           Loading institute profile...
         </span>
       </div>
@@ -174,14 +217,14 @@ const CreateClass = () => {
 
   if (profileError) {
     return (
-      <div className="min-h-screen bg-zinc-50 p-6">
-        <div className="mx-auto max-w-3xl rounded-xl border border-red-200 bg-white p-6">
+      <div className="min-h-screen bg-brand-bg p-6">
+        <div className="mx-auto max-w-3xl rounded-xl border border-red-200 bg-brand-card p-6">
           <div className="flex items-center gap-2 text-sm font-semibold text-red-700">
             <AlertCircle size={18} />
             Could not load institute profile.
           </div>
 
-          <p className="mt-2 text-xs text-zinc-500">
+          <p className="mt-2 text-xs text-brand-muted">
             {profileError?.message || "Please try again."}
           </p>
         </div>
@@ -190,27 +233,27 @@ const CreateClass = () => {
   }
 
   return (
-    <div className="mx-auto min-h-screen max-w-5xl space-y-6 bg-zinc-50 p-6">
-      <div className="flex flex-col gap-4 rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
+    <div className="mx-auto min-h-screen max-w-5xl space-y-6 bg-brand-bg p-6">
+      <div className="flex flex-col gap-4 rounded-xl border border-brand-border bg-brand-card p-6 shadow-sm">
         <button
           type="button"
           onClick={() => router.back()}
-          className="inline-flex w-fit items-center gap-2 text-xs font-semibold text-zinc-500 transition hover:text-zinc-950"
+          className="inline-flex w-fit items-center gap-2 text-xs font-semibold text-brand-muted transition hover:text-brand-dark"
         >
           <ArrowLeft size={16} />
           Back
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-sm">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-dark text-white shadow-sm">
             <School size={20} />
           </div>
 
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-zinc-950 sm:text-2xl">
+            <h1 className="text-xl font-bold tracking-tight text-brand-dark sm:text-2xl">
               Create New Class
             </h1>
-            <p className="mt-0.5 text-xs text-zinc-500">
+            <p className="mt-0.5 text-xs text-brand-muted">
               Define a reusable academic level for{" "}
               {profileData.name || "your institute"}.
             </p>
@@ -218,12 +261,12 @@ const CreateClass = () => {
         </div>
       </div>
 
-      <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-1 text-sm font-bold text-zinc-900">
+      <div className="rounded-xl border border-brand-border bg-brand-card p-6 shadow-sm">
+        <h2 className="mb-1 text-sm font-bold text-brand-dark">
           1. Select Class
         </h2>
 
-        <p className="mb-4 text-xs text-zinc-500">
+        <p className="mb-4 text-xs text-brand-muted">
           Choose the academic level you want to create.
         </p>
 
@@ -235,8 +278,8 @@ const CreateClass = () => {
               onClick={() => setSelectedGrade(grade.value)}
               className={`rounded-lg border p-4 text-left text-sm font-semibold transition ${
                 selectedGrade === grade.value
-                  ? "border-zinc-900 bg-zinc-900 text-white"
-                  : "border-zinc-200 bg-white text-zinc-700 hover:border-zinc-400"
+                  ? "border-brand-dark bg-brand-dark text-white"
+                  : "border-brand-border bg-brand-card text-foreground hover:border-brand-muted/50"
               }`}
             >
               {grade.label}
@@ -245,27 +288,27 @@ const CreateClass = () => {
         </div>
       </div>
 
-      <div className="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
-        <h2 className="mb-1 text-sm font-bold text-zinc-900">
-          2. Class Details & Fee Structure
+      <div className="rounded-xl border border-brand-border bg-brand-card p-6 shadow-sm">
+        <h2 className="mb-1 text-sm font-bold text-brand-dark">
+          2. Class Details, Subjects & Fees
         </h2>
 
-        <p className="mb-5 text-xs text-zinc-500">
-          Review the class information and configure its fees before saving.
+        <p className="mb-5 text-xs text-brand-muted">
+          Review the class information, customize its subjects, and configure fees before saving.
         </p>
 
         {gradeDetails ? (
           <>
-            <div className="mb-5 flex flex-wrap items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-4 py-3 text-xs text-zinc-600">
-              <span className="font-semibold text-zinc-900">Selected:</span>
+            <div className="mb-5 flex flex-wrap items-center gap-2 rounded-lg border border-brand-border bg-brand-bg px-4 py-3 text-xs text-brand-muted">
+              <span className="font-semibold text-brand-dark">Selected:</span>
 
-              <span className="rounded bg-white px-2 py-0.5 font-medium text-zinc-800 ring-1 ring-zinc-200">
+              <span className="rounded bg-brand-card px-2 py-0.5 font-medium text-foreground ring-1 ring-brand-border">
                 {gradeDetails.label}
               </span>
 
-              <span className="text-zinc-400">/</span>
+              <span className="text-brand-muted">/</span>
 
-              <span className="rounded bg-white px-2 py-0.5 font-medium text-zinc-800 ring-1 ring-zinc-200">
+              <span className="rounded bg-brand-card px-2 py-0.5 font-medium text-foreground ring-1 ring-brand-border">
                 {gradeDetails.code}
               </span>
             </div>
@@ -285,14 +328,14 @@ const CreateClass = () => {
             />
           </>
         ) : (
-          <div className="rounded-lg border border-dashed border-zinc-200 p-10 text-center">
-            <BookOpen size={30} className="mx-auto mb-3 text-zinc-400" />
+          <div className="rounded-lg border border-dashed border-brand-border p-10 text-center">
+            <BookOpen size={30} className="mx-auto mb-3 text-brand-muted" />
 
-            <p className="text-sm font-medium text-zinc-700">
+            <p className="text-sm font-medium text-foreground">
               Select a class to continue
             </p>
 
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-brand-muted">
               The class name and code will be generated from your selection.
             </p>
           </div>

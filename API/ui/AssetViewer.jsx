@@ -12,8 +12,8 @@ const AssetViewer = ({ type, title = "Asset Viewer", tableColumns = [] }) => {
   ============================================================ */
   if (loading && assets.length === 0) {
     return (
-      <div className="flex items-center gap-2 p-6 text-sm text-zinc-500">
-        <Loader2 className="h-4 w-4 animate-spin text-zinc-400" />
+      <div className="flex items-center gap-2 p-6 text-sm text-brand-muted">
+        <Loader2 className="h-4 w-4 animate-spin text-brand-muted" />
         <span>Loading record details...</span>
       </div>
     );
@@ -37,9 +37,9 @@ const AssetViewer = ({ type, title = "Asset Viewer", tableColumns = [] }) => {
   if (!assets || assets.length === 0) {
     return (
       <div className="py-8 text-center space-y-2">
-        <Building2 className="mx-auto h-8 w-8 text-zinc-300" />
-        <p className="text-xs text-zinc-500 font-medium">No record found for this asset category.</p>
-        <p className="text-[11px] text-zinc-400">Please configure your profile data using the setup button above.</p>
+        <Building2 className="mx-auto h-8 w-8 text-brand-muted/50" />
+        <p className="text-xs text-brand-muted font-medium">No record found for this asset category.</p>
+        <p className="text-[11px] text-brand-muted">Please configure your profile data using the setup button above.</p>
       </div>
     );
   }
@@ -51,9 +51,9 @@ const AssetViewer = ({ type, title = "Asset Viewer", tableColumns = [] }) => {
   return (
     <div className="space-y-4">
       {/* Header */}
-      <div className="border-b border-zinc-100 pb-3">
-        <h2 className="text-sm font-semibold tracking-tight text-zinc-900">{title}</h2>
-        <p className="text-[11px] text-zinc-500">
+      <div className="border-b border-brand-border pb-3">
+        <h2 className="text-sm font-semibold tracking-tight text-brand-dark">{title}</h2>
+        <p className="text-[11px] text-brand-muted">
           Verified read-only record (ID: {masterRecord.id || masterRecord._id || "N/A"})
         </p>
       </div>
@@ -71,12 +71,12 @@ const AssetViewer = ({ type, title = "Asset Viewer", tableColumns = [] }) => {
             return (
               <div
                 key={col.key}
-                className="rounded-lg border border-zinc-200/80 bg-zinc-50/50 p-3 transition-colors hover:bg-zinc-50"
+                className="rounded-lg border border-brand-border/80 bg-brand-bg/50 p-3 transition-colors hover:bg-brand-bg"
               >
-                <span className="block text-[11px] font-medium text-zinc-400 uppercase tracking-wider mb-1">
+                <span className="block text-[11px] font-medium text-brand-muted uppercase tracking-wider mb-1">
                   {col.label}
                 </span>
-                <span className="text-xs font-semibold text-zinc-900 break-words">
+                <span className="text-xs font-semibold text-brand-dark break-words">
                   {displayValue}
                 </span>
               </div>
@@ -89,12 +89,12 @@ const AssetViewer = ({ type, title = "Asset Viewer", tableColumns = [] }) => {
           {Object.entries(recordData).map(([key, val]) => (
             <div
               key={key}
-              className="rounded-lg border border-zinc-200/80 bg-zinc-50/50 p-3"
+              className="rounded-lg border border-brand-border/80 bg-brand-bg/50 p-3"
             >
-              <span className="block text-[11px] font-medium text-zinc-400 uppercase tracking-wider mb-1">
+              <span className="block text-[11px] font-medium text-brand-muted uppercase tracking-wider mb-1">
                 {key}
               </span>
-              <span className="text-xs font-semibold text-zinc-900 break-words">
+              <span className="text-xs font-semibold text-brand-dark break-words">
                 {typeof val === "object" ? JSON.stringify(val) : String(val || "—")}
               </span>
             </div>

@@ -14,7 +14,7 @@ const AssetTablePrime = ({ assets, onSelectAsset, onDeleteAsset, deletingId }) =
 
   if (assets.length === 0) {
     return (
-      <div className="rounded-xl border border-zinc-200 bg-white p-12 text-center text-sm text-zinc-500 shadow-sm">
+      <div className="card empty-state text-sm">
         No matching records found.
       </div>
     );
@@ -36,22 +36,22 @@ const AssetTablePrime = ({ assets, onSelectAsset, onDeleteAsset, deletingId }) =
           <div
             key={recordId}
             onClick={() => onSelectAsset(asset)}
-            className="group relative flex flex-col rounded-xl border border-zinc-200 bg-white p-5 shadow-sm transition-all hover:border-zinc-300 hover:shadow-md cursor-pointer"
+            className="card group relative flex cursor-pointer flex-col transition-all hover:border-brand-primary/40 hover:shadow-md"
           >
             {/* Horizontal Card Header */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-100">
+            <div className="flex flex-col justify-between gap-3 border-b border-brand-border pb-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-1.5 rounded-md bg-zinc-100 px-2.5 py-1 text-xs font-semibold text-zinc-800">
-                  <Layers size={12} className="text-zinc-500" />
+                <span className="badge badge-neutral gap-1.5 rounded-md">
+                  <Layers size={12} className="text-brand-muted" />
                   {asset.type || "Record"}
                 </span>
-                <span className="font-mono text-xs text-zinc-400">
+                <span className="font-mono text-xs text-brand-muted">
                   ID: {recordId || "—"}
                 </span>
               </div>
 
               <div className="flex items-center gap-3">
-                <span className="flex items-center gap-1 text-xs text-zinc-400">
+                <span className="flex items-center gap-1 text-xs text-brand-muted">
                   <Calendar size={12} />
                   {asset.createdAt ? new Date(asset.createdAt).toLocaleString() : "—"}
                 </span>
@@ -61,7 +61,7 @@ const AssetTablePrime = ({ assets, onSelectAsset, onDeleteAsset, deletingId }) =
                   <button
                     type="button"
                     onClick={(e) => toggleJsonView(recordId, e)}
-                    className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700"
+                    className="rounded-lg p-1.5 text-brand-muted transition hover:bg-brand-bg hover:text-foreground"
                     title={isJsonMode ? "Switch to structured view" : "Switch to raw JSON"}
                   >
                     {isJsonMode ? <LayoutGrid size={14} /> : <Code size={14} />}
@@ -72,7 +72,7 @@ const AssetTablePrime = ({ assets, onSelectAsset, onDeleteAsset, deletingId }) =
                     type="button"
                     disabled={isDeleting}
                     onClick={(e) => onDeleteAsset(recordId, e)}
-                    className="rounded-lg p-1.5 text-zinc-400 transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                    className="rounded-lg p-1.5 text-brand-muted transition hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                     title="Delete Record"
                   >
                     {isDeleting ? (
@@ -88,7 +88,7 @@ const AssetTablePrime = ({ assets, onSelectAsset, onDeleteAsset, deletingId }) =
             {/* Horizontal Card Body: Displays ALL Info */}
             <div className="pt-4">
               {isJsonMode ? (
-                <pre className="max-h-[300px] overflow-auto rounded-lg bg-zinc-900 p-4 font-mono text-xs text-zinc-200">
+                <pre className="max-h-[300px] overflow-auto rounded-lg bg-brand-dark p-4 font-mono text-xs text-zinc-200">
                   {JSON.stringify(dataObj, null, 2)}
                 </pre>
               ) : (
@@ -103,11 +103,11 @@ const AssetTablePrime = ({ assets, onSelectAsset, onDeleteAsset, deletingId }) =
                       : String(val !== undefined && val !== null ? val : "—");
 
                     return (
-                      <div key={key} className="flex flex-col bg-zinc-50/60 p-2.5 rounded-lg border border-zinc-100/80">
-                        <span className="font-semibold text-zinc-400 text-[10px] uppercase tracking-wider mb-0.5">
+                      <div key={key} className="flex flex-col bg-brand-bg/60 p-2.5 rounded-lg border border-brand-border/80">
+                        <span className="font-semibold text-brand-muted text-[10px] uppercase tracking-wider mb-0.5">
                           {formattedKey}
                         </span>
-                        <span className="text-zinc-800 font-medium break-words">
+                        <span className="text-foreground font-medium break-words">
                           {displayVal}
                         </span>
                       </div>

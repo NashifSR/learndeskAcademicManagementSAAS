@@ -220,9 +220,9 @@ const AssetManager = ({
 
   if (loading && assets.length === 0) {
     return (
-      <main className="min-h-screen bg-zinc-50 p-6">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 text-sm text-zinc-500">
-          <Loader2 className="h-4 w-4 animate-spin text-zinc-400" />
+      <main className="min-h-screen bg-brand-bg p-6">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 text-sm text-brand-muted">
+          <Loader2 className="h-4 w-4 animate-spin text-brand-muted" />
           <span>Loading assets...</span>
         </div>
       </main>
@@ -234,17 +234,17 @@ const AssetManager = ({
   ============================================================ */
 
   return (
-    <main className="min-h-screen bg-zinc-50 p-6">
+    <main className="page-container min-h-screen bg-brand-bg">
       <div className="mx-auto max-w-7xl">
 
         {/* HEADER */}
-        <div className="mb-6 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <div className="page-header">
           <div>
-            <h1 className="text-xl font-semibold tracking-tight text-zinc-900">
+            <h1 className="page-title text-xl">
               {title}
             </h1>
 
-            <p className="text-xs text-zinc-500">
+            <p className="page-description text-xs">
               Showing {filteredAssets.length} of {assets.length} total records
             </p>
           </div>
@@ -252,7 +252,7 @@ const AssetManager = ({
 
         {/* ERROR BANNER */}
         {error && (
-          <div className="mb-4 flex items-center gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3.5 text-xs text-red-700">
+          <div className="error-message mb-4 flex items-center gap-2.5 rounded-lg border border-red-200 bg-red-50 p-3.5 text-xs">
             <AlertCircle className="h-4 w-4 shrink-0 text-red-500" />
 
             <span>
@@ -266,7 +266,7 @@ const AssetManager = ({
           <div className="relative max-w-md">
             <Search
               size={16}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-muted"
             />
 
             <input
@@ -274,7 +274,7 @@ const AssetManager = ({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search by ID, type, or data content..."
-              className="w-full rounded-lg border border-zinc-300 bg-white py-2 pl-9 pr-3 text-sm text-zinc-900 placeholder-zinc-400 shadow-sm outline-none transition focus:border-zinc-900 focus:ring-1 focus:ring-zinc-900"
+              className="input pl-9 pr-3"
             />
           </div>
         </div>
